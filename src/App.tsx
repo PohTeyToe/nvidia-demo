@@ -7,6 +7,7 @@ import { DayStrip } from './DayStrip'
 import { ValuesPanel } from './ValuesPanel'
 import { RealRun } from './RealRun'
 import { Method } from './Method'
+import { WeekGrid } from './WeekGrid'
 
 const SHOW_DAY = 0 // Monday, the morning after the restart
 const NGINX_PODS = 4 // catalogs/cluster_base/ingress_nginx/values.yaml minReplicas
@@ -61,8 +62,31 @@ export default function App() {
       }),
     [rendered, arrivals, restart],
   )
+  // the same week with no nginx restart, so the hero can show what the restart alone costs
+  const calm = useMemo(
+    () =>
+      restart
+        ? simulate({
+            rendered,
+            arrivals,
+            wakeSeconds: MEASURED.wakeSeconds,
+            nginxPods: NGINX_PODS,
+            nginxRestartAt: null,
+            retrySeconds: 20,
+            replySeconds: [6, 20],
+          })
+        : result,
+    [rendered, arrivals, restart, result],
+  )
   const price = PRICES.gpus[size.gpu].price
   const sum = summarize(result, size.gpus, price)
+  // the first message after the 3 AM restart that hit an error: how long until its reply finished
+  const firstWait = (r: typeof result) => {
+    const x = r.turned.find((w) => w.t >= RESTART_AT)
+    return x ? x.servedAt - x.t : null
+  }
+  const wait = firstWait(result)
+  const calmWait = firstWait(calm)
 
   const dayStart = SHOW_DAY * DAY
   const dayFrames = useMemo(
@@ -72,6 +96,12 @@ export default function App() {
   const dayHits = useMemo(() => result.hits.filter((h) => h.t >= dayStart - 1200 && h.t < dayStart + DAY), [result, dayStart])
   const idx = Math.min(dayFrames.length - 1, Math.max(0, Math.floor((t - dayStart) / 30)))
   const frame = dayFrames[idx]
+  // reduced motion: hold the picture on the first message the wake trigger missed
+  useEffect(() => {
+    if (!reduced || !Number.isNaN(at)) return
+    const miss = result.hits.find((h) => h.t >= dayStart && !h.ok && !h.counted)
+    if (miss) setT(miss.t + 45)
+  }, [reduced, at, result, dayStart])
   const quietToday = useMemo(() => {
     let s = 0
     for (let i = 0; i <= idx; i++) if (dayFrames[i].quiet) s += dayFrames[i].copies * 30
@@ -111,15 +141,15 @@ export default function App() {
     }
   }, [playing, dayStart])
 
-  const lastBounce = dayHits.filter((h) => !h.ok && h.t <= t && h.t > t - 75).pop()
+  const lastBounce = dayHits.filter((h) => !h.ok && h.t < t - 75 / 2.2 && h.t > t - 75).pop()
   const status = !frame
     ? ''
     : lastBounce && !lastBounce.counted
-      ? `Door ${lastBounce.door + 1}'s first message: not counted.`
+      ? `Door ${lastBounce.door + 1}: a new counter, so not counted.`
       : lastBounce
-        ? 'Counted. KEDA wakes it within 30 s.'
+        ? 'Counted. KEDA wakes it after the next scrape and poll.'
         : frame.copies === 0
-          ? 'Asleep, no GPU billed.'
+          ? 'Asleep, no GPU held.'
           : frame.ready === 0
             ? 'Waking up.'
             : frame.quiet
@@ -149,7 +179,7 @@ export default function App() {
               After a restart, one message <em>can't wake</em> a sleeping CCluster model.
             </h1>
             <p className="source">
-              nginx starts each new request counter at 1, so <code>rate()</code> stays 0.{' '}
+              Each new nginx request counter starts at 1, so the wake check sees no rise.{' '}
               <a href="#real">The real run</a>
             </p>
 
@@ -174,14 +204,22 @@ export default function App() {
 
             <div className="stats" aria-live="polite">
               <div>
-                <span className="label">Bounced this week</span>
-                <strong className={`big ${sum.bouncedWeek ? 'warn' : ''}`}>{sum.bouncedWeek}</strong>
-                <span className="small">{sum.uncountedWeek} never counted</span>
+                <span className="label">Messages never counted</span>
+                <strong className={`big ${sum.uncountedWeek ? 'warn' : ''}`}>{sum.uncountedWeek}</strong>
+                <span className="small">this week, of {sum.bouncedWeek} error replies</span>
               </div>
               <div>
-                <span className="label">Longest wait</span>
-                <strong className="big">{mmss(sum.longestWaitS)}</strong>
-                <span className="small">for a first reply</span>
+                <span className="label">First wake-up's wait</span>
+                <strong className={`big ${restart && wait !== null && calmWait !== null && wait > calmWait ? 'warn' : ''}`}>
+                  {wait === null ? 'none' : mmss(wait)}
+                </strong>
+                <span className="small">
+                  {wait === null
+                    ? 'it never slept'
+                    : restart && calmWait !== null
+                      ? `to a reply, vs ${mmss(calmWait)} with no restart`
+                      : 'to a reply, Monday morning'}
+                </span>
               </div>
             </div>
           </div>
@@ -197,6 +235,7 @@ export default function App() {
             </div>
             <p className="status" aria-live="polite">
               <b>{clock(t)}</b> {status}
+              <span className="narrow-only"> Idle GPU today ${quietToday.toFixed(2)}.</span>
             </p>
             <DayStrip
               frames={dayFrames}
@@ -215,7 +254,7 @@ export default function App() {
         <section className="panel" id="cost">
           <div className="panel-head">
             <h2>What sleeping saves</h2>
-            <p>The same week as the picture above. Sleeping frees the GPU; the price is the bounced messages.</p>
+            <p>The same week as the picture above. Sleeping gives the GPU back to the cluster; the price is the bounced messages.</p>
           </div>
           <div className="cost">
             <div className="cost-controls">
@@ -232,7 +271,7 @@ export default function App() {
                 <legend>Nap after</legend>
                 <div className="chips">
                   {NAPS.map((n) => (
-                    <button key={n.s} type="button" aria-pressed={nap === n.s} onClick={() => setNap(n.s)}>
+                    <button key={n.s} type="button" aria-pressed={!custom && sleep && nap === n.s} disabled={!sleep || !!custom} onClick={() => setNap(n.s)}>
                       {n.label}
                     </button>
                   ))}
@@ -248,24 +287,31 @@ export default function App() {
                   ))}
                 </div>
               </fieldset>
+              <p className="small">
+                Priced at Nebius on-demand rates. Assumes the GPU a sleeping copy gives back stops costing money, which
+                takes node autoscaling or a shared pool.
+              </p>
               {custom && <p className="small">Using your pasted values. <button type="button" className="link" onClick={() => setCustom(null)}>Back to the buttons</button></p>}
             </div>
+            <div>
+            <WeekGrid frames={result.frames} hits={result.hits} />
             <div className="stats cost-stats" aria-live="polite">
               <div>
-                <span className="label">Paid a year, nobody on</span>
+                <span className="label">GPU held a year, nobody on</span>
                 <strong className="big">{money(sum.quietDollarsYear)}</strong>
                 <span className="small">{size.label}, ${price.toFixed(2)} per GPU-hour</span>
               </div>
               <div>
-                <span className="label">Whole GPU bill a year</span>
+                <span className="label">All GPU time a year</span>
                 <strong className="big">{money(sum.billDollarsYear)}</strong>
-                <span className="small">on {Math.round(sum.onHoursWeek)} of 168 hours a week</span>
+                <span className="small">{Math.round(sum.onHoursWeek)} copy-hours a week</span>
               </div>
               <div>
-                <span className="label">Bounced a week</span>
+                <span className="label">Error replies a week</span>
                 <strong className={`big ${sum.bouncedWeek ? 'warn' : ''}`}>{sum.bouncedWeek}</strong>
                 <span className="small">{sum.wakesWeek} wake-ups</span>
               </div>
+            </div>
             </div>
           </div>
         </section>

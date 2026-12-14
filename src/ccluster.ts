@@ -53,15 +53,16 @@ export function render(h: Hpa): Rendered {
   let cooldown = h.cooldownPeriod ?? DEFAULT_COOLDOWN
   if (cooldown === 0) {
     cooldown = DEFAULT_COOLDOWN
-    notes.push('cooldownPeriod 0 renders as 1800 (Helm `default` treats 0 as empty).')
+    notes.push('cooldownPeriod 0 renders as 1800, because Helm\'s default treats 0 as empty.')
   }
   let threshold = h.averageValue ?? MAX_AVERAGE_VALUE
   if (threshold < 1 || threshold > MAX_AVERAGE_VALUE) threshold = MAX_AVERAGE_VALUE
   if (threshold === MAX_AVERAGE_VALUE) notes.push('averageValue 2^53 means "never add a second copy".')
   const min = h.minReplicas ?? 1
   const max = h.maxReplicas ?? 1
-  if (min === max) notes.push('minReplicas equals maxReplicas, so the replica count never changes.')
+  if (min === max && max > 0) notes.push('minReplicas equals maxReplicas, so the replica count never changes.')
   if (min === 0) notes.push('minReplicas 0 lets the model sleep. Waking needs nginx request metrics in Prometheus.')
+  if (max === 0) notes.push('The chart accepts maxReplicas 0, but then the model can never start.')
   return {
     minReplicaCount: min,
     maxReplicaCount: max,
@@ -73,11 +74,17 @@ export function render(h: Hpa): Rendered {
   }
 }
 
-export function renderYaml(name: string, r: Rendered): string {
+const PROM = 'http://prometheus-op-kube-prometh-prometheus.prometheus.svc.cluster.local:9090'
+
+/** The whole ScaledObject scaled-object.yaml renders, for a model named like the quickstart's. */
+export function renderYaml(name: string, r: Rendered, port = 8080): string {
   return `apiVersion: keda.sh/v1alpha1
 kind: ScaledObject
 metadata:
   name: "${name}-scaledobject"
+  namespace: ${name}
+  labels:
+    app: "${name}"
 spec:
   scaleTargetRef:
     apiVersion: argoproj.io/v1alpha1
@@ -89,15 +96,39 @@ spec:
   cooldownPeriod: ${r.cooldownPeriod}
   pollingInterval: ${r.pollingInterval}
   triggers:
-  - type: prometheus     # requests in flight, per copy
+  - type: prometheus
     metadata:
+      serverAddress: '${PROM}'
       metricName: "${name}-envoy-rq-active"
       threshold: "${r.threshold}"
-  - type: prometheus     # wakes from zero: nginx requests, last 5 minutes
+      query: >-
+        sum(
+          max by (pod) (
+            envoy_http_downstream_rq_active{
+              namespace="${name}",
+              deployment_id="${name}",
+              http_conn_manager_prefix="inbound_0.0.0.0_${port}"
+            }
+          )
+        ) or on() vector(0)
+  - type: prometheus
     metadata:
+      serverAddress: '${PROM}'
       metricName: "${name}-istio-rps"
       threshold: "1"
-      activationThreshold: "0"`
+      activationThreshold: "0"
+      query: >-
+        clamp_max(
+          sum(
+            rate(
+              nginx_ingress_controller_requests{
+                exported_namespace="${name}",
+                ingress="${name}",
+              }[5m]
+            )
+          ),
+          1
+        ) or on() vector(0)`
 }
 
 export interface ParseResult {
@@ -111,7 +142,7 @@ const KEYS = ['minReplicas', 'maxReplicas', 'averageValue', 'cooldownPeriod'] as
 export function parseValues(text: string): ParseResult {
   let doc: unknown
   try {
-    doc = parse(text)
+    doc = parse(text, { intAsBigInt: true })
   } catch (e) {
     return { hpa: null, errors: [`YAML: ${(e as Error).message.split('\n')[0]}`] }
   }
@@ -129,11 +160,22 @@ export function parseValues(text: string): ParseResult {
       errors.push(`hpa.${k} is not a field of the chart's hpa block.`)
       continue
     }
-    if (typeof v !== 'number' || !Number.isInteger(v)) {
+    if (typeof v !== 'bigint') {
       errors.push(`hpa.${k} must be a whole number.`)
       continue
     }
-    hpa[k as (typeof KEYS)[number]] = v
+    // The Go fields are int32 (replicas) and int64 (averageValue, cooldownPeriod).
+    const bits = k === 'minReplicas' || k === 'maxReplicas' ? 32 : 64
+    if (v < -(1n << BigInt(bits - 1)) || v >= 1n << BigInt(bits - 1)) {
+      errors.push(`hpa.${k} ${v} does not fit the chart's int${bits} field.`)
+      continue
+    }
+    if (k === 'averageValue' && v > BigInt(MAX_AVERAGE_VALUE)) {
+      // checked here so a value past 2^53 is reported exactly, not rounded
+      errors.push(`invalid value: hpa.averageValue ${v} is outside 1-${MAX_AVERAGE_VALUE}`)
+      continue
+    }
+    hpa[k as (typeof KEYS)[number]] = Number(v)
   }
   return { hpa, errors }
 }

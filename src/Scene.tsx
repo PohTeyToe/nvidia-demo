@@ -135,6 +135,8 @@ export function Scene({ t, frame, hits, scenario, quietDollarsToday, playing, li
     () => hits.filter((x) => x.t <= t && x.t > t - (x.ok ? PACKET : ERR)).slice(-10),
     [hits, t],
   )
+  // one 502 tag at a time: the newest message that has bounced off its door
+  const newestErr = packets.filter((x) => !x.ok && ((t - x.t) / ERR) * 2.2 > 1).pop()?.t
   const slots = [0, 1, 2]
   const asleep = frame.copies === 0
   const sunA = ((h - 6) / 12) * Math.PI
@@ -200,7 +202,9 @@ export function Scene({ t, frame, hits, scenario, quietDollarsToday, playing, li
               <rect x={372} y={y - 17} width={50} height={34} rx={6} fill="#f6efe2" stroke="#1d2433" strokeWidth={2} />
               <rect x={386} y={y - 11} width={20} height={28} rx={2} fill="#a86b3c" />
               <circle cx={401} cy={y + 3} r={2} fill="#ffd34d" />
-              <text x={378} y={y - 4} fontSize={9} fontWeight={800} fill="#1d2433">{d + 1}</text>
+              <g transform={`translate(381 ${y - 7})`}>
+                <text className="zoom" textAnchor="middle" dominantBaseline="middle" fontSize={9} fontWeight={800} fill="#1d2433">{d + 1}</text>
+              </g>
               <circle cx={432} cy={y - 10} r={6} fill={rung ? '#ffd34d' : '#9aa3b5'} stroke="#1d2433" strokeWidth={1.4} />
               {rung && <circle cx={432} cy={y - 10} r={10} fill="none" stroke="#ffd34d" strokeWidth={2} className={playing ? 'ring' : ''} />}
             </g>
@@ -245,16 +249,18 @@ export function Scene({ t, frame, hits, scenario, quietDollarsToday, playing, li
             <g transform={`translate(${pos.x} ${pos.y}) rotate(${pos.a})`}>
               <path d="M-12 -7 L12 0 L-12 7 L-7 0Z" fill="#ff6b5e" stroke="#1d2433" strokeWidth={1.4} strokeLinejoin="round" />
             </g>
-            {fall > 0 && (
+            {fall > 0 && p.t === newestErr && (
               <g transform={`translate(${hit.x - 52} ${hit.y - 4})`}>
+                <g className="zoom">
                 <rect x={-30} y={-12} width={60} height={20} rx={6} fill="#d4452f" />
                 <text y={3} textAnchor="middle" fontSize={11} fontWeight={800} fill="#fff">502</text>
                 {!p.counted && (
                   <g transform="translate(0 22)">
-                    <rect x={-40} y={-11} width={80} height={18} rx={6} fill="#ffffff" stroke="#1d2433" strokeWidth={1} />
-                    <text y={2} textAnchor="middle" fontSize={9.5} fontWeight={700} fill="#1d2433">bell didn't ring</text>
+                    <rect x={-36} y={-11} width={72} height={18} rx={6} fill="#ffffff" stroke="#1d2433" strokeWidth={1} />
+                    <text y={2} textAnchor="middle" fontSize={9.5} fontWeight={700} fill="#1d2433">not counted</text>
                   </g>
                 )}
+                </g>
               </g>
             )}
           </g>
@@ -263,23 +269,27 @@ export function Scene({ t, frame, hits, scenario, quietDollarsToday, playing, li
 
       {slow && (
         <g transform="translate(320 26)">
+          <g className="zoom">
           <rect x={-74} y={-14} width={148} height={26} rx={13} fill="#1d2433" opacity={0.85} />
           <text y={4} textAnchor="middle" fontSize={12} fontWeight={700} fill="#fff">slow motion: waking up</text>
+          </g>
         </g>
       )}
 
       {/* clock and meter */}
-      <g transform="translate(18 18)">
+      <g transform="translate(18 18)" className="wide-only">
+        <g>
         <rect width={176} height={56} rx={12} fill="#ffffff" opacity={0.92} />
         <text x={14} y={24} fontSize={12} fill="#55607a" fontWeight={600}>{dayName(t)}</text>
         <text x={14} y={46} fontSize={20} fontWeight={800} fill="#1d2433" style={{ fontVariantNumeric: 'tabular-nums' }}>
           {clock(t)}
         </text>
-        <text x={162} y={24} textAnchor="end" fontSize={11} fill="#55607a" fontWeight={600}>paid, nobody on</text>
+        <text x={162} y={24} textAnchor="end" fontSize={11} fill="#55607a" fontWeight={600}>idle GPU, nobody on</text>
         <text x={162} y={46} textAnchor="end" fontSize={20} fontWeight={800} fill={quietDollarsToday > 0 ? '#d4452f' : '#1d2433'}
           style={{ fontVariantNumeric: 'tabular-nums' }}>
           ${quietDollarsToday.toFixed(2)}
         </text>
+        </g>
       </g>
     </svg>
   )

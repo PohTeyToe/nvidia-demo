@@ -19,6 +19,13 @@ describe('chart rules (scaling.go, scaled-object.yaml)', () => {
     expect(parseValues('hpa:\n  minReplicas: 0\n  maxReplicas: 2').hpa).toEqual({ minReplicas: 0, maxReplicas: 2 })
     expect(parseValues('hpa:\n  minReplica: 0').errors[0]).toMatch(/not a field/)
   })
+  it('keeps big integers exact and enforces the Go field widths', () => {
+    expect(parseValues('averageValue: 9007199254740993').errors).toEqual([
+      `invalid value: hpa.averageValue 9007199254740993 is outside 1-${MAX_AVERAGE_VALUE}`,
+    ])
+    expect(parseValues('maxReplicas: 2147483648').errors[0]).toMatch(/int32/)
+    expect(parseValues('maxReplicas: 2147483647').errors).toEqual([])
+  })
 })
 
 describe('wake from zero', () => {
@@ -33,6 +40,20 @@ describe('wake from zero', () => {
   it('the same single message wakes it when nginx has seen errors before', () => {
     const res = simulate({ ...base, rendered: sleepy, arrivals: [9 * 3600], retrySeconds: 1e9, nginxRestartAt: null })
     expect(res.wakes).toBe(1)
+  })
+  it('two messages through one fresh nginx pod before a scrape still never wake it', () => {
+    // nginx pods restart at 03:00; both land on the same door before Prometheus scrapes
+    const one = simulate({ ...base, nginxPods: 1, rendered: sleepy, arrivals: [9 * 3600 + 1, 9 * 3600 + 6], retrySeconds: 1e9, nginxRestartAt: 3 * 3600 })
+    expect(one.wakes).toBe(0)
+  })
+  it('a second message after the first was scraped wakes it', () => {
+    const one = simulate({ ...base, nginxPods: 1, rendered: sleepy, arrivals: [9 * 3600 + 1, 9 * 3600 + 120], retrySeconds: 1e9, nginxRestartAt: 3 * 3600 })
+    expect(one.wakes).toBe(1)
+  })
+  it('maxReplicas 0 never starts a copy', () => {
+    const res = simulate({ ...base, rendered: render({ minReplicas: 0, maxReplicas: 0 }), arrivals: [9 * 3600], nginxRestartAt: null })
+    expect(res.wakes).toBe(0)
+    expect(res.onSeconds).toBe(0)
   })
   it('the chart default never sleeps and never bounces a message', () => {
     const res = simulate({ ...base, rendered: render({}), arrivals: traffic('office', []), nginxRestartAt: null })

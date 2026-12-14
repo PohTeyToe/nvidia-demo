@@ -29,7 +29,7 @@ export function Method() {
               Measured on a kind cluster running CCluster's operators and its <a href={LINKS.quickstart}>quickstart</a>{' '}
               model: a sleeping model answers HTTP {MEASURED.zeroStatus}; one message through a fresh nginx pod woke it
               in {MEASURED.singleWoke} of {MEASURED.singleRuns} runs; KEDA's scale-up to pod Ready took {MEASURED.wakeSeconds} s
-              (median of 5). That is a 0.5B model on CPU. A large model on GPUs loads slower.
+              (median of 5). That is a 0.5B model on CPU. GPU cold starts were not measured and may take longer.
             </li>
             <li>
               GPU prices: <a href={PRICES.source}>Nebius on-demand</a>, checked {PRICES.checked}. H100 $4.50, L40S from
@@ -44,12 +44,22 @@ export function Method() {
             <li>Which nginx pod takes each message: seeded random, like a load balancer.</li>
             <li>Reply length: 6 to 20 s. A person who gets an error tries again every 20 s.</li>
             <li>
+              Prometheus scrapes every 30 s, 15 s off KEDA's 30 s checks. Without a restart, every nginx pod already
+              has both counters.
+            </li>
+            <li>
+              Each copy has its Envoy sidecar (CCluster's <code>namespace_base</code>), so replies in flight keep it awake
+              and add copies. The quickstart we ran had none: in-flight requests read 0, and KEDA put the model to sleep
+              mid-reply (<a href="https://github.com/PohTeyToe/nvidia-demo/blob/main/evidence/RESULTS.md">RESULTS.md</a>).
+            </li>
+            <li>Dollars assume the GPU a sleeping copy gives back stops costing money.</li>
+            <li>
               "Nobody on" means no message in the last 5 minutes and none being answered, the same window the wake
               trigger reads.
             </li>
             <li>
-              The hero's "Yes" adds maxReplicas 3 and averageValue 4, so a busy hour can add copies. "No" is the
-              chart default.
+              "Let it sleep: Yes" uses minReplicas 0, maxReplicas 3, averageValue 4 and the nap you pick, so a busy
+              hour can add copies. "No" is the chart default. The hero uses Yes with a 30-minute nap.
             </li>
           </ul>
         </div>

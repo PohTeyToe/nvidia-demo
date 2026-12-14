@@ -8,8 +8,8 @@ export const DT = 5
 const DAY = 86400
 const HPA_SYNC = 15 // kube-controller-manager --horizontal-pod-autoscaler-sync-period default
 const HPA_DOWN_WINDOW = 300 // HPA scaleDown stabilizationWindowSeconds default
-const SCRAPE = 30 // kube-prometheus-stack's default scrape interval: a request shows up at the next scrape
-const seenAt = (t: number) => Math.ceil(t / SCRAPE) * SCRAPE
+const SCRAPE = 30 // kube-prometheus-stack's default scrape interval
+const SCRAPE_OFFSET = 15 // Prometheus scrapes and KEDA polls run on their own clocks
 
 export type ScenarioId = 'office' | 'evening' | 'global' | 'own'
 
@@ -119,7 +119,7 @@ export interface Hit {
   t: number
   ok: boolean // false: nginx had no ready copy and answered 502
   door: number // which nginx pod took it
-  counted: boolean // false: first request of its kind on that nginx pod, so rate() never sees it
+  counted: boolean // false: its counter had no scraped value yet, so rate() never sees this request
 }
 
 export interface SimResult {
@@ -143,19 +143,22 @@ export function simulate(inp: SimInput): SimResult {
   const start = -DAY
   const end = 7 * DAY
   const minCount = r.minReplicaCount
-  const maxCount = Math.max(r.maxReplicaCount, 1)
+  const maxCount = r.maxReplicaCount // 0 is accepted by the chart and means it never runs
   const pods: Pod[] = []
   for (let i = 0; i < minCount; i++) pods.push({ readyAt: start, load: 0 })
-  let lastCounted = -Infinity // last request the 5-minute rate can see
+  let lastIncrease = -Infinity // last scrape that saw a counter go up: what rate() can see
   let lastMsg = -Infinity // last request of any kind, for "nobody using it"
-  // nginx_ingress_controller_requests is a counter per nginx pod and status code. A pod's
-  // first request with a new status creates its series at 1, so rate() sees no increase.
-  // Before a restart the pods have long since seen both kinds.
-  const seen = new Set<string>()
-  const prime = () => {
-    for (let d = 0; d < nginxPods; d++) for (const ok of [true, false]) seen.add(`${d}|${ok}`)
-  }
-  prime()
+  // nginx_ingress_controller_requests is a counter per nginx pod and status code, scraped
+  // every 30 s. rate() needs two scraped samples with a rise between them, so a counter's
+  // first scraped value (1, or 2 if two requests beat the scrape) is never an increase.
+  // Without a restart the pods have long since made both counters.
+  const live = new Map<string, number>()
+  const scraped = new Map<string, number>()
+  for (let d = 0; d < nginxPods; d++)
+    for (const ok of [true, false]) {
+      live.set(`${d}|${ok}`, 1)
+      scraped.set(`${d}|${ok}`, 1)
+    }
   let restarted = false
   const lb = rng(7)
   let lastActive = start // initialCooldownPeriod: no scale-down in the first cooldown
@@ -168,9 +171,8 @@ export function simulate(inp: SimInput): SimResult {
   const nginx = (now: number, ok: boolean) => {
     const door = Math.floor(lb() * nginxPods)
     const key = `${door}|${ok}`
-    const counted = seen.has(key)
-    seen.add(key)
-    if (counted) lastCounted = seenAt(now)
+    const counted = scraped.has(key)
+    live.set(key, (live.get(key) ?? 0) + 1)
     lastMsg = now
     if (now >= 0) {
       res.hits.push({ t: now, ok, door, counted })
@@ -191,15 +193,24 @@ export function simulate(inp: SimInput): SimResult {
     nginx(now, true)
     if (now >= 0) {
       res.served++
-      if (now > first) res.turned.push({ t: first, servedAt: now })
+      if (now > first) res.turned.push({ t: first, servedAt: now + dur })
     }
     return true
   }
 
   for (let now = start; now < end; now += DT) {
     if (!restarted && nginxRestartAt != null && now >= nginxRestartAt) {
-      seen.clear()
+      live.clear()
+      scraped.clear()
       restarted = true
+    }
+    // Prometheus scrape: an increase needs a value scraped earlier
+    if (Math.round(now - start) % SCRAPE === SCRAPE_OFFSET) {
+      for (const [k, v] of live) {
+        const prev = scraped.get(k)
+        if (prev !== undefined && v > prev) lastIncrease = now
+        scraped.set(k, v)
+      }
     }
     // replies that finished
     for (let i = running.length - 1; i >= 0; i--)
@@ -223,9 +234,9 @@ export function simulate(inp: SimInput): SimResult {
     const inflight = running.length
     // KEDA: poll every 30 s
     if (Math.round(now - start) % POLLING_INTERVAL === 0) {
-      const active = inflight > 0 || (now >= lastCounted && now - lastCounted < RATE_WINDOW)
+      const active = inflight > 0 || now - lastIncrease < RATE_WINDOW
       if (active) lastActive = now
-      if (pods.length === 0 && active) {
+      if (pods.length === 0 && active && maxCount > 0) {
         pods.push({ readyAt: now + wakeSeconds, load: 0 })
         if (now >= 0) res.wakes++
       } else if (pods.length > 0 && !active && minCount === 0 && now - lastActive >= r.cooldownPeriod) {
@@ -235,7 +246,7 @@ export function simulate(inp: SimInput): SimResult {
     }
     // HPA: 1..N while awake
     if (pods.length > 0 && Math.round(now - start) % HPA_SYNC === 0) {
-      const rateActive = now >= lastCounted && now - lastCounted < RATE_WINDOW ? 1 : 0
+      const rateActive = now - lastIncrease < RATE_WINDOW ? 1 : 0
       const want = Math.min(maxCount, Math.max(1, minCount, Math.ceil(inflight / r.threshold), rateActive))
       recs.push({ t: now, n: want })
       while (recs.length && recs[0].t < now - HPA_DOWN_WINDOW) recs.shift()
@@ -265,16 +276,13 @@ export interface Summary {
   billDollarsYear: number
   turnedWeek: number
   servedWeek: number
-  medianWaitS: number
   wakesWeek: number
   uncountedWeek: number
   bouncedWeek: number
-  longestWaitS: number
 }
 
 export function summarize(res: SimResult, gpus: number, pricePerGpuHour: number): Summary {
   const quiet = res.quietSeconds / 3600
-  const waits = res.turned.map((x) => x.servedAt - x.t).sort((a, b) => a - b)
   return {
     quietHoursWeek: quiet,
     onHoursWeek: res.onSeconds / 3600,
@@ -282,10 +290,8 @@ export function summarize(res: SimResult, gpus: number, pricePerGpuHour: number)
     billDollarsYear: (res.onSeconds / 3600) * gpus * pricePerGpuHour * 52,
     turnedWeek: res.turned.length,
     servedWeek: res.served,
-    medianWaitS: waits.length ? waits[Math.floor(waits.length / 2)] : 0,
     wakesWeek: res.wakes,
     uncountedWeek: res.uncounted,
     bouncedWeek: res.hits.filter((h) => !h.ok).length,
-    longestWaitS: waits.length ? waits[waits.length - 1] : 0,
   }
 }

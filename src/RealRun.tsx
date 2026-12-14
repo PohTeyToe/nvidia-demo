@@ -2,10 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import { LINKS, MEASURED, REPO_URL, RUN_LOG } from './facts'
 
 // Knock on nginx's doors yourself. Same rules as the cluster we ran: each nginx pod keeps
-// its own request counter, a new counter starts at 1, and KEDA wakes the model only when
-// rate(counter[5m]) is above 0. Clock runs 20 times faster than real time.
+// its own request counter and a new counter starts at 1. Prometheus scrapes every 30 s, and
+// rate() needs a rise between two scraped values. KEDA checks every 30 s on its own clock.
+// The clock runs 20 times faster than real time.
 const DOORS = 4
 const SPEED = 20
+const SCRAPE_OFFSET = 15
 type Model = 'asleep' | 'seen' | 'waking' | 'awake'
 
 interface Line {
@@ -14,74 +16,128 @@ interface Line {
   tone: 'bad' | 'good' | 'plain'
 }
 
+type Code = 502 | 200
+const key = (d: number, c: Code) => `${d}|${c}`
+const COOLDOWN = 120 // the cooldownPeriod our cluster run used
+
+interface Lab {
+  live: Map<string, number>
+  scraped: Map<string, number>
+  risenAt: number | null
+  activeAt: number
+  scrapes: number
+  polls: number
+  wakeAt: number | null
+  model: Model
+}
+const fresh = (): Lab => ({
+  live: new Map(),
+  scraped: new Map(),
+  risenAt: null,
+  activeAt: 0,
+  scrapes: 0,
+  polls: 0,
+  wakeAt: null,
+  model: 'asleep',
+})
+
 export function RealRun() {
-  const [counts, setCounts] = useState<(number | null)[]>(Array(DOORS).fill(null))
-  const [model, setModel] = useState<Model>('asleep')
+  const lab = useRef<Lab>(fresh())
+  const [, redraw] = useState(0)
   const [log, setLog] = useState<Line[]>([])
   const [clock, setClock] = useState(0)
   const [flash, setFlash] = useState<{ door: number; ok: boolean; counted: boolean } | null>(null)
-  const timers = useRef<number[]>([])
   const started = useRef<number | null>(null) // the clock starts with the first message
-
-  useEffect(() => {
-    const id = setInterval(() => {
-      if (started.current != null) setClock(((performance.now() - started.current) / 1000) * SPEED)
-    }, 250)
-    return () => {
-      clearInterval(id)
-      timers.current.forEach(clearTimeout)
-    }
-  }, [])
 
   const now = () => {
     if (started.current == null) started.current = performance.now()
     return Math.round(((performance.now() - started.current) / 1000) * SPEED)
   }
-  const add = (text: string, tone: Line['tone']) => setLog((l) => [...l.slice(-7), { s: now(), text, tone }])
-  const later = (simSeconds: number, fn: () => void) => {
-    timers.current.push(window.setTimeout(fn, (simSeconds / SPEED) * 1000))
-  }
+  const add = (s: number, text: string, tone: Line['tone']) => setLog((l) => [...l.slice(-7), { s, text, tone }])
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      if (started.current == null) return
+      const t = now()
+      setClock(t)
+      const L = lab.current
+      // Prometheus scrape
+      const k = t >= SCRAPE_OFFSET ? Math.floor((t - SCRAPE_OFFSET) / 30) + 1 : 0
+      if (k > L.scrapes) {
+        L.scrapes = k
+        for (const [kk, v] of L.live) {
+          const was = L.scraped.get(kk)
+          if (v === was) continue
+          const [d, code] = kk.split('|')
+          const name = `door ${Number(d) + 1}'s ${code} counter`
+          if (was === undefined) add(t, `Prometheus scrape: ${name} first shows up at ${v}. One value, no rise.`, 'bad')
+          else {
+            add(t, `Prometheus scrape: ${name} went from ${was} to ${v}. rate() is above 0.`, 'plain')
+            L.risenAt = t
+            if (L.model === 'asleep') L.model = 'seen'
+          }
+          L.scraped.set(kk, v)
+        }
+      }
+      // KEDA poll
+      const p = Math.floor(t / 30)
+      if (p > L.polls) {
+        L.polls = p
+        const active = L.risenAt !== null && t - L.risenAt < 300
+        if (active) L.activeAt = t
+        if (L.model === 'seen' && active) {
+          add(t, 'KEDA check: active. Scale 0 to 1. The model starts loading.', 'plain')
+          L.model = 'waking'
+          L.wakeAt = t + MEASURED.wakeSeconds
+        } else if (L.model === 'awake' && !active && t - L.activeAt >= COOLDOWN) {
+          add(t, `KEDA check: no rise for 5 minutes, then a ${COOLDOWN} s cooldown. Scale 1 to 0. Asleep again.`, 'plain')
+          L.model = 'asleep'
+        }
+      }
+      if (L.model === 'waking' && L.wakeAt !== null && t >= L.wakeAt) {
+        add(t, `Pod Ready ${MEASURED.wakeSeconds} s later (the median we measured). Try a door again.`, 'good')
+        L.model = 'awake'
+      }
+      redraw((n) => n + 1)
+    }, 250)
+    return () => clearInterval(id)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const send = (door: number) => {
-    now()
-    if (model === 'awake') {
-      setFlash({ door, ok: true, counted: true })
-      add(`Door ${door + 1}: 200. The model answers.`, 'good')
-      return
-    }
-    const before = counts[door]
-    const next = [...counts]
-    next[door] = (before ?? 0) + 1
-    setCounts(next)
-    const counted = before !== null
-    setFlash({ door, ok: false, counted })
-    if (!counted) {
-      add(`Door ${door + 1}: 502. Its counter is new and starts at 1. rate() sees no rise, so KEDA sees nothing.`, 'bad')
-      return
-    }
-    add(`Door ${door + 1}: 502. Counter ${before} to ${before + 1}. rate() is above 0.`, 'plain')
-    if (model !== 'asleep') return
-    setModel('seen')
-    const poll = 30 - (now() % 30)
-    later(poll, () => {
-      add('KEDA check: active. Scale 0 to 1. The model starts loading.', 'plain')
-      setModel('waking')
-      later(MEASURED.wakeSeconds, () => {
-        add(`Pod Ready ${MEASURED.wakeSeconds} s later (the median we measured). Try a door again.`, 'good')
-        setModel('awake')
-      })
-    })
+    const t = now()
+    const L = lab.current
+    const ok = L.model === 'awake'
+    const kk = key(door, ok ? 200 : 502)
+    const before = L.live.get(kk)
+    L.live.set(kk, (before ?? 0) + 1)
+    const counted = L.scraped.has(kk)
+    setFlash({ door, ok, counted })
+    const code = ok ? '200. The model answers.' : '502.'
+    if (before === undefined) add(t, `Door ${door + 1}: ${code} A new ${ok ? 200 : 502} counter, starting at 1.`, ok ? 'good' : 'bad')
+    else
+      add(
+        t,
+        `Door ${door + 1}: ${code} Counter ${before} to ${before + 1}.${counted ? ' The next scrape will see the rise.' : ' Prometheus has not scraped it yet, so no rise.'}`,
+        ok ? 'good' : counted ? 'plain' : 'bad',
+      )
+    redraw((n) => n + 1)
   }
 
   const restart = () => {
-    timers.current.forEach(clearTimeout)
-    timers.current = []
-    setCounts(Array(DOORS).fill(null))
-    setModel('asleep')
+    lab.current = fresh()
     setFlash(null)
     setLog([])
     started.current = null
     setClock(0)
+  }
+
+  const model = lab.current.model
+  const counter = (d: number, c: Code) => {
+    const v = lab.current.live.get(key(d, c))
+    if (v === undefined) return null
+    const seen = lab.current.scraped.get(key(d, c))
+    return `${c}s: ${v}${seen === undefined ? ', not scraped' : seen === v ? '' : `, scraped ${seen}`}`
   }
 
   const mm = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
@@ -92,7 +148,7 @@ export function RealRun() {
         <h2>Knock on the doors yourself</h2>
         <p>
           nginx has just restarted and the model is asleep. Pick a door to send a message through. These are the rules
-          the real run showed, with its timings, at 20× speed.
+          the real run showed, with its timings and its 2-minute cooldown, at 20× speed.
         </p>
       </div>
       <div className="lab">
@@ -104,23 +160,24 @@ export function RealRun() {
             </span>
           </div>
           <div className="doors">
-            {counts.map((c, d) => (
+            {Array.from({ length: DOORS }, (_, d) => (
               <button
                 key={d}
                 type="button"
                 className={`door ${flash?.door === d ? (flash.ok ? 'ok' : flash.counted ? 'counted' : 'missed') : ''}`}
                 onClick={() => send(d)}
-                aria-label={`Send a message through nginx door ${d + 1}. Its counter is ${c ?? 'not there yet'}.`}
+                aria-label={`Send a message through nginx door ${d + 1}. ${counter(d, 502) ?? 'No 502 counter'}. ${counter(d, 200) ?? 'No 200 counter'}.`}
               >
                 <span className="door-name">door {d + 1}</span>
                 <span className="door-art" aria-hidden="true" />
-                <span className="door-count">{c === null ? 'no counter' : `counter ${c}`}</span>
+                <span className="door-count">{counter(d, 502) ?? 'no counter'}</span>
+                {counter(d, 200) && <span className="door-seen">{counter(d, 200)}</span>}
               </button>
             ))}
           </div>
           <div className="btns">
             <button type="button" onClick={() => send(Math.floor(Math.random() * DOORS))}>Send through a random door</button>
-            <button type="button" onClick={restart}>Restart nginx</button>
+            <button type="button" onClick={restart}>Start over</button>
           </div>
         </div>
         <ol className="lab-log" aria-live="polite">
@@ -151,10 +208,12 @@ export function RealRun() {
 
       <h3 className="run-h">A fix we tested</h3>
       <p className="small run-sub">
-        Count a counter that is new in the last 5 minutes as activity. Against Prometheus 3.4.1 and a stub exporter,
-        after each first request the chart's query stayed 0 and this one read 1 for 5 minutes (
-        <a href={`${REPO_URL}/blob/main/evidence/query-test/run.log`}>log</a>). If Prometheus restarts without its data,
-        every counter looks new for 5 minutes, so each sleeping model wakes once.
+        A candidate, not a general fix: also count a counter that exists now but did not 5 minutes ago. Against
+        Prometheus 3.4.1 and a stub exporter, after each first request the chart's query stayed 0 and this one read 1
+        for about 5 minutes (<a href={`${REPO_URL}/blob/main/evidence/query-test/run.log`}>log</a>). It assumes nginx is
+        scraped without gaps. A scrape gap or Prometheus losing its history can wake a sleeping model by mistake, a
+        counter that goes stale before KEDA checks is still missed, and it can't recover a request hidden between two
+        scrapes.
       </p>
       <pre className="yaml">{FIX}</pre>
     </section>

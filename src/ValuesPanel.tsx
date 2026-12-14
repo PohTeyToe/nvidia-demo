@@ -20,13 +20,17 @@ interface Props {
 export function ValuesPanel({ onApply, onReset, applied, summary, rendered }: Props) {
   const [text, setText] = useState(EXAMPLE)
   const [errors, setErrors] = useState<string[]>([])
+  const [goErrors, setGoErrors] = useState<string[]>([])
+  const [maxDefault, setMaxDefault] = useState(false)
   const [showYaml, setShowYaml] = useState(false)
 
   const run = () => {
     const p = parseValues(text)
-    const errs = [...p.errors, ...(p.hpa ? validate(p.hpa) : [])]
-    setErrors(errs)
-    if (p.hpa && errs.length === 0) onApply(p.hpa)
+    const go = p.hpa ? validate(p.hpa) : []
+    setErrors(p.errors)
+    setGoErrors(go)
+    setMaxDefault(!!p.hpa && p.hpa.maxReplicas === undefined && go.some((e) => e.includes('maxReplicas')))
+    if (p.hpa && p.errors.length === 0 && go.length === 0) onApply(p.hpa)
   }
   const preview = (() => {
     const p = parseValues(text)
@@ -39,7 +43,7 @@ export function ValuesPanel({ onApply, onReset, applied, summary, rendered }: Pr
         <h2>Paste your own values</h2>
         <p>
           Paste the <code>hpa</code> block of an <code>inference_deployment</code>. The page checks it with the
-          chart's own rules, renders the autoscaler the chart would install, and replays the week above with it.
+          chart's own rules, renders the ScaledObject the chart would install, and replays the week above with it.
         </p>
       </div>
       <div className="values-grid">
@@ -52,14 +56,20 @@ export function ValuesPanel({ onApply, onReset, applied, summary, rendered }: Pr
               <button type="button" onClick={onReset}>Back to the buttons</button>
             )}
           </div>
-          {errors.length > 0 && (
+          {errors.length + goErrors.length > 0 && (
             <ul className="errors" role="alert">
               {errors.map((e) => (
                 <li key={e}>{e}</li>
               ))}
-              <li className="small">
-                Messages as written in <a href={LINKS.scaling}>scaling.go</a>.
-              </li>
+              {goErrors.map((e) => (
+                <li key={e}>{e}</li>
+              ))}
+              {goErrors.length > 0 && (
+                <li className="small">
+                  {maxDefault && 'maxReplicas defaults to 1 when you leave it out. '}
+                  Messages as written in <a href={LINKS.scaling}>scaling.go</a>.
+                </li>
+              )}
             </ul>
           )}
           {preview && preview.notes.length > 0 && (
@@ -74,22 +84,24 @@ export function ValuesPanel({ onApply, onReset, applied, summary, rendered }: Pr
           <div className="result-card">
             <span className="label">{applied ? 'Your values, same week as above' : 'The buttons above, right now'}</span>
             <dl>
-              <dt>GPU on</dt>
-              <dd>{summary.onHoursWeek.toFixed(0)} h a week</dd>
+              <dt>Copies running</dt>
+              <dd>{summary.onHoursWeek.toFixed(0)} copy-hours a week</dd>
               <dt>On with nobody using it</dt>
-              <dd>{summary.quietHoursWeek.toFixed(0)} h a week</dd>
+              <dd>{summary.quietHoursWeek.toFixed(0)} copy-hours a week</dd>
               <dt>Woke up</dt>
               <dd>{summary.wakesWeek} times</dd>
-              <dt>Messages that got an error first</dt>
+              <dt>Error replies (502)</dt>
+              <dd>{summary.bouncedWeek}</dd>
+              <dt>Messages that hit an error first</dt>
               <dd>{summary.turnedWeek} of {summary.servedWeek}</dd>
               <dt>Naps after</dt>
               <dd>{rendered.minReplicaCount === 0 ? `${rendered.cooldownPeriod} s quiet, plus up to 5 min for the request rate to fall to zero` : 'never (minReplicas is not 0)'}</dd>
             </dl>
           </div>
           <button type="button" className="link" onClick={() => setShowYaml((s) => !s)} aria-expanded={showYaml}>
-            {showYaml ? 'Hide' : 'Show'} the ScaledObject the chart renders
+            {showYaml ? 'Hide' : 'Show'} the ScaledObject the chart renders, named like the quickstart's qwen model
           </button>
-          {showYaml && <pre className="yaml">{renderYaml('my-model', rendered)}</pre>}
+          {showYaml && <pre className="yaml">{renderYaml('qwen', rendered)}</pre>}
         </div>
       </div>
     </section>
