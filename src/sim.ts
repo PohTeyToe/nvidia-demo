@@ -8,6 +8,8 @@ export const DT = 5
 const DAY = 86400
 const HPA_SYNC = 15 // kube-controller-manager --horizontal-pod-autoscaler-sync-period default
 const HPA_DOWN_WINDOW = 300 // HPA scaleDown stabilizationWindowSeconds default
+const SCRAPE = 30 // kube-prometheus-stack's default scrape interval: a request shows up at the next scrape
+const seenAt = (t: number) => Math.ceil(t / SCRAPE) * SCRAPE
 
 export type ScenarioId = 'office' | 'evening' | 'global' | 'own'
 
@@ -168,7 +170,7 @@ export function simulate(inp: SimInput): SimResult {
     const key = `${door}|${ok}`
     const counted = seen.has(key)
     seen.add(key)
-    if (counted) lastCounted = now
+    if (counted) lastCounted = seenAt(now)
     lastMsg = now
     if (now >= 0) {
       res.hits.push({ t: now, ok, door, counted })
@@ -221,7 +223,7 @@ export function simulate(inp: SimInput): SimResult {
     const inflight = running.length
     // KEDA: poll every 30 s
     if (Math.round(now - start) % POLLING_INTERVAL === 0) {
-      const active = inflight > 0 || now - lastCounted < RATE_WINDOW
+      const active = inflight > 0 || (now >= lastCounted && now - lastCounted < RATE_WINDOW)
       if (active) lastActive = now
       if (pods.length === 0 && active) {
         pods.push({ readyAt: now + wakeSeconds, load: 0 })
@@ -233,7 +235,7 @@ export function simulate(inp: SimInput): SimResult {
     }
     // HPA: 1..N while awake
     if (pods.length > 0 && Math.round(now - start) % HPA_SYNC === 0) {
-      const rateActive = now - lastCounted < RATE_WINDOW ? 1 : 0
+      const rateActive = now >= lastCounted && now - lastCounted < RATE_WINDOW ? 1 : 0
       const want = Math.min(maxCount, Math.max(1, minCount, Math.ceil(inflight / r.threshold), rateActive))
       recs.push({ t: now, n: want })
       while (recs.length && recs[0].t < now - HPA_DOWN_WINDOW) recs.shift()

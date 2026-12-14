@@ -1,0 +1,9 @@
+# examples/quickstart/helm/metrics-server-values.yaml with the kind values uncommented
+components:
+  - name: metrics-server
+    chart: catalogs/cluster_base/metrics_server
+    namespace: kube-system
+    values:
+      metrics-server:
+        args:
+          - --kubelet-insecure-tls

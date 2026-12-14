@@ -1,0 +1,9 @@
+public.ecr.aws/supabase/storage-api:v1.103.0 d41d83a851da
+public.ecr.aws/supabase/postgres:17.12.0.006 1fe65f641196
+public.ecr.aws/supabase/gotrue:v2.199.0 85c8323c0585
+golang:1.26-alpine ecb67f987aa1
+public.ecr.aws/supabase/mailpit:v1.31.3 ed9b00c609e7
+maven:3.9-eclipse-temurin-25 93b8a14ea2f4
+public.ecr.aws/supabase/postgrest:v16.6 5ce030c15350
+zricethezav/gitleaks:latest c00b6bd0aeb3
+public.ecr.aws/supabase/kong:2.8.1 1b53405d8680

@@ -26,9 +26,10 @@ export function Method() {
               Kubernetes HPA defaults: a 15 s sync and a 5-minute scale-down window (<a href={LINKS.hpaDefaults}>docs</a>).
             </li>
             <li>
-              The error a sleeping model returns (HTTP {MEASURED.zeroStatus}), the missed wake-ups and the wake time (
-              {MEASURED.wakeSeconds} s): measured on a kind cluster running CCluster's operators and its{' '}
-              <a href={LINKS.quickstart}>quickstart</a> model, Qwen2.5-0.5B on CPU. A large model on GPUs loads slower.
+              Measured on a kind cluster running CCluster's operators and its <a href={LINKS.quickstart}>quickstart</a>{' '}
+              model: a sleeping model answers HTTP {MEASURED.zeroStatus}; one message through a fresh nginx pod woke it
+              in {MEASURED.singleWoke} of {MEASURED.singleRuns} runs; KEDA's scale-up to pod Ready took {MEASURED.wakeSeconds} s
+              (median of 5). That is a 0.5B model on CPU. A large model on GPUs loads slower.
             </li>
             <li>
               GPU prices: <a href={PRICES.source}>Nebius on-demand</a>, checked {PRICES.checked}. H100 $4.50, L40S from

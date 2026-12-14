@@ -14,7 +14,7 @@ const RESTART_AT = 3 * 3600 // nginx restarted at 3 AM Monday
 const DAY = 86400
 const NAPS = [
   { s: 120, label: '2 min' },
-  { s: 1800, label: '30 min', note: 'chart default' },
+  { s: 1800, label: '30 min' },
   { s: 7200, label: '2 hours' },
 ]
 const SIZES = [
@@ -26,6 +26,7 @@ const START_HOUR = 6.5
 const HOUR_MS = 1500 // one simulated hour per 1.5 s
 const SLOW = 45 // simulated seconds per real second around a wake-up
 
+const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`
 const money = (n: number) =>
   n >= 10000 ? `$${Math.round(n / 1000)}k` : `$${Math.round(n).toLocaleString('en-US')}`
 
@@ -114,16 +115,16 @@ export default function App() {
   const status = !frame
     ? ''
     : lastBounce && !lastBounce.counted
-      ? `A message bounced off nginx door ${lastBounce.door + 1}. It was that door's first, so the wake trigger saw nothing.`
+      ? `Door ${lastBounce.door + 1}'s first message: not counted.`
       : lastBounce
-        ? 'A message bounced, and the trigger saw it. KEDA wakes the model at its next 30-second check.'
+        ? 'Counted. KEDA wakes it within 30 s.'
         : frame.copies === 0
-          ? 'Asleep. No GPU is billed.'
+          ? 'Asleep, no GPU billed.'
           : frame.ready === 0
-            ? 'Waking up. Messages bounce until the model is loaded.'
+            ? 'Waking up.'
             : frame.quiet
-              ? 'On, and nobody is using it.'
-              : 'Answering messages.'
+              ? 'On, nobody using it.'
+              : 'Answering.'
 
   return (
     <>
@@ -133,7 +134,8 @@ export default function App() {
           <span>Lights Out</span>
         </a>
         <nav>
-          <a href="#real">Real cluster</a>
+          <a href="#real">Real run</a>
+          <a href="#cost">Cost</a>
           <a href="#values">Your values</a>
           <a href="#method">Method</a>
         </nav>
@@ -147,12 +149,12 @@ export default function App() {
               After a restart, one message <em>can't wake</em> a sleeping CCluster model.
             </h1>
             <p className="source">
-              Each new nginx pod starts its request counter at 1, so the 5-minute rate stays 0. Seen on a real
-              cluster. <a href="#real">See the run</a>
+              nginx starts each new request counter at 1, so <code>rate()</code> stays 0.{' '}
+              <a href="#real">The real run</a>
             </p>
 
             <fieldset className="choices">
-              <legend>When do people use it?</legend>
+              <legend>Who uses it?</legend>
               <div className="chips">
                 {SCENARIOS.map((s) => (
                   <button key={s.id} type="button" aria-pressed={scenario === s.id} onClick={() => setScenario(s.id)} title={s.question}>
@@ -162,49 +164,24 @@ export default function App() {
               </div>
             </fieldset>
 
-            <div className="row2">
-              <fieldset className="choices">
-                <legend>Did nginx restart overnight?</legend>
-                <div className="chips">
-                  <button type="button" aria-pressed={restart} onClick={() => setRestart(true)}>Yes</button>
-                  <button type="button" aria-pressed={!restart} onClick={() => setRestart(false)}>No</button>
-                </div>
-              </fieldset>
-              <fieldset className="choices">
-                <legend>Let it sleep when nobody's around?</legend>
-                <div className="chips">
-                  <button type="button" aria-pressed={sleep && !custom} onClick={() => { setCustom(null); setSleep(true) }}>Yes</button>
-                  <button type="button" aria-pressed={!sleep && !custom} onClick={() => { setCustom(null); setSleep(false) }}>
-                    No <small>default</small>
-                  </button>
-                </div>
-              </fieldset>
-              <fieldset className="choices" disabled={!sleep || !!custom}>
-                <legend>Nap after</legend>
-                <div className="chips">
-                  {NAPS.map((n) => (
-                    <button key={n.s} type="button" aria-pressed={nap === n.s} onClick={() => setNap(n.s)}>
-                      {n.label}
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
-            </div>
+            <fieldset className="choices">
+              <legend>nginx restarted overnight?</legend>
+              <div className="chips">
+                <button type="button" aria-pressed={restart} onClick={() => setRestart(true)}>Yes</button>
+                <button type="button" aria-pressed={!restart} onClick={() => setRestart(false)}>No</button>
+              </div>
+            </fieldset>
 
             <div className="stats" aria-live="polite">
               <div>
-                <span className="label">Paid a year, nobody on</span>
-                <strong className="big">{money(sum.quietDollarsYear)}</strong>
-                <span className="small">
-                  {size.label}, ${price.toFixed(2)}/GPU-hour
-                </span>
+                <span className="label">Bounced this week</span>
+                <strong className={`big ${sum.bouncedWeek ? 'warn' : ''}`}>{sum.bouncedWeek}</strong>
+                <span className="small">{sum.uncountedWeek} never counted</span>
               </div>
               <div>
-                <span className="label">Messages bounced a week</span>
-                <strong className={`big ${sum.turnedWeek ? 'warn' : ''}`}>{sum.bouncedWeek}</strong>
-                <span className="small">
-                  {sum.bouncedWeek ? `${sum.uncountedWeek} never reached the wake trigger` : 'never asleep'}
-                </span>
+                <span className="label">Longest wait</span>
+                <strong className="big">{mmss(sum.longestWaitS)}</strong>
+                <span className="small">for a first reply</span>
               </div>
             </div>
           </div>
@@ -230,17 +207,68 @@ export default function App() {
               onAdd={(m) => setOwn((o) => [...o, m].sort((a, b) => a - b))}
               onClear={() => setOwn([])}
             />
-            <div className="sizes chips" role="group" aria-label="Model size">
-              {SIZES.map((s) => (
-                <button key={s.id} type="button" aria-pressed={size.id === s.id} onClick={() => setSize(s)}>
-                  {s.label}
-                </button>
-              ))}
-            </div>
           </div>
         </section>
 
         <RealRun />
+
+        <section className="panel" id="cost">
+          <div className="panel-head">
+            <h2>What sleeping saves</h2>
+            <p>The same week as the picture above. Sleeping frees the GPU; the price is the bounced messages.</p>
+          </div>
+          <div className="cost">
+            <div className="cost-controls">
+              <fieldset className="choices">
+                <legend>Let it sleep when nobody's around?</legend>
+                <div className="chips">
+                  <button type="button" aria-pressed={sleep && !custom} onClick={() => { setCustom(null); setSleep(true) }}>Yes</button>
+                  <button type="button" aria-pressed={!sleep && !custom} onClick={() => { setCustom(null); setSleep(false) }}>
+                    No <small>chart default</small>
+                  </button>
+                </div>
+              </fieldset>
+              <fieldset className="choices" disabled={!sleep || !!custom}>
+                <legend>Nap after</legend>
+                <div className="chips">
+                  {NAPS.map((n) => (
+                    <button key={n.s} type="button" aria-pressed={nap === n.s} onClick={() => setNap(n.s)}>
+                      {n.label}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+              <fieldset className="choices">
+                <legend>Model on</legend>
+                <div className="chips">
+                  {SIZES.map((s) => (
+                    <button key={s.id} type="button" aria-pressed={size.id === s.id} onClick={() => setSize(s)}>
+                      {s.label}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+              {custom && <p className="small">Using your pasted values. <button type="button" className="link" onClick={() => setCustom(null)}>Back to the buttons</button></p>}
+            </div>
+            <div className="stats cost-stats" aria-live="polite">
+              <div>
+                <span className="label">Paid a year, nobody on</span>
+                <strong className="big">{money(sum.quietDollarsYear)}</strong>
+                <span className="small">{size.label}, ${price.toFixed(2)} per GPU-hour</span>
+              </div>
+              <div>
+                <span className="label">Whole GPU bill a year</span>
+                <strong className="big">{money(sum.billDollarsYear)}</strong>
+                <span className="small">on {Math.round(sum.onHoursWeek)} of 168 hours a week</span>
+              </div>
+              <div>
+                <span className="label">Bounced a week</span>
+                <strong className={`big ${sum.bouncedWeek ? 'warn' : ''}`}>{sum.bouncedWeek}</strong>
+                <span className="small">{sum.wakesWeek} wake-ups</span>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <ValuesPanel
           onApply={(h) => setCustom(h)}

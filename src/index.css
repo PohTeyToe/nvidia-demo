@@ -155,3 +155,8 @@ footer p { margin: 4px 0; }
 .run-log .t { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--muted); }
 @media (max-width: 900px) { .lab { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .door.missed { animation: none; } .door { transition: none; } }
+
+.cost { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 24px; align-items: start; }
+.cost-stats { grid-template-columns: repeat(3, 1fr); margin-top: 0; }
+@media (max-width: 900px) { .cost { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .cost-stats { grid-template-columns: 1fr 1fr; } }

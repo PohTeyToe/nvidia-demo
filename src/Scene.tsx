@@ -18,7 +18,7 @@ interface Props {
 }
 
 const W = 640
-const DOORS = [168, 206, 244, 282] // y of the four nginx doors
+const DOORS = [166, 206, 246, 286] // y of the four nginx doors
 const H = 420
 
 function skyColors(h: number): [string, string] {
@@ -191,16 +191,18 @@ export function Scene({ t, frame, hits, scenario, quietDollarsToday, playing, li
       {/* nginx: the cluster's front doors. The bell lights while the wake trigger can see a
           request that came through that door (the last 5 minutes). */}
       <g>
-        <text x={410} y={150} textAnchor="middle" fontSize={10} fontWeight={800} fill={night ? '#e6ebf7' : '#1d2433'} letterSpacing={0.5}>NGINX</text>
+        <rect x={364} y={134} width={72} height={18} rx={5} fill="#1d2433" />
+        <text x={400} y={147} textAnchor="middle" fontSize={11} fontWeight={800} fill="#ffd34d" letterSpacing={1}>NGINX</text>
         {DOORS.map((y, d) => {
           const rung = hits.some((x) => x.door === d && x.counted && x.t <= t && x.t > t - 300)
           return (
             <g key={d}>
-              <rect x={392} y={y - 15} width={36} height={30} rx={5} fill="#f6efe2" stroke="#1d2433" strokeWidth={2} />
-              <rect x={402} y={y - 9} width={16} height={24} rx={2} fill="#a86b3c" />
-              <circle cx={414} cy={y + 3} r={1.6} fill="#ffd34d" />
-              <circle cx={436} cy={y - 10} r={5} fill={rung ? '#ffd34d' : '#9aa3b5'} stroke="#1d2433" strokeWidth={1.3} />
-              {rung && <circle cx={436} cy={y - 10} r={9} fill="none" stroke="#ffd34d" strokeWidth={2} className={playing ? 'ring' : ''} />}
+              <rect x={372} y={y - 17} width={50} height={34} rx={6} fill="#f6efe2" stroke="#1d2433" strokeWidth={2} />
+              <rect x={386} y={y - 11} width={20} height={28} rx={2} fill="#a86b3c" />
+              <circle cx={401} cy={y + 3} r={2} fill="#ffd34d" />
+              <text x={378} y={y - 4} fontSize={9} fontWeight={800} fill="#1d2433">{d + 1}</text>
+              <circle cx={432} cy={y - 10} r={6} fill={rung ? '#ffd34d' : '#9aa3b5'} stroke="#1d2433" strokeWidth={1.4} />
+              {rung && <circle cx={432} cy={y - 10} r={10} fill="none" stroke="#ffd34d" strokeWidth={2} className={playing ? 'ring' : ''} />}
             </g>
           )
         })}
@@ -209,7 +211,7 @@ export function Scene({ t, frame, hits, scenario, quietDollarsToday, playing, li
       {/* messages fly over as paper planes to one of the doors */}
       {packets.map((p, i) => {
         const lift = 30 + (i % 3) * 18
-        const tx = 388
+        const tx = 368
         const ty = DOORS[p.door]
         const at = (u: number) => {
           const x0 = 150, y0 = 190

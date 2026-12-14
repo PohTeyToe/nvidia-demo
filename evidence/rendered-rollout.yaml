@@ -1,0 +1,125 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  annotations:
+    argocd.argoproj.io/tracking-id: ccluster-quickstart_qwen-qwen:argoproj.io/Rollout:qwen/qwen
+    rollout.argoproj.io/revision: "1"
+  creationTimestamp: "2026-12-14T08:30:21Z"
+  generation: 3
+  name: qwen
+  namespace: qwen
+  resourceVersion: "4655"
+  uid: 0c48154b-fd5e-406a-845f-1e34e396ae10
+spec:
+  paused: false
+  progressDeadlineSeconds: 3600
+  replicas: 1
+  revisionHistoryLimit: 1
+  selector:
+    matchLabels:
+      platform.centml.ai/deployment-id: qwen
+  strategy:
+    canary:
+      maxSurge: 0
+      maxUnavailable: 1
+  template:
+    metadata:
+      annotations:
+        platform.centml.ai/deployment-id: qwen
+        platform.centml.ai/revision-number: "1"
+        proxy.istio.io/config: |-
+          proxyStatsMatcher:
+            inclusionRegexps:
+            - "http\\.inbound.*downstream_rq.*"
+      labels:
+        ccluster.nvidia.com/component-type: user-container
+        platform.centml.ai/custom_metrics: enabled
+        platform.centml.ai/deployment-id: qwen
+        platform.centml.ai/revision-number: "1"
+    spec:
+      containers:
+      - args:
+        - --hf-repo
+        - Qwen/Qwen2.5-0.5B-Instruct-GGUF
+        - --hf-file
+        - qwen2.5-0.5b-instruct-q4_k_m.gguf
+        - --host
+        - 0.0.0.0
+        - --port
+        - "8080"
+        env:
+        - name: OMP_NUM_THREADS
+          value: "1"
+        image: ghcr.io/ggml-org/llama.cpp:server-b11706
+        name: user-container
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        - containerPort: 15020
+          name: http-monitoring
+          protocol: TCP
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          successThreshold: 1
+        resources:
+          limits:
+            cpu: "2"
+            memory: 2Gi
+          requests:
+            cpu: 200m
+            memory: 2Gi
+        volumeMounts:
+        - mountPath: /dev/shm
+          name: dshm
+      enableServiceLinks: false
+      tolerations:
+      - effect: NoSchedule
+        key: dedicated_compute
+        operator: Equal
+        value: "true"
+      volumes:
+      - emptyDir:
+          medium: Memory
+          sizeLimit: 512Mi
+        name: dshm
+status:
+  HPAReplicas: 1
+  availableReplicas: 1
+  blueGreen: {}
+  canary: {}
+  conditions:
+  - lastTransitionTime: "2026-12-14T08:30:21Z"
+    lastUpdateTime: "2026-12-14T08:30:21Z"
+    message: RolloutCompleted
+    reason: RolloutCompleted
+    status: "True"
+    type: Completed
+  - lastTransitionTime: "2026-12-14T08:30:51Z"
+    lastUpdateTime: "2026-12-14T08:30:51Z"
+    message: Rollout is healthy
+    reason: RolloutHealthy
+    status: "True"
+    type: Healthy
+  - lastTransitionTime: "2026-12-14T08:30:21Z"
+    lastUpdateTime: "2026-12-14T08:30:51Z"
+    message: ReplicaSet "qwen-766bc58c76" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: "True"
+    type: Progressing
+  - lastTransitionTime: "2026-12-14T08:30:51Z"
+    lastUpdateTime: "2026-12-14T08:30:51Z"
+    message: Rollout has minimum availability
+    reason: AvailableReason
+    status: "True"
+    type: Available
+  currentPodHash: 766bc58c76
+  currentStepHash: 5ffbfbbd64
+  observedGeneration: "3"
+  phase: Healthy
+  readyReplicas: 1
+  replicas: 1
+  selector: platform.centml.ai/deployment-id=qwen
+  stableRS: 766bc58c76
+  updatedReplicas: 1

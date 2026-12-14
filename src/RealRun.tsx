@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { LINKS, MEASURED, RUN_LOG } from './facts'
+import { LINKS, MEASURED, REPO_URL, RUN_LOG } from './facts'
 
 // Knock on nginx's doors yourself. Same rules as the cluster we ran: each nginx pod keeps
 // its own request counter, a new counter starts at 1, and KEDA wakes the model only when
@@ -67,7 +67,7 @@ export function RealRun() {
       add('KEDA check: active. Scale 0 to 1. The model starts loading.', 'plain')
       setModel('waking')
       later(MEASURED.wakeSeconds, () => {
-        add(`Model ready ${MEASURED.wakeSeconds} s later. Try a door again.`, 'good')
+        add(`Pod Ready ${MEASURED.wakeSeconds} s later (the median we measured). Try a door again.`, 'good')
         setModel('awake')
       })
     })
@@ -135,7 +135,10 @@ export function RealRun() {
 
       <h3 className="run-h">What the real cluster logged</h3>
       <p className="small run-sub">
-        {MEASURED.setup}. Wake trigger as rendered from <a href={LINKS.scaledObject}>scaled-object.yaml</a>.
+        One message through a fresh nginx pod woke the model in {MEASURED.singleWoke} of {MEASURED.singleRuns} runs.
+        In runs 2 and 3 the second message happened to land on the same pod, and that woke it. Setup: {MEASURED.setup}.
+        Wake trigger as rendered from <a href={LINKS.scaledObject}>scaled-object.yaml</a>.{' '}
+        <a href={`${REPO_URL}/blob/main/evidence/RESULTS.md`}>All logs</a>
       </p>
       <ol className="run-log">
         {RUN_LOG.map((r, i) => (
@@ -145,6 +148,22 @@ export function RealRun() {
           </li>
         ))}
       </ol>
+
+      <h3 className="run-h">A fix we tested</h3>
+      <p className="small run-sub">
+        Count a counter that is new in the last 5 minutes as activity. Against Prometheus 3.4.1 and a stub exporter,
+        after each first request the chart's query stayed 0 and this one read 1 for 5 minutes (
+        <a href={`${REPO_URL}/blob/main/evidence/query-test/run.log`}>log</a>). If Prometheus restarts without its data,
+        every counter looks new for 5 minutes, so each sleeping model wakes once.
+      </p>
+      <pre className="yaml">{FIX}</pre>
     </section>
   )
 }
+
+const FIX = `clamp_max(
+  (sum(rate(nginx_ingress_controller_requests{...}[5m])) or on() vector(0))
+  + (count(nginx_ingress_controller_requests{...}
+       unless nginx_ingress_controller_requests{...} offset 5m) or on() vector(0)),
+  1
+)`

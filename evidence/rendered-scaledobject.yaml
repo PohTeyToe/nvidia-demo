@@ -1,0 +1,94 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  annotations:
+    argocd.argoproj.io/tracking-id: ccluster-quickstart_qwen-qwen:keda.sh/ScaledObject:qwen/qwen-scaledobject
+  creationTimestamp: "2026-12-14T08:30:21Z"
+  finalizers:
+  - finalizer.keda.sh
+  generation: 1
+  labels:
+    app: qwen
+    scaledobject.keda.sh/name: qwen-scaledobject
+  name: qwen-scaledobject
+  namespace: qwen
+  resourceVersion: "4660"
+  uid: 1d06417b-0662-41ad-a078-5c708bd70462
+spec:
+  cooldownPeriod: 120
+  initialCooldownPeriod: 120
+  maxReplicaCount: 2
+  minReplicaCount: 0
+  pollingInterval: 30
+  scaleTargetRef:
+    apiVersion: argoproj.io/v1alpha1
+    kind: Rollout
+    name: qwen
+  triggers:
+  - metadata:
+      metricName: qwen-envoy-rq-active
+      query: |-
+        sum(
+          max by (pod) (
+            envoy_http_downstream_rq_active{
+              namespace="qwen",
+              deployment_id="qwen",
+              http_conn_manager_prefix="inbound_0.0.0.0_8080"
+            }
+          )
+        ) or on() vector(0)
+      serverAddress: http://prometheus-op-kube-prometh-prometheus.prometheus.svc.cluster.local:9090
+      threshold: "1"
+    type: prometheus
+  - metadata:
+      activationThreshold: "0"
+      metricName: qwen-istio-rps
+      query: |-
+        clamp_max(
+          sum(
+            rate(
+              nginx_ingress_controller_requests{
+                exported_namespace="qwen",
+                ingress="qwen",
+              }[5m]
+            )
+          ),
+          1
+        ) or on() vector(0)
+      serverAddress: http://prometheus-op-kube-prometh-prometheus.prometheus.svc.cluster.local:9090
+      threshold: "1"
+    type: prometheus
+status:
+  authenticationsTypes: ""
+  conditions:
+  - message: ScaledObject is defined correctly and is ready for scaling
+    reason: ScaledObjectReady
+    status: "True"
+    type: Ready
+  - message: Scaler cooling down because triggers are not active
+    reason: ScalerCooldown
+    status: "False"
+    type: Active
+  - message: No fallbacks are active on this scaled object
+    reason: NoFallbackFound
+    status: "False"
+    type: Fallback
+  - status: "False"
+    type: Paused
+  externalMetricNames:
+  - s0-prometheus
+  - s1-prometheus
+  hpaName: keda-hpa-qwen-scaledobject
+  originalReplicaCount: 1
+  scaleTargetGVKR:
+    group: argoproj.io
+    kind: Rollout
+    resource: rollouts
+    version: v1alpha1
+  scaleTargetKind: argoproj.io/v1alpha1.Rollout
+  triggersActivity:
+    s0-prometheus:
+      isActive: false
+    s1-prometheus:
+      isActive: false
+  triggersTypes: prometheus
