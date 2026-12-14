@@ -83,14 +83,15 @@ export function RealRun() {
       const p = Math.floor(t / 30)
       if (p > L.polls) {
         L.polls = p
-        const active = L.risenAt !== null && t - L.risenAt < 300
+        // rate()[5m] keeps a rise while the sample before it is still in the window
+        const active = L.risenAt !== null && t - L.risenAt < 300 - 30
         if (active) L.activeAt = t
         if (L.model === 'seen' && active) {
           add(t, 'KEDA check: active. Scale 0 to 1. The model starts loading.', 'plain')
           L.model = 'waking'
           L.wakeAt = t + MEASURED.wakeSeconds
         } else if (L.model === 'awake' && !active && t - L.activeAt >= COOLDOWN) {
-          add(t, `KEDA check: no rise for 5 minutes, then a ${COOLDOWN} s cooldown. Scale 1 to 0. Asleep again.`, 'plain')
+          add(t, `KEDA check: the trigger is inactive and more than ${COOLDOWN} s have passed since KEDA last saw activity. Scale 1 to 0. Asleep again.`, 'plain')
           L.model = 'asleep'
         }
       }

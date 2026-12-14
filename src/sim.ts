@@ -10,6 +10,9 @@ const HPA_SYNC = 15 // kube-controller-manager --horizontal-pod-autoscaler-sync-
 const HPA_DOWN_WINDOW = 300 // HPA scaleDown stabilizationWindowSeconds default
 const SCRAPE = 30 // kube-prometheus-stack's default scrape interval
 const SCRAPE_OFFSET = 15 // Prometheus scrapes and KEDA polls run on their own clocks
+// rate(x[5m]) sees a rise while both samples around it are in the window: the lower one
+// leaves one scrape interval before the 5 minutes after the scrape that saw the rise.
+const VISIBLE = RATE_WINDOW - SCRAPE
 
 export type ScenarioId = 'office' | 'evening' | 'global' | 'own'
 
@@ -234,7 +237,7 @@ export function simulate(inp: SimInput): SimResult {
     const inflight = running.length
     // KEDA: poll every 30 s
     if (Math.round(now - start) % POLLING_INTERVAL === 0) {
-      const active = inflight > 0 || now - lastIncrease < RATE_WINDOW
+      const active = inflight > 0 || now - lastIncrease < VISIBLE
       if (active) lastActive = now
       if (pods.length === 0 && active && maxCount > 0) {
         pods.push({ readyAt: now + wakeSeconds, load: 0 })
@@ -246,7 +249,7 @@ export function simulate(inp: SimInput): SimResult {
     }
     // HPA: 1..N while awake
     if (pods.length > 0 && Math.round(now - start) % HPA_SYNC === 0) {
-      const rateActive = now - lastIncrease < RATE_WINDOW ? 1 : 0
+      const rateActive = now - lastIncrease < VISIBLE ? 1 : 0
       const want = Math.min(maxCount, Math.max(1, minCount, Math.ceil(inflight / r.threshold), rateActive))
       recs.push({ t: now, n: want })
       while (recs.length && recs[0].t < now - HPA_DOWN_WINDOW) recs.shift()

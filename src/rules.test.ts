@@ -25,6 +25,7 @@ describe('chart rules (scaling.go, scaled-object.yaml)', () => {
     ])
     expect(parseValues('maxReplicas: 2147483648').errors[0]).toMatch(/int32/)
     expect(parseValues('maxReplicas: 2147483647').errors).toEqual([])
+    expect(parseValues('cooldownPeriod: 9007199254740993').errors[0]).toMatch(/int32/)
   })
 })
 

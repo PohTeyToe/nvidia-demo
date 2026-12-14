@@ -111,7 +111,7 @@ KEDA timing comes from `KEDAScaleTargetDeactivated` events. "Spec 0 seen" and "p
 | control, t2 runs 2 and 3 (single waking 502) | 120 | | | +402 s, +387 s, +407 s | |
 | d1 | **1800 (chart default)** | D1_WQ0 | D1_INACT | **D1_DEACT** | D1_GONE |
 
-With cooldown 120 the tail is about 5 to 6.5 minutes: the `[5m]` rate window has to empty, then the 120 s cooldown runs, then the next 30 s poll acts. Main runs (w1 to w3): 346 to 388 s. All 8 cooldown-120 tails in the table: 346 to 407 s.
+With cooldown 120 the tail is about 5 to 6.5 minutes: the wake query falls back to 0 once the `[5m]` window no longer holds a rise, and KEDA scales to zero at the first poll more than 120 s after the last poll that saw the trigger active. Main runs (w1 to w3): 346 to 388 s. All 8 cooldown-120 tails in the table: 346 to 407 s.
 
 ## 5. 1 → 2 scale-up with 4 concurrent long generations (averageValue 1)
 

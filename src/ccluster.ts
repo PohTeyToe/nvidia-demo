@@ -62,7 +62,6 @@ export function render(h: Hpa): Rendered {
   const max = h.maxReplicas ?? 1
   if (min === max && max > 0) notes.push('minReplicas equals maxReplicas, so the replica count never changes.')
   if (min === 0) notes.push('minReplicas 0 lets the model sleep. Waking needs nginx request metrics in Prometheus.')
-  if (max === 0) notes.push('The chart accepts maxReplicas 0, but then the model can never start.')
   return {
     minReplicaCount: min,
     maxReplicaCount: max,
@@ -168,6 +167,10 @@ export function parseValues(text: string): ParseResult {
     const bits = k === 'minReplicas' || k === 'maxReplicas' ? 32 : 64
     if (v < -(1n << BigInt(bits - 1)) || v >= 1n << BigInt(bits - 1)) {
       errors.push(`hpa.${k} ${v} does not fit the chart's int${bits} field.`)
+      continue
+    }
+    if (k === 'cooldownPeriod' && v >= 1n << 31n) {
+      errors.push("CCluster accepts this int64, but KEDA's cooldown fields require int32. Use a value from 0 to 2147483647.")
       continue
     }
     if (k === 'averageValue' && v > BigInt(MAX_AVERAGE_VALUE)) {

@@ -27,14 +27,15 @@ export function ValuesPanel({ onApply, onReset, applied, summary, rendered }: Pr
   const run = () => {
     const p = parseValues(text)
     const go = p.hpa ? validate(p.hpa) : []
-    setErrors(p.errors)
+    const keda = p.hpa?.maxReplicas === 0 ? ["CCluster's validator accepts maxReplicas 0, but KEDA rejects it. Choose maxReplicas of at least 1."] : []
+    setErrors([...p.errors, ...keda])
     setGoErrors(go)
     setMaxDefault(!!p.hpa && p.hpa.maxReplicas === undefined && go.some((e) => e.includes('maxReplicas')))
-    if (p.hpa && p.errors.length === 0 && go.length === 0) onApply(p.hpa)
+    if (p.hpa && p.errors.length + keda.length === 0 && go.length === 0) onApply(p.hpa)
   }
   const preview = (() => {
     const p = parseValues(text)
-    return p.hpa && p.errors.length === 0 && validate(p.hpa).length === 0 ? render(p.hpa) : null
+    return p.hpa && p.errors.length === 0 && validate(p.hpa).length === 0 && p.hpa.maxReplicas !== 0 ? render(p.hpa) : null
   })()
 
   return (

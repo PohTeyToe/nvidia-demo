@@ -26,7 +26,7 @@ export function WeekGrid({ frames, hits }: { frames: Frame[]; hits: Hit[] }) {
   const H = 7 * ROW + 28
   return (
     <figure className="week">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="The week hour by hour: when a GPU was answering, held with nobody on, or asleep">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="The week hour by hour: recent activity, GPU held with nobody on, or asleep">
         {[0, 6, 12, 18, 24].map((h) => (
           <text key={h} x={LEFT + h * CELL} y={14} fontSize={15} fill="#55607a" textAnchor={h === 24 ? 'end' : 'middle'}>
             {String(h).padStart(2, '0')}
@@ -55,10 +55,11 @@ export function WeekGrid({ frames, hits }: { frames: Frame[]; hits: Hit[] }) {
         ))}
       </svg>
       <figcaption className="legend">
-        <span><i className="busy" />answering</span>
+        <span><i className="busy" />recent activity or replies in flight</span>
         <span><i className="quiet" />GPU held, nobody on</span>
         <span><i className="off" />asleep, GPU given back</span>
         <span><i className="err" />an error reply that hour</span>
+        <span className="small">Green needs activity in at least a quarter of the hour; otherwise the more common of idle and asleep shows.</span>
       </figcaption>
     </figure>
   )
