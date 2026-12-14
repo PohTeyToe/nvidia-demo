@@ -26,3 +26,17 @@ KEDAScaleTargetActivated event: +22.5 s
 pod created +22.5 s, container started +42.5 s, pod Ready +54.5 s (activation->Ready 32.0 s)
 first 200: request #12 sent +59.2 s, completed +78.1 s (that request took 18.277511 s)
 scale-down from last request end 09:50:17: wake query 0 at +286.2 s, SO Active=False +279.4 s, KEDAScaleTargetDeactivated +364.4 s, rollout spec 0 seen +368.4 s, pod gone +369.4 s
+## run s1
+requests sent: 8 {'502': 7, '200': 1}; first request 10:13:14.900
+wake query first >0 (15s poll): +6.9 s
+KEDAScaleTargetActivated event: +7.1 s
+pod created +7.1 s, container started +17.1 s, pod Ready +38.1 s (activation->Ready 31.0 s)
+first 200: request #8 sent +39.9 s, completed +90.4 s (that request took 50.346885 s)
+scale-down from last request end 10:14:45: wake query 0 at +295.9 s, SO Active=False +311.0 s, KEDAScaleTargetDeactivated +396.7 s, rollout spec 0 seen +401.9 s, pod gone +403.4 s
+## run d1
+requests sent: 8 {'502': 7, '200': 1}; first request 11:08:43.670
+wake query first >0 (15s poll): +14.9 s
+KEDAScaleTargetActivated event: +15.3 s
+pod created +16.3 s, container started +17.3 s, pod Ready +38.3 s (activation->Ready 23.0 s)
+first 200: request #8 sent +44.7 s, completed +97.0 s (that request took 50.444725 s)
+scale-down from last request end 11:10:20: wake query 0 at +311.3 s, SO Active=False +313.0 s, KEDAScaleTargetDeactivated +2078.4 s, rollout spec 0 seen +2084.7 s, pod gone +2085.3 s

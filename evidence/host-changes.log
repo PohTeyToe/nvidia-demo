@@ -1,3 +1,6 @@
 orig inotify: 128 127045
 fs.inotify.max_user_instances = 512
 fs.inotify.max_user_watches = 524288
+fs.inotify.max_user_instances = 128
+fs.inotify.max_user_watches = 127045
+restored 2026-12-14T11:46:12Z

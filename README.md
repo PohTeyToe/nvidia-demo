@@ -13,7 +13,8 @@ per status code, and a new one starts at 1. So the first request a fresh nginx p
 sleeping model creates its counter at 1, `rate()` sees no rise, and KEDA never wakes the model.
 On a real cluster running CCluster's operators and quickstart, one message through a fresh nginx
 pod woke the model in 0 of 3 runs. A second message through the same nginx pod woke it every
-time, once Prometheus had scraped its earlier value. Everything is in [`evidence/RESULTS.md`](evidence/RESULTS.md), with the raw logs.
+time, once Prometheus had scraped its earlier value. Filed as
+[NVIDIA/ccluster#401](https://github.com/NVIDIA/ccluster/issues/401). Everything is in [`evidence/RESULTS.md`](evidence/RESULTS.md), with the raw logs.
 
 A candidate fix that also counts counters new in the last 5 minutes is in the page's "A fix we
 tested" and in [`evidence/query-test/`](evidence/query-test/), checked against Prometheus 3.4.1

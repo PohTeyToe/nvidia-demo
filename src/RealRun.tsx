@@ -196,7 +196,8 @@ export function RealRun() {
         One message through a fresh nginx pod woke the model in {MEASURED.singleWoke} of {MEASURED.singleRuns} runs.
         In runs 2 and 3 the second message happened to land on the same pod, and that woke it. Setup: {MEASURED.setup}.
         Wake trigger as rendered from <a href={LINKS.scaledObject}>scaled-object.yaml</a>.{' '}
-        <a href={`${REPO_URL}/blob/main/evidence/RESULTS.md`}>All logs</a>
+        <a href={`${REPO_URL}/blob/main/evidence/RESULTS.md`}>All logs</a> ·{' '}
+        <a href="https://github.com/NVIDIA/ccluster/issues/401">Filed as CCluster issue #401</a>
       </p>
       <ol className="run-log">
         {RUN_LOG.map((r, i) => (

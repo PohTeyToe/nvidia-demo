@@ -1,13 +1,13 @@
 # CCluster inference_deployment scale-to-zero: measured results
 
-All times UTC, 2026-12-14. Every number below comes from a file in `logs/`; the file is named next to it.
+All times UTC, 2026-12-14. Every number below comes from a file in this folder (raw logs in `logs/`); the file is named next to it.
 
 ## Setup
 
 - **ccluster commit:** `cdcaccc8bc5a256d89536fa81e9965c938a02bc1` (main, 2026-12-10, "test(catalogs): guard in-place inference session affinity (#373)").
 - **Path: operator path, not the helm fallback.** One kind cluster (`ccluster-cp`) registers itself, following README "Developing CCluster" and `examples/quickstart/`. The one difference from the README: Go is not installed on this box, so instead of `make build load deploy` I installed the published dev build of this same commit: charts `oci://ghcr.io/nvidia/charts/ccluster-cp` and `ccluster-ip` at `0.1.2-dev.237`, images `ghcr.io/nvidia/ccluster-{cp,ip}-operator:cdcaccc8bc5a`. I used the `make deploy-cp` settings (Argo CD on, DNS off, base domain `example.com`). Argo CD synced every catalog chart from GitHub at `cdcaccc8bc5a` (`setup.log`, `versions.txt`).
 - What I applied, in order: `examples/quickstart/manifests/v1alpha1_cclinfraplane.yaml`. Then, through `examples/quickstart/helm/componentset` in namespace `ccluster-quickstart` with `infraPlane=ccluster-local`: `metrics-server` (with the kind `--kubelet-insecure-tls` value uncommented), `dependencies` (`dependencies-values.yaml` unchanged), and `qwen` (`qwen-values.yaml` plus the `hpa` block below). I did not apply `manifests/v1alpha1_cclcomponentset.yaml`, because its keda and argo-rollouts components duplicate the ones in `dependencies`. Copies of all values files are in `values/`.
-- `hpa` for the main runs: `minReplicas: 0, maxReplicas: 2, averageValue: 1, cooldownPeriod: 120`. The rendered ScaledObject is in `rendered-scaledobject.yaml`. Note that `initialCooldownPeriod` takes the same value as `cooldownPeriod`.
+- `hpa` for the main runs: `minReplicas: 0, maxReplicas: 2, averageValue: 1, cooldownPeriod: 120`. The rendered ScaledObject is in `rendered-scaledobject.yaml` (and `logs/rendered-scaledobject-default-cooldown.yaml` for the 1800 run). Note that `initialCooldownPeriod` takes the same value as `cooldownPeriod`.
 - Model URL: `https://qwen.nginx.ccluster-local.ccluster-quickstart.example.com`, called with `curl -k --resolve ...:443:172.18.0.3`. That IP is the ingress LoadBalancer address from cloud-provider-kind (the private-ingress-IP route from the quickstart). No DNS and no Let's Encrypt.
 - Timings: setup started 08:20:44, operators were up at 08:22:37, dependencies took 08:23:52 to 08:29:58, and qwen was RolloutComplete at 08:31:00.
 
@@ -66,7 +66,7 @@ Method (`t2.sh`): delete all 4 ingress-nginx controller pods (new pod names mean
 | 3 | req1 | 09:09:32.303 | 502, 13 ms | bdvnh (new `bdvnh\|502\|1`) | 0 in all 24 samples | no | no |
 | 3 | req2 | 09:15:34.911 | 502, 11 ms | bdvnh (1→2) | 0.0037 from +40 s | yes, +47 s (09:16:22) | +62 s |
 
-Run 1 ended after req2's 6-minute window with the deployment still at 0 (`markers.log` 08:46:41: `spec=0 pods=0 wake=0`). The driver's extra phase, which would send more requests until it woke, only ran in runs 2 and 3, and they woke on req2.
+Run 1 ended after req2's 6-minute window with the deployment still at 0 (`markers.log` 08:46:41: `spec=0 pods=0 wake=0`). After run 1 I added an extra phase to `t2.sh` that keeps sending one request a minute until it wakes. Runs 2 and 3 never reached it, because they woke on req2.
 
 **Control, counters not freshly reset** (`control.sh`). With a 502 series already present for pod fg759 (`fg759|502|1`, left over from run 1), I sent ONE request straight to fg759 through `kubectl port-forward pod/...:443`:
 
@@ -89,12 +89,12 @@ Method (`t3.sh`): from zero and steady, send the request, and every 5 s after it
 | w3 | image cached | 9 | +26.4 s | +26.4 → +27.4 s | **+37.4 s** | +43.0 → **+58.3 s** | 15.2 s |
 | c1 | image removed from the node (`crictl rmi`) | 12 | +22.5 s | +22.5 → +42.5 s (pull 19.373 s) | **+54.5 s** | +59.2 → **+78.1 s** | 18.3 s |
 | s1 | image cached, Istio sidecar on (see 5) | 8 | +7.1 s | +7.1 → +17.1 s | **+38.1 s** | +39.9 → **+90.4 s** | 50.3 s |
-| d1 | image cached, cooldown 1800 | 8 | D1_ACT | | D1_READY | D1_200 | D1_GEN |
+| d1 | image cached, cooldown 1800 | 8 | +15.3 s | +16.3 → +17.3 s | **+38.3 s** | +44.7 → **+97.0 s** | 50.4 s |
 
 - Activation to Ready was 20 to 21 s in w1 and w2, 11 s in w3, and 32 s in c1 (19.4 s of that was the image pull). In the llama.cpp log, 5.2 to 5.4 s pass between `llama_server: initializing` and `loading model` in all six runs, then 2.4 to 9.1 s more until `model loaded`; the readiness probe runs every 10 s.
 - **Model cache: not measured.** The quickstart's values leave `enableNodeModelCache: false` and mount no volume, so every new pod starts with an empty container filesystem and `--hf-repo` has to get the GGUF again. I did not separately confirm that the ~5 s gap before `loading model` is the download.
 - **Cold node**, run c1: there is a single kind node, so "cold" means I removed the llama.cpp image from it before the run. The pull took 19.373 s for 309 MB (`events.log`). This is one run, as asked.
-- The first generation on a new pod was slow: 0.32 to 1.20 tokens/s at eval in the six runs (`t3-*-qwen.log` print_timing). The very first request after deploy got 5.57 tokens/s. llama.cpp logs `n_threads = 6` against a 2-CPU limit. The box was also shared with other work (see "What went wrong"). I did not isolate the cause.
+- The first generation on a new pod was slow: 0.32 to 1.20 tokens/s at eval in the six runs (w1 0.66, w2 0.80, w3 1.20, c1 0.76, s1 0.32, d1 0.32) (`t3-*-qwen.log` print_timing). The very first request after deploy got 5.57 tokens/s. llama.cpp logs `n_threads = 6` against a 2-CPU limit. The box was also shared with other work (see "What went wrong"). I did not isolate the cause.
 - Wake from a single request with no retries (from test 2 and the control): KEDA activated at +27, +42 and +47 s, and the pod was Ready at +43, +62 and +68 s after the waking request.
 
 ## 4. Scale-down tail: from the end of the last request to replicas 0
@@ -109,9 +109,9 @@ KEDA timing comes from `KEDAScaleTargetDeactivated` events. "Spec 0 seen" and "p
 | c1 | 120 | +286.2 s | +279.4 s | +364.4 s | +369.4 s |
 | s1 (sidecar) | 120 | +295.9 s | +311.0 s | +396.7 s | +403.4 s |
 | control, t2 runs 2 and 3 (single waking 502) | 120 | | | +402 s, +387 s, +407 s | |
-| d1 | **1800 (chart default)** | D1_WQ0 | D1_INACT | **D1_DEACT** | D1_GONE |
+| d1 | **1800 (chart default; `hpa.cooldownPeriod` omitted)** | +311.3 s | +313.0 s | **+2078.4 s** (34m38s) | +2085.3 s |
 
-With cooldown 120 the tail is about 5 to 6.5 minutes: the wake query falls back to 0 once the `[5m]` window no longer holds a rise, and KEDA scales to zero at the first poll more than 120 s after the last poll that saw the trigger active. Main runs (w1 to w3): 346 to 388 s. All 8 cooldown-120 tails in the table: 346 to 407 s.
+With the chart default the tail was 34m38s for one run: about 5 min for the wake query to reach 0, plus the 1800 s cooldown (`rendered-scaledobject-default-cooldown.yaml`: cooldownPeriod 1800, initialCooldownPeriod 1800). With cooldown 120 the tail is about 5 to 6.5 minutes: the wake query falls back to 0 once the `[5m]` window no longer holds a rise, and KEDA scales to zero at the first poll more than 120 s after the last poll that saw the trigger active. Main runs (w1 to w3): 346 to 388 s. All 8 cooldown-120 tails in the table: 346 to 407 s.
 
 ## 5. 1 → 2 scale-up with 4 concurrent long generations (averageValue 1)
 
@@ -127,7 +127,7 @@ Method (`t5.sh`): wake to 1 replica (retry until 200), then send 4 concurrent re
 
 - In runs 2 and 3, 2 replicas stayed up for the whole 15 minutes the requests were in flight. Generation was very slow (0.26 to 0.30 tokens/s per slot), and 7 of the 8 long requests hit my 900 s client timeout (HTTP 000); one got a 200 after 52 s.
 - Run 3 started with an extra scale-up: 9 s after waking from zero (10:43:22 to 10:43:31) the HPA went 1→2 with an empty reason while trigger 1 was 0, then back to 1 at 10:44:50 ("All metrics below target"). Run 2 had ended at 2 replicas less than 5 min earlier, so this is consistent with the HPA's default 300 s scale-down stabilization window still holding the old "2". That is an inference; I did not test it.
-- With the sidecar, the wake (run s1 above) still worked. The first 200 went out while the pod was starting and took 50 s.
+- With the sidecar, the wake still worked (run s1 above): pod Ready at +38.1 s, and the first 200 was sent after Ready and took 50.3 s inside llama.cpp.
 - The sidecar variant only adds the `istio-injection=enabled` label. I did not install the rest of `namespace_base`: its PeerAuthentication is `STRICT`, and the ingress-nginx pods here have no sidecar, so I expect it would refuse their plaintext connections. That is untested.
 
 ## What went wrong / not measured

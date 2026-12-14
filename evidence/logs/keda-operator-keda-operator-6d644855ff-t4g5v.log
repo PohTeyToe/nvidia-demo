@@ -1,0 +1,12 @@
+2026-12-14T08:28:51Z	INFO	setup	maxprocs: Updating GOMAXPROCS=1: determined from CPU quota
+2026-12-14T08:28:52Z	INFO	setup	Starting manager
+2026-12-14T08:28:52Z	INFO	setup	KEDA Version: 2.19.0
+2026-12-14T08:28:52Z	INFO	setup	Git Commit: 3f88d60ae92f1174f67738f079f96ec17eeee77f
+2026-12-14T08:28:52Z	INFO	setup	Go Version: go1.25.6
+2026-12-14T08:28:52Z	INFO	setup	Go OS/Arch: linux/amd64
+2026-12-14T08:28:52Z	INFO	setup	Running on Kubernetes 1.37	{"version": "v1.37.0"}
+2026-12-14T08:28:52Z	INFO	setup	WARNING: KEDA 2.19.0 hasn't been tested on Kubernetes v1.37.0
+2026-12-14T08:28:52Z	INFO	setup	You can check recommended versions on https://keda.sh
+2026-12-14T08:28:52Z	INFO	starting server	{"name": "health probe", "addr": "[::]:8081"}
+I1214 08:28:52.111275       1 leaderelection.go:257] attempting to acquire leader lease keda/operator.keda.sh...
+E1214 11:01:40.244672       1 leaderelection.go:448] error retrieving resource lock keda/operator.keda.sh: Get "https://10.96.0.1:443/apis/coordination.k8s.io/v1/namespaces/keda/leases/operator.keda.sh?timeout=5s": net/http: request canceled (Client.Timeout exceeded while awaiting headers)

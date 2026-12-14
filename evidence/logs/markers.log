@@ -121,3 +121,6 @@ Deleted: ghcr.io/ggml-org/llama.cpp:server-b11706
 2026-12-14T11:08:43.515Z	T3 run d1 FIRST REQUEST
 2026-12-14T11:10:21.704Z	T3 run d1 FIRST 200 at request 8
 2026-12-14T11:10:26.691Z	T3 run d1 LAST REQUEST was request 8; waiting for scale to zero (no traffic)
+2026-12-14T11:45:05.373Z	T3 run d1 ROLLOUT SPEC 0
+2026-12-14T11:45:05.918Z	T3 run d1 NO QWEN PODS; END
+loggers stopped 2026-12-14T11:45:32.673Z

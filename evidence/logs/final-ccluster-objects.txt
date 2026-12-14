@@ -1,0 +1,18 @@
+NAME                                                 APPLIED   PROGRESS          AGE
+cclcomponentset.ccluster.nvidia.com/dependencies     True      RolloutComplete   3h21m
+cclcomponentset.ccluster.nvidia.com/metrics-server   True      RolloutComplete   3h22m
+cclcomponentset.ccluster.nvidia.com/qwen             True      RolloutComplete   3h15m
+
+NAME                                               DOMAIN                                           AVAILABLE   CLUSTERCONFIG   VERIFIED   DNS     AGE
+cclinfraplane.ccluster.nvidia.com/ccluster-local   ccluster-local.ccluster-quickstart.example.com   True        True            False      False   3h22m
+
+NAME                                                         SYNC STATUS   HEALTH STATUS   REVISION       PROJECT
+application.argoproj.io/dependencies-argo-rollouts           Synced        Healthy         cdcaccc8bc5a   ccluster-quickstart
+application.argoproj.io/dependencies-cert-manager            Synced        Healthy         cdcaccc8bc5a   ccluster-quickstart
+application.argoproj.io/dependencies-final-stack             Synced        Healthy         cdcaccc8bc5a   ccluster-quickstart
+application.argoproj.io/dependencies-ingress-nginx           Synced        Healthy         cdcaccc8bc5a   ccluster-quickstart
+application.argoproj.io/dependencies-istio                   Synced        Healthy         cdcaccc8bc5a   ccluster-quickstart
+application.argoproj.io/dependencies-keda                    Synced        Healthy         cdcaccc8bc5a   ccluster-quickstart
+application.argoproj.io/dependencies-kube-prometheus-stack   Synced        Healthy         cdcaccc8bc5a   ccluster-quickstart
+application.argoproj.io/metrics-server-metrics-server        Synced        Healthy         cdcaccc8bc5a   ccluster-quickstart
+application.argoproj.io/qwen-qwen                            Synced        Healthy         cdcaccc8bc5a   ccluster-quickstart

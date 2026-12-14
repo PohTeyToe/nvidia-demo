@@ -774,3 +774,113 @@
 2026-12-14T11:09:12.264Z [qwen] 2026-12-14T11:09:11Znull Warning Unhealthy Pod/qwen-766bc58c76-bz4vz: Readiness probe failed: HTTP probe failed with statuscode: 503
 2026-12-14T11:12:52.957Z [qwen] 2026-12-14T10:11:52Znull Normal Killing Pod/qwen-766bc58c76-dr89r: Stopping container user-container
 2026-12-14T11:12:53.236Z [qwen] 2026-12-14T10:11:52Znull Normal SuccessfulDelete ReplicaSet/qwen-766bc58c76: Deleted pod: qwen-766bc58c76-dr89r
+2026-12-14T11:14:22.865Z [qwen] 2026-12-14T10:13:22Znull Normal Scheduled Pod/qwen-766bc58c76-cmt2g: Successfully assigned qwen/qwen-766bc58c76-cmt2g to ccluster-cp-control-plane
+2026-12-14T11:14:22.928Z [qwen] 2026-12-14T10:13:23Znull Normal Pulling Pod/qwen-766bc58c76-cmt2g: Pulling image "docker.io/istio/proxyv2:1.32.0"
+2026-12-14T11:14:22.963Z [qwen] 2026-12-14T10:13:29Znull Normal Pulled Pod/qwen-766bc58c76-cmt2g: Successfully pulled image "docker.io/istio/proxyv2:1.32.0" in 5.387s (5.387s including waiting). Image size: 92200187 bytes.
+2026-12-14T11:14:23.208Z [qwen] 2026-12-14T10:13:29Znull Normal Created Pod/qwen-766bc58c76-cmt2g: Container created
+2026-12-14T11:14:23.192Z [qwen] 2026-12-14T10:13:29Znull Normal Started Pod/qwen-766bc58c76-cmt2g: Container started
+2026-12-14T11:14:23.226Z [qwen] 2026-12-14T10:13:30Znull Normal Pulled Pod/qwen-766bc58c76-cmt2g: Container image "docker.io/istio/proxyv2:1.32.0" already present on machine and can be accessed by the pod
+2026-12-14T11:14:23.276Z [qwen] 2026-12-14T10:13:30Znull Normal Created Pod/qwen-766bc58c76-cmt2g: Container created
+2026-12-14T11:14:23.307Z [qwen] 2026-12-14T10:13:30Znull Normal Started Pod/qwen-766bc58c76-cmt2g: Container started
+2026-12-14T11:14:23.538Z [qwen] 2026-12-14T10:13:31Znull Warning Unhealthy Pod/qwen-766bc58c76-cmt2g: Startup probe failed: Get "http://10.244.0.66:15021/healthz/ready": dial tcp 10.244.0.66:15021: connect: connection refused
+2026-12-14T11:14:23.601Z [qwen] 2026-12-14T10:13:32Znull Normal Pulled Pod/qwen-766bc58c76-cmt2g: Container image "ghcr.io/ggml-org/llama.cpp:server-b11706" already present on machine and can be accessed by the pod
+2026-12-14T11:14:23.784Z [qwen] 2026-12-14T10:13:32Znull Normal Created Pod/qwen-766bc58c76-cmt2g: Container created
+2026-12-14T11:14:23.909Z [qwen] 2026-12-14T10:13:32Znull Normal Started Pod/qwen-766bc58c76-cmt2g: Container started
+2026-12-14T11:14:23.928Z [qwen] 2026-12-14T10:13:33Znull Warning Unhealthy Pod/qwen-766bc58c76-cmt2g: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T11:14:23.957Z [qwen] 2026-12-14T10:13:43Znull Warning Unhealthy Pod/qwen-766bc58c76-cmt2g: Readiness probe failed: HTTP probe failed with statuscode: 503
+2026-12-14T11:14:24.124Z [qwen] 2026-12-14T10:13:22Znull Normal SuccessfulCreate ReplicaSet/qwen-766bc58c76: Created pod: qwen-766bc58c76-cmt2g
+2026-12-14T11:22:22.829Z [qwen] 2026-12-14T10:21:22Znull Normal Killing Pod/qwen-766bc58c76-cmt2g: Stopping container istio-proxy
+2026-12-14T11:22:22.851Z [qwen] 2026-12-14T10:21:22Znull Normal Killing Pod/qwen-766bc58c76-cmt2g: Stopping container user-container
+2026-12-14T11:22:22.861Z [qwen] 2026-12-14T10:21:23Znull Warning Unhealthy Pod/qwen-766bc58c76-cmt2g: Readiness probe failed: Get "http://10.244.0.66:15020/app-health/user-container/readyz": dial tcp 10.244.0.66:15020: connect: connection refused
+2026-12-14T11:22:23.171Z [qwen] 2026-12-14T10:21:22Znull Normal SuccessfulDelete ReplicaSet/qwen-766bc58c76: Deleted pod: qwen-766bc58c76-cmt2g
+2026-12-14T11:24:22.798Z [qwen] 2026-12-14T10:23:22Znull Normal Scheduled Pod/qwen-766bc58c76-wv98f: Successfully assigned qwen/qwen-766bc58c76-wv98f to ccluster-cp-control-plane
+2026-12-14T11:24:22.843Z [qwen] 2026-12-14T10:23:23Znull Normal Pulled Pod/qwen-766bc58c76-wv98f: Container image "docker.io/istio/proxyv2:1.32.0" already present on machine and can be accessed by the pod
+2026-12-14T11:24:22.849Z [qwen] 2026-12-14T10:23:23Znull Normal Created Pod/qwen-766bc58c76-wv98f: Container created
+2026-12-14T11:24:22.855Z [qwen] 2026-12-14T10:23:23Znull Normal Started Pod/qwen-766bc58c76-wv98f: Container started
+2026-12-14T11:24:22.874Z [qwen] 2026-12-14T10:23:24Znull Normal Pulled Pod/qwen-766bc58c76-wv98f: Container image "docker.io/istio/proxyv2:1.32.0" already present on machine and can be accessed by the pod
+2026-12-14T11:24:22.890Z [qwen] 2026-12-14T10:23:24Znull Normal Created Pod/qwen-766bc58c76-wv98f: Container created
+2026-12-14T11:24:22.903Z [qwen] 2026-12-14T10:23:25Znull Normal Started Pod/qwen-766bc58c76-wv98f: Container started
+2026-12-14T11:24:22.912Z [qwen] 2026-12-14T10:23:26Znull Normal Pulled Pod/qwen-766bc58c76-wv98f: Container image "ghcr.io/ggml-org/llama.cpp:server-b11706" already present on machine and can be accessed by the pod
+2026-12-14T11:24:22.929Z [qwen] 2026-12-14T10:23:27Znull Normal Created Pod/qwen-766bc58c76-wv98f: Container created
+2026-12-14T11:24:22.965Z [qwen] 2026-12-14T10:23:27Znull Normal Started Pod/qwen-766bc58c76-wv98f: Container started
+2026-12-14T11:24:23.412Z [qwen] 2026-12-14T10:23:28Znull Warning Unhealthy Pod/qwen-766bc58c76-wv98f: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T11:24:23.158Z [qwen] 2026-12-14T10:23:39Znull Warning Unhealthy Pod/qwen-766bc58c76-wv98f: Readiness probe failed: HTTP probe failed with statuscode: 503
+2026-12-14T11:24:23.174Z [qwen] 2026-12-14T10:23:22Znull Normal SuccessfulCreate ReplicaSet/qwen-766bc58c76: Created pod: qwen-766bc58c76-wv98f
+2026-12-14T11:26:02.862Z [qwen] 2026-12-14T10:25:02Znull Normal Scheduled Pod/qwen-766bc58c76-cvcnc: Successfully assigned qwen/qwen-766bc58c76-cvcnc to ccluster-cp-control-plane
+2026-12-14T11:26:02.881Z [qwen] 2026-12-14T10:25:04Znull Normal Pulled Pod/qwen-766bc58c76-cvcnc: Container image "docker.io/istio/proxyv2:1.32.0" already present on machine and can be accessed by the pod
+2026-12-14T11:26:02.899Z [qwen] 2026-12-14T10:25:04Znull Normal Created Pod/qwen-766bc58c76-cvcnc: Container created
+2026-12-14T11:26:02.921Z [qwen] 2026-12-14T10:25:04Znull Normal Started Pod/qwen-766bc58c76-cvcnc: Container started
+2026-12-14T11:26:02.986Z [qwen] 2026-12-14T10:25:04Znull Normal Pulled Pod/qwen-766bc58c76-cvcnc: Container image "docker.io/istio/proxyv2:1.32.0" already present on machine and can be accessed by the pod
+2026-12-14T11:26:03.934Z [qwen] 2026-12-14T10:25:04Znull Normal Created Pod/qwen-766bc58c76-cvcnc: Container created
+2026-12-14T11:26:03.136Z [qwen] 2026-12-14T10:25:05Znull Normal Started Pod/qwen-766bc58c76-cvcnc: Container started
+2026-12-14T11:26:03.107Z [qwen] 2026-12-14T10:25:05Znull Warning Unhealthy Pod/qwen-766bc58c76-cvcnc: Startup probe failed: Get "http://10.244.0.68:15021/healthz/ready": dial tcp 10.244.0.68:15021: connect: connection refused
+2026-12-14T11:26:03.373Z [qwen] 2026-12-14T10:25:06Znull Normal Pulled Pod/qwen-766bc58c76-cvcnc: Container image "ghcr.io/ggml-org/llama.cpp:server-b11706" already present on machine and can be accessed by the pod
+2026-12-14T11:26:03.419Z [qwen] 2026-12-14T10:25:06Znull Normal Created Pod/qwen-766bc58c76-cvcnc: Container created
+2026-12-14T11:26:03.473Z [qwen] 2026-12-14T10:25:07Znull Normal Started Pod/qwen-766bc58c76-cvcnc: Container started
+2026-12-14T11:26:03.510Z [qwen] 2026-12-14T10:25:07Znull Warning Unhealthy Pod/qwen-766bc58c76-cvcnc: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T11:26:03.557Z [qwen] 2026-12-14T10:25:27Znull Warning Unhealthy Pod/qwen-766bc58c76-cvcnc: Readiness probe failed: HTTP probe failed with statuscode: 503
+2026-12-14T11:26:03.632Z [qwen] 2026-12-14T10:25:02Znull Normal SuccessfulCreate ReplicaSet/qwen-766bc58c76: Created pod: qwen-766bc58c76-cvcnc
+2026-12-14T11:30:24.486Z [qwen] 2026-12-14T11:30:24Znull Normal Issuing Certificate/qwen-tls: Issuing certificate as Secret does not exist
+2026-12-14T11:30:24.560Z [qwen] 2026-12-14T11:30:24Znull Normal Generated Certificate/qwen-tls: Stored new private key in temporary Secret resource "qwen-tls-z4qr5"
+2026-12-14T11:30:24.628Z [qwen] 2026-12-14T11:30:24Znull Normal WaitingForApproval CertificateRequest/qwen-tls-1: Not signing CertificateRequest until it is Approved
+2026-12-14T11:30:24.670Z [qwen] 2026-12-14T11:30:24Znull Normal WaitingForApproval CertificateRequest/qwen-tls-1: Not signing CertificateRequest until it is Approved
+2026-12-14T11:30:24.692Z [qwen] 2026-12-14T11:30:24Znull Normal WaitingForApproval CertificateRequest/qwen-tls-1: Not signing CertificateRequest until it is Approved
+2026-12-14T11:30:24.707Z [qwen] 2026-12-14T11:30:24Znull Normal Requested Certificate/qwen-tls: Created new CertificateRequest resource "qwen-tls-1"
+2026-12-14T11:30:24.725Z [qwen] 2026-12-14T11:30:24Znull Normal WaitingForApproval CertificateRequest/qwen-tls-1: Not signing CertificateRequest until it is Approved
+2026-12-14T11:30:24.743Z [qwen] 2026-12-14T11:30:24Znull Normal WaitingForApproval CertificateRequest/qwen-tls-1: Not signing CertificateRequest until it is Approved
+2026-12-14T11:30:24.785Z [qwen] 2026-12-14T11:30:24Znull Normal cert-manager.io CertificateRequest/qwen-tls-1: Certificate request has been approved by cert-manager.io
+2026-12-14T11:30:24.836Z [qwen] 2026-12-14T11:30:24Znull Normal OrderCreated CertificateRequest/qwen-tls-1: Created Order resource qwen/qwen-tls-1-2195734480
+2026-12-14T11:30:25.984Z [qwen] 2026-12-14T11:30:25Znull Warning OrderFailed CertificateRequest/qwen-tls-1: Failed to wait for order resource "qwen-tls-1-2195734480" to become ready: order is in "errored" state: Failed to create Order: 400 urn:ietf:params:acme:error:rejectedIdentifier: Error creating new order :: Cannot issue for "qwen.nginx.ccluster-local.ccluster-quickstart.example.com": The ACME server refuses to issue a certificate for this domain name, because it is forbidden by policy
+2026-12-14T11:30:26.187Z [qwen] 2026-12-14T11:30:25Znull Warning Failed Certificate/qwen-tls: The certificate request has failed to complete and will be retried: Failed to wait for order resource "qwen-tls-1-2195734480" to become ready: order is in "errored" state: Failed to create Order: 400 urn:ietf:params:acme:error:rejectedIdentifier: Error creating new order :: Cannot issue for "qwen.nginx.ccluster-local.ccluster-quickstart.example.com": The ACME server refuses to issue a certificate for this domain name, because it is forbidden by policy
+2026-12-14T11:42:22.798Z [qwen] 2026-12-14T10:41:23Znull Normal Killing Pod/qwen-766bc58c76-cvcnc: Stopping container user-container
+2026-12-14T11:42:22.819Z [qwen] 2026-12-14T10:41:23Znull Normal Killing Pod/qwen-766bc58c76-cvcnc: Stopping container istio-proxy
+2026-12-14T11:42:22.843Z [qwen] 2026-12-14T10:41:23Znull Normal Killing Pod/qwen-766bc58c76-wv98f: Stopping container istio-proxy
+2026-12-14T11:42:22.860Z [qwen] 2026-12-14T10:41:23Znull Normal Killing Pod/qwen-766bc58c76-wv98f: Stopping container user-container
+2026-12-14T11:42:22.878Z [qwen] 2026-12-14T10:41:22Znull Normal SuccessfulDelete ReplicaSet/qwen-766bc58c76: Deleted pod: qwen-766bc58c76-wv98f
+2026-12-14T11:42:22.896Z [qwen] 2026-12-14T10:41:22Znull Normal SuccessfulDelete ReplicaSet/qwen-766bc58c76: Deleted pod: qwen-766bc58c76-cvcnc
+2026-12-14T11:42:22.912Z [qwen] 2026-12-14T10:41:22Znull Normal KEDAScaleTargetDeactivated ScaledObject/qwen-scaledobject: Deactivated argoproj.io/v1alpha1.Rollout qwen/qwen from 2 to 0
+2026-12-14T11:42:22.926Z [qwen] 2026-12-14T10:41:22Znull Normal ScalingReplicaSet Rollout/qwen: Scaled down ReplicaSet qwen-766bc58c76 (revision 1) from 2 to 0
+2026-12-14T11:44:22.769Z [qwen] 2026-12-14T10:43:31Znull Normal SuccessfulRescale HorizontalPodAutoscaler/keda-hpa-qwen-scaledobject: New size: 2; reason: 
+2026-12-14T11:44:22.775Z [qwen] 2026-12-14T10:43:22Znull Normal Scheduled Pod/qwen-766bc58c76-6hrkf: Successfully assigned qwen/qwen-766bc58c76-6hrkf to ccluster-cp-control-plane
+2026-12-14T11:44:22.784Z [qwen] 2026-12-14T10:43:24Znull Normal Pulled Pod/qwen-766bc58c76-6hrkf: Container image "docker.io/istio/proxyv2:1.32.0" already present on machine and can be accessed by the pod
+2026-12-14T11:44:22.790Z [qwen] 2026-12-14T10:43:24Znull Normal Created Pod/qwen-766bc58c76-6hrkf: Container created
+2026-12-14T11:44:22.798Z [qwen] 2026-12-14T10:43:24Znull Normal Started Pod/qwen-766bc58c76-6hrkf: Container started
+2026-12-14T11:44:22.807Z [qwen] 2026-12-14T10:43:25Znull Normal Pulled Pod/qwen-766bc58c76-6hrkf: Container image "docker.io/istio/proxyv2:1.32.0" already present on machine and can be accessed by the pod
+2026-12-14T11:44:22.816Z [qwen] 2026-12-14T10:43:25Znull Normal Created Pod/qwen-766bc58c76-6hrkf: Container created
+2026-12-14T11:44:22.821Z [qwen] 2026-12-14T10:43:25Znull Normal Started Pod/qwen-766bc58c76-6hrkf: Container started
+2026-12-14T11:44:22.828Z [qwen] 2026-12-14T10:43:26Znull Warning Unhealthy Pod/qwen-766bc58c76-6hrkf: Startup probe failed: Get "http://10.244.0.69:15021/healthz/ready": dial tcp 10.244.0.69:15021: connect: connection refused
+2026-12-14T11:44:22.836Z [qwen] 2026-12-14T10:43:27Znull Normal Pulled Pod/qwen-766bc58c76-6hrkf: Container image "ghcr.io/ggml-org/llama.cpp:server-b11706" already present on machine and can be accessed by the pod
+2026-12-14T11:44:22.851Z [qwen] 2026-12-14T10:43:27Znull Normal Created Pod/qwen-766bc58c76-6hrkf: Container created
+2026-12-14T11:44:22.866Z [qwen] 2026-12-14T10:43:27Znull Normal Started Pod/qwen-766bc58c76-6hrkf: Container started
+2026-12-14T11:44:22.883Z [qwen] 2026-12-14T10:43:28Znull Warning Unhealthy Pod/qwen-766bc58c76-6hrkf: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T11:44:22.896Z [qwen] 2026-12-14T10:43:48Znull Warning Unhealthy Pod/qwen-766bc58c76-6hrkf: Readiness probe failed: HTTP probe failed with statuscode: 503
+2026-12-14T11:44:22.909Z [qwen] 2026-12-14T10:43:31Znull Normal Scheduled Pod/qwen-766bc58c76-7gkf6: Successfully assigned qwen/qwen-766bc58c76-7gkf6 to ccluster-cp-control-plane
+2026-12-14T11:44:22.918Z [qwen] 2026-12-14T10:43:32Znull Normal Pulled Pod/qwen-766bc58c76-7gkf6: Container image "docker.io/istio/proxyv2:1.32.0" already present on machine and can be accessed by the pod
+2026-12-14T11:44:22.929Z [qwen] 2026-12-14T10:43:33Znull Normal Created Pod/qwen-766bc58c76-7gkf6: Container created
+2026-12-14T11:44:22.949Z [qwen] 2026-12-14T10:43:33Znull Normal Started Pod/qwen-766bc58c76-7gkf6: Container started
+2026-12-14T11:44:22.970Z [qwen] 2026-12-14T10:43:34Znull Normal Pulled Pod/qwen-766bc58c76-7gkf6: Container image "docker.io/istio/proxyv2:1.32.0" already present on machine and can be accessed by the pod
+2026-12-14T11:44:22.981Z [qwen] 2026-12-14T10:43:34Znull Normal Created Pod/qwen-766bc58c76-7gkf6: Container created
+2026-12-14T11:44:22.988Z [qwen] 2026-12-14T10:43:34Znull Normal Started Pod/qwen-766bc58c76-7gkf6: Container started
+2026-12-14T11:44:23.419Z [qwen] 2026-12-14T10:43:35Znull Warning Unhealthy Pod/qwen-766bc58c76-7gkf6: Startup probe failed: Get "http://10.244.0.70:15021/healthz/ready": dial tcp 10.244.0.70:15021: connect: connection refused
+2026-12-14T11:44:23.791Z [qwen] 2026-12-14T10:43:36Znull Normal Pulled Pod/qwen-766bc58c76-7gkf6: Container image "ghcr.io/ggml-org/llama.cpp:server-b11706" already present on machine and can be accessed by the pod
+2026-12-14T11:44:23.868Z [qwen] 2026-12-14T10:43:36Znull Normal Created Pod/qwen-766bc58c76-7gkf6: Container created
+2026-12-14T11:44:23.966Z [qwen] 2026-12-14T10:43:37Znull Normal Started Pod/qwen-766bc58c76-7gkf6: Container started
+2026-12-14T11:44:23.112Z [qwen] 2026-12-14T10:43:37Znull Warning Unhealthy Pod/qwen-766bc58c76-7gkf6: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T11:44:23.126Z [qwen] 2026-12-14T10:44:07Znull Warning Unhealthy Pod/qwen-766bc58c76-7gkf6: Readiness probe failed: HTTP probe failed with statuscode: 503
+2026-12-14T11:44:23.136Z [qwen] 2026-12-14T10:43:22Znull Normal SuccessfulCreate ReplicaSet/qwen-766bc58c76: Created pod: qwen-766bc58c76-6hrkf
+2026-12-14T11:44:23.147Z [qwen] 2026-12-14T10:43:31Znull Normal SuccessfulCreate ReplicaSet/qwen-766bc58c76: Created pod: qwen-766bc58c76-7gkf6
+2026-12-14T11:44:59.990Z [qwen] 2026-12-14T11:44:59Znull Normal KEDAScaleTargetDeactivated ScaledObject/qwen-scaledobject: Deactivated argoproj.io/v1alpha1.Rollout qwen/qwen from 1 to 0
+2026-12-14T11:45:00.137Z [qwen] 2026-12-14T11:44:59Znull Normal ScalingReplicaSet Rollout/qwen: Scaled down ReplicaSet qwen-766bc58c76 (revision 1) from 1 to 0
+2026-12-14T11:45:00.773Z [qwen] 2026-12-14T11:45:00Znull Normal Killing Pod/qwen-766bc58c76-bz4vz: Stopping container user-container
+2026-12-14T11:45:00.935Z [qwen] 2026-12-14T11:45:00Znull Normal SuccessfulDelete ReplicaSet/qwen-766bc58c76: Deleted pod: qwen-766bc58c76-bz4vz
+2026-12-14T11:45:01.523Z [qwen] 2026-12-14T11:45:01Znull Normal NoPods PodDisruptionBudget/qwen-pdb: No matching pods found
+2026-12-14T11:45:01.528Z [qwen] 2026-12-14T11:45:01Znull Normal NoPods PodDisruptionBudget/qwen-pdb: No matching pods found
+2026-12-14T11:45:24.783Z [qwen] 2026-12-14T10:45:21Znull Normal SuccessfulRescale HorizontalPodAutoscaler/keda-hpa-qwen-scaledobject: New size: 2; reason: external metric s0-prometheus(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: qwen-scaledobject,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
+2026-12-14T11:45:24.805Z [qwen] 2026-12-14T10:44:38Znull Warning Unhealthy Pod/qwen-766bc58c76-7gkf6: Readiness probe failed: Get "http://10.244.0.70:15020/app-health/user-container/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026-12-14T11:45:24.851Z [qwen] 2026-12-14T10:44:51Znull Normal Killing Pod/qwen-766bc58c76-7gkf6: Stopping container istio-proxy
+2026-12-14T11:45:24.872Z [qwen] 2026-12-14T10:44:51Znull Normal Killing Pod/qwen-766bc58c76-7gkf6: Stopping container user-container
+2026-12-14T11:45:24.937Z [qwen] 2026-12-14T10:45:21Znull Normal Scheduled Pod/qwen-766bc58c76-wph49: Successfully assigned qwen/qwen-766bc58c76-wph49 to ccluster-cp-control-plane
+2026-12-14T11:45:24.963Z [qwen] 2026-12-14T10:45:24Znull Normal Pulled Pod/qwen-766bc58c76-wph49: Container image "docker.io/istio/proxyv2:1.32.0" already present on machine and can be accessed by the pod
+2026-12-14T11:45:24.971Z [qwen] 2026-12-14T10:44:51Znull Normal SuccessfulDelete ReplicaSet/qwen-766bc58c76: Deleted pod: qwen-766bc58c76-7gkf6
+2026-12-14T11:45:24.977Z [qwen] 2026-12-14T10:45:21Znull Normal SuccessfulCreate ReplicaSet/qwen-766bc58c76: Created pod: qwen-766bc58c76-wph49
+2026-12-14T11:45:25.302Z [qwen] 2026-12-14T10:45:21Znull Normal ScalingReplicaSet Rollout/qwen: Scaled up ReplicaSet qwen-766bc58c76 (revision 1) from 1 to 2
