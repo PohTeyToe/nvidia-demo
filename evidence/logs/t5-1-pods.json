@@ -1,0 +1,33 @@
+[
+  {
+    "name": "qwen-766bc58c76-dr89r",
+    "created": "2026-12-14T10:05:52Z",
+    "conditions": [
+      {
+        "type": "PodReadyToStartContainers",
+        "status": "True",
+        "lastTransitionTime": "2026-12-14T10:05:53Z"
+      },
+      {
+        "type": "Initialized",
+        "status": "True",
+        "lastTransitionTime": "2026-12-14T10:05:52Z"
+      },
+      {
+        "type": "Ready",
+        "status": "True",
+        "lastTransitionTime": "2026-12-14T10:06:13Z"
+      },
+      {
+        "type": "ContainersReady",
+        "status": "True",
+        "lastTransitionTime": "2026-12-14T10:06:13Z"
+      },
+      {
+        "type": "PodScheduled",
+        "status": "True",
+        "lastTransitionTime": "2026-12-14T10:05:52Z"
+      }
+    ]
+  }
+]

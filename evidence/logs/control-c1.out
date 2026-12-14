@@ -1,0 +1,8 @@
+2026-12-14T08:47:06.545Z	CONTROL c1 START target pod ingress-nginx-controller-5c49fbc89-fg759; series now: ingress-nginx-controller-5c49fbc89-fg759|502|1,ingress-nginx-controller-5c49fbc89-p8zft|502|1
+2026-12-14T08:47:06.247Z	WAIT zero-steady (30s of replicas=0, no pods, wake=0)
+2026-12-14T08:47:37.102Z	ZERO-STEADY reached
+2026-12-14T08:47:40.177Z	CONTROL c1 REQ send (direct to ingress-nginx-controller-5c49fbc89-fg759)
+2026-12-14T08:47:40.225Z	2026-12-14T08:47:40.283Z	ctl-c1	502	0.021993	<html> <head><title>502 Bad Gateway</title></head> <body> <center><h1>502 Bad Gateway</h1></center> <hr><center>nginx</center> </body> </html> 
+2026-12-14T08:47:43.878Z	WATCH control c1 for 360s
+2026-12-14T08:53:44.296Z	WATCH control c1 end: spec=1 pods=0 wake=0
+2026-12-14T08:53:44.304Z	CONTROL c1 END

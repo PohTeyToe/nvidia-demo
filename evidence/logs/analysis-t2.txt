@@ -1,0 +1,7 @@
+t2-r1-req1: sent 2026-12-14T08:34:33.967Z HTTP 502 in 12 ms, controller pod fg759; 24 wake-query samples in next 6 min, max 0.0; first >0 at never; KEDA activated no; series at end: fg759|502|1
+t2-r1-req2: sent 2026-12-14T08:40:37.703Z HTTP 502 in 12 ms, controller pod p8zft; 23 wake-query samples in next 6 min, max 0.0; first >0 at never; KEDA activated no; series at end: fg759|502|1,p8zft|502|1
+ctl-c1: sent 2026-12-14T08:47:40.225Z HTTP 502 in 22 ms, controller pod fg759; 23 wake-query samples in next 6 min, max 0.003703703703703704; first >0 at +21s; KEDA activated +42s; series at end: fg759|502|2,p8zft|502|1
+t2-r2-req1: sent 2026-12-14T08:55:51.529Z HTTP 502 in 26 ms, controller pod 2gd8t; 23 wake-query samples in next 6 min, max 0.0; first >0 at never; KEDA activated no; series at end: 2gd8t|502|1
+t2-r2-req2: sent 2026-12-14T09:01:54.804Z HTTP 502 in 11 ms, controller pod 2gd8t; 24 wake-query samples in next 6 min, max 0.003703703703703704; first >0 at +36s; KEDA activated +27s; series at end: 2gd8t|502|2
+t2-r3-req1: sent 2026-12-14T09:09:32.303Z HTTP 502 in 13 ms, controller pod bdvnh; 24 wake-query samples in next 6 min, max 0.0; first >0 at never; KEDA activated no; series at end: bdvnh|502|1
+t2-r3-req2: sent 2026-12-14T09:15:34.911Z HTTP 502 in 11 ms, controller pod bdvnh; 23 wake-query samples in next 6 min, max 0.003703703703703704; first >0 at +40s; KEDA activated +47s; series at end: bdvnh|502|2

@@ -1,0 +1,28 @@
+## run w1
+requests sent: 16 {'502': 15, '200': 1}; first request 09:23:28.189
+wake query first >0 (15s poll): +44.7 s
+KEDAScaleTargetActivated event: +53.8 s
+pod created +53.8 s, container started +54.8 s, pod Ready +74.8 s (activation->Ready 21.0 s)
+first 200: request #16 sent +79.8 s, completed +106.3 s (that request took 26.060060 s)
+scale-down from last request end 09:25:14: wake query 0 at +266.8 s, SO Active=False +280.6 s, KEDAScaleTargetDeactivated +367.5 s, rollout spec 0 seen +372.3 s, pod gone +372.4 s
+## run w2
+requests sent: 10 {'502': 9, '200': 1}; first request 09:32:29.584
+wake query first >0 (15s poll): +33.6 s
+KEDAScaleTargetActivated event: +22.4 s
+pod created +22.4 s, container started +23.4 s, pod Ready +43.4 s (activation->Ready 21.0 s)
+first 200: request #10 sent +47.9 s, completed +66.4 s (that request took 18.423599 s)
+scale-down from last request end 09:33:35: wake query 0 at +262.8 s, SO Active=False +259.4 s, KEDAScaleTargetDeactivated +346.1 s, rollout spec 0 seen +347.5 s, pod gone +347.6 s
+## run w3
+requests sent: 9 {'502': 8, '200': 1}; first request 09:40:25.602
+wake query first >0 (15s poll): +10.8 s
+KEDAScaleTargetActivated event: +26.4 s
+pod created +26.4 s, container started +27.4 s, pod Ready +37.4 s (activation->Ready 11.0 s)
+first 200: request #9 sent +43.0 s, completed +58.3 s (that request took 15.230115 s)
+scale-down from last request end 09:41:23: wake query 0 at +309.5 s, SO Active=False +299.7 s, KEDAScaleTargetDeactivated +388.1 s, rollout spec 0 seen +391.6 s, pod gone +391.9 s
+## run c1
+requests sent: 12 {'502': 11, '200': 1}; first request 09:48:59.483
+wake query first >0 (15s poll): +25.2 s
+KEDAScaleTargetActivated event: +22.5 s
+pod created +22.5 s, container started +42.5 s, pod Ready +54.5 s (activation->Ready 32.0 s)
+first 200: request #12 sent +59.2 s, completed +78.1 s (that request took 18.277511 s)
+scale-down from last request end 09:50:17: wake query 0 at +286.2 s, SO Active=False +279.4 s, KEDAScaleTargetDeactivated +364.4 s, rollout spec 0 seen +368.4 s, pod gone +369.4 s

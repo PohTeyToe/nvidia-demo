@@ -1,0 +1,53 @@
+{
+  "name": "qwen-766bc58c76-cmt2g",
+  "created": "2026-12-14T10:13:22Z",
+  "conditions": [
+    {
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-14T10:13:23Z",
+      "observedGeneration": 1,
+      "status": "True",
+      "type": "PodReadyToStartContainers"
+    },
+    {
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-14T10:13:32Z",
+      "observedGeneration": 1,
+      "status": "True",
+      "type": "Initialized"
+    },
+    {
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-14T10:13:53Z",
+      "observedGeneration": 1,
+      "status": "True",
+      "type": "Ready"
+    },
+    {
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-14T10:13:53Z",
+      "observedGeneration": 1,
+      "status": "True",
+      "type": "ContainersReady"
+    },
+    {
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-14T10:13:22Z",
+      "observedGeneration": 1,
+      "status": "True",
+      "type": "PodScheduled"
+    }
+  ],
+  "containerStatuses": [
+    {
+      "name": "user-container",
+      "ready": true,
+      "state": {
+        "running": {
+          "startedAt": "2026-12-14T10:13:32Z"
+        }
+      },
+      "lastState": {}
+    }
+  ]
+}

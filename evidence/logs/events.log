@@ -1,0 +1,776 @@
+2026-12-14T08:33:13.625Z [ingress-nginx] 2026-12-14T08:33:13Znull Normal Killing Pod/ingress-nginx-controller-5c49fbc89-7tx29: Stopping container controller
+2026-12-14T08:33:13.652Z [ingress-nginx] 2026-12-14T08:33:13Znull Normal Killing Pod/ingress-nginx-controller-5c49fbc89-f9qgh: Stopping container controller
+2026-12-14T08:33:13.672Z [ingress-nginx] 2026-12-14T08:33:13Znull Normal Killing Pod/ingress-nginx-controller-5c49fbc89-hqs6v: Stopping container controller
+2026-12-14T08:33:13.686Z [ingress-nginx] 2026-12-14T08:33:13Znull Normal SuccessfulCreate ReplicaSet/ingress-nginx-controller-5c49fbc89: Created pod: ingress-nginx-controller-5c49fbc89-fg759
+2026-12-14T08:33:13.715Z [ingress-nginx] 2026-12-14T08:33:13Znull Normal Scheduled Pod/ingress-nginx-controller-5c49fbc89-fg759: Successfully assigned ingress-nginx/ingress-nginx-controller-5c49fbc89-fg759 to ccluster-cp-control-plane
+2026-12-14T08:33:13.723Z [ingress-nginx] 2026-12-14T08:33:13Znull Normal Killing Pod/ingress-nginx-controller-5c49fbc89-rg427: Stopping container controller
+2026-12-14T08:33:13.783Z [ingress-nginx] 2026-12-14T08:33:13Znull Normal SuccessfulCreate ReplicaSet/ingress-nginx-controller-5c49fbc89: Created pod: ingress-nginx-controller-5c49fbc89-p8zft
+2026-12-14T08:33:13.801Z [ingress-nginx] 2026-12-14T08:33:13Znull Normal Scheduled Pod/ingress-nginx-controller-5c49fbc89-p8zft: Successfully assigned ingress-nginx/ingress-nginx-controller-5c49fbc89-p8zft to ccluster-cp-control-plane
+2026-12-14T08:33:13.807Z [ingress-nginx] 2026-12-14T08:33:13Znull Normal SuccessfulCreate ReplicaSet/ingress-nginx-controller-5c49fbc89: Created pod: ingress-nginx-controller-5c49fbc89-b8wgb
+2026-12-14T08:33:13.812Z [ingress-nginx] 2026-12-14T08:33:13Znull Normal SuccessfulCreate ReplicaSet/ingress-nginx-controller-5c49fbc89: Created pod: ingress-nginx-controller-5c49fbc89-ml8g7
+2026-12-14T08:33:13.824Z [ingress-nginx] 2026-12-14T08:33:13Znull Normal Scheduled Pod/ingress-nginx-controller-5c49fbc89-ml8g7: Successfully assigned ingress-nginx/ingress-nginx-controller-5c49fbc89-ml8g7 to ccluster-cp-control-plane
+2026-12-14T08:33:13.830Z [ingress-nginx] 2026-12-14T08:33:13Znull Normal Scheduled Pod/ingress-nginx-controller-5c49fbc89-b8wgb: Successfully assigned ingress-nginx/ingress-nginx-controller-5c49fbc89-b8wgb to ccluster-cp-control-plane
+2026-12-14T08:33:14.263Z [ingress-nginx] 2026-12-14T08:33:14Znull Normal Pulled Pod/ingress-nginx-controller-5c49fbc89-fg759: Container image "registry.k8s.io/ingress-nginx/controller:v1.11.5@sha256:a1cbad75b0a7098bf9325132794dddf9eef917e8a7fe246749a4cea7ff6f01eb" already present on machine and can be accessed by the pod
+2026-12-14T08:33:14.318Z [ingress-nginx] 2026-12-14T08:33:14Znull Normal Created Pod/ingress-nginx-controller-5c49fbc89-fg759: Container created
+2026-12-14T08:33:14.422Z [ingress-nginx] 2026-12-14T08:33:14Znull Normal Pulled Pod/ingress-nginx-controller-5c49fbc89-p8zft: Container image "registry.k8s.io/ingress-nginx/controller:v1.11.5@sha256:a1cbad75b0a7098bf9325132794dddf9eef917e8a7fe246749a4cea7ff6f01eb" already present on machine and can be accessed by the pod
+2026-12-14T08:33:14.474Z [ingress-nginx] 2026-12-14T08:33:14Znull Normal Started Pod/ingress-nginx-controller-5c49fbc89-fg759: Container started
+2026-12-14T08:33:14.510Z [ingress-nginx] 2026-12-14T08:33:14Znull Normal Created Pod/ingress-nginx-controller-5c49fbc89-p8zft: Container created
+2026-12-14T08:33:14.526Z [ingress-nginx] 2026-12-14T08:33:14Znull Normal Pulled Pod/ingress-nginx-controller-5c49fbc89-ml8g7: Container image "registry.k8s.io/ingress-nginx/controller:v1.11.5@sha256:a1cbad75b0a7098bf9325132794dddf9eef917e8a7fe246749a4cea7ff6f01eb" already present on machine and can be accessed by the pod
+2026-12-14T08:33:14.542Z [ingress-nginx] 2026-12-14T08:33:14Znull Normal Pulled Pod/ingress-nginx-controller-5c49fbc89-b8wgb: Container image "registry.k8s.io/ingress-nginx/controller:v1.11.5@sha256:a1cbad75b0a7098bf9325132794dddf9eef917e8a7fe246749a4cea7ff6f01eb" already present on machine and can be accessed by the pod
+2026-12-14T08:33:14.592Z [ingress-nginx] 2026-12-14T08:33:14Znull Normal Created Pod/ingress-nginx-controller-5c49fbc89-ml8g7: Container created
+2026-12-14T08:33:14.609Z [ingress-nginx] 2026-12-14T08:33:14Znull Normal Created Pod/ingress-nginx-controller-5c49fbc89-b8wgb: Container created
+2026-12-14T08:33:14.702Z [ingress-nginx] 2026-12-14T08:33:14Znull Normal Started Pod/ingress-nginx-controller-5c49fbc89-p8zft: Container started
+2026-12-14T08:33:14.746Z [ingress-nginx] 2026-12-14T08:33:14Znull Normal CREATE ConfigMap/ingress-nginx-controller: ConfigMap ingress-nginx/ingress-nginx-controller
+2026-12-14T08:33:14.754Z [ingress-nginx] 2026-12-14T08:33:14Znull Normal Started Pod/ingress-nginx-controller-5c49fbc89-ml8g7: Container started
+2026-12-14T08:33:14.833Z [ingress-nginx] 2026-12-14T08:33:14Znull Normal Started Pod/ingress-nginx-controller-5c49fbc89-b8wgb: Container started
+2026-12-14T08:33:15.270Z [ingress-nginx] 2026-12-14T08:33:15Znull Normal CREATE ConfigMap/ingress-nginx-controller: ConfigMap ingress-nginx/ingress-nginx-controller
+2026-12-14T08:33:15.384Z [ingress-nginx] 2026-12-14T08:33:15Znull Normal CREATE ConfigMap/ingress-nginx-controller: ConfigMap ingress-nginx/ingress-nginx-controller
+2026-12-14T08:33:15.786Z [qwen] 2026-12-14T08:33:15Znull Normal Sync Ingress/qwen: Scheduled for sync
+2026-12-14T08:33:15.825Z [ingress-nginx] 2026-12-14T08:33:15Znull Normal CREATE ConfigMap/ingress-nginx-controller: ConfigMap ingress-nginx/ingress-nginx-controller
+2026-12-14T08:33:15.966Z [ingress-nginx] 2026-12-14T08:33:15Znull Normal RELOAD Pod/ingress-nginx-controller-5c49fbc89-fg759: NGINX reload triggered due to a change in configuration
+2026-12-14T08:33:16.342Z [qwen] 2026-12-14T08:33:16Znull Normal Sync Ingress/qwen: Scheduled for sync
+2026-12-14T08:33:16.472Z [qwen] 2026-12-14T08:33:16Znull Normal Sync Ingress/qwen: Scheduled for sync
+2026-12-14T08:33:16.484Z [ingress-nginx] 2026-12-14T08:33:16Znull Normal RELOAD Pod/ingress-nginx-controller-5c49fbc89-ml8g7: NGINX reload triggered due to a change in configuration
+2026-12-14T08:33:16.666Z [ingress-nginx] 2026-12-14T08:33:16Znull Normal RELOAD Pod/ingress-nginx-controller-5c49fbc89-b8wgb: NGINX reload triggered due to a change in configuration
+2026-12-14T08:33:16.898Z [qwen] 2026-12-14T08:33:16Znull Normal Sync Ingress/qwen: Scheduled for sync
+2026-12-14T08:33:17.967Z [ingress-nginx] 2026-12-14T08:33:17Znull Normal RELOAD Pod/ingress-nginx-controller-5c49fbc89-p8zft: NGINX reload triggered due to a change in configuration
+2026-12-14T08:33:18.100Z [ingress-nginx] 2026-12-14T08:33:18Znull Warning Unhealthy Pod/ingress-nginx-controller-5c49fbc89-7tx29: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T08:33:19.132Z [ingress-nginx] 2026-12-14T08:33:19Znull Warning Unhealthy Pod/ingress-nginx-controller-5c49fbc89-f9qgh: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T08:33:19.665Z [ingress-nginx] 2026-12-14T08:33:19Znull Warning FailedGetResourceMetric HorizontalPodAutoscaler/ingress-nginx-controller: failed to get memory utilization: did not receive metrics for targeted pods (pods might be unready)
+2026-12-14T08:33:19.673Z [ingress-nginx] 2026-12-14T08:33:19Znull Warning FailedGetResourceMetric HorizontalPodAutoscaler/ingress-nginx-controller: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+2026-12-14T08:33:19.676Z [ingress-nginx] 2026-12-14T08:33:19Znull Warning FailedComputeMetricsReplicas HorizontalPodAutoscaler/ingress-nginx-controller: invalid metrics (2 invalid out of 2), first error is: failed to get memory resource metric value: failed to get memory utilization: did not receive metrics for targeted pods (pods might be unready)
+2026-12-14T08:33:20.116Z [ingress-nginx] 2026-12-14T08:33:20Znull Warning Unhealthy Pod/ingress-nginx-controller-5c49fbc89-rg427: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T08:33:21.118Z [ingress-nginx] 2026-12-14T08:33:21Znull Warning Unhealthy Pod/ingress-nginx-controller-5c49fbc89-hqs6v: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T08:33:34.720Z [ingress-nginx] 2026-12-14T08:33:34Znull Warning FailedGetResourceMetric HorizontalPodAutoscaler/ingress-nginx-controller: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+2026-12-14T08:33:34.742Z [ingress-nginx] 2026-12-14T08:33:34Znull Warning FailedComputeMetricsReplicas HorizontalPodAutoscaler/ingress-nginx-controller: invalid metrics (1 invalid out of 2), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+2026-12-14T08:48:22.502Z [qwen] 2026-12-14T08:48:22Znull Normal KEDAScaleTargetActivated ScaledObject/qwen-scaledobject: Scaled argoproj.io/v1alpha1.Rollout qwen/qwen from 0 to 1, triggered by s1-prometheus
+2026-12-14T08:48:22.630Z [qwen] 2026-12-14T08:48:22Znull Normal SuccessfulCreate ReplicaSet/qwen-766bc58c76: Created pod: qwen-766bc58c76-fnmm7
+2026-12-14T08:48:22.656Z [qwen] 2026-12-14T08:48:22Znull Normal Scheduled Pod/qwen-766bc58c76-fnmm7: Successfully assigned qwen/qwen-766bc58c76-fnmm7 to ccluster-cp-control-plane
+2026-12-14T08:48:22.772Z [qwen] 2026-12-14T08:48:22Znull Normal ScalingReplicaSet Rollout/qwen: Scaled up ReplicaSet qwen-766bc58c76 (revision 1) from 0 to 1
+2026-12-14T08:48:23.874Z [qwen] 2026-12-14T08:48:23Znull Normal Pulled Pod/qwen-766bc58c76-fnmm7: Container image "ghcr.io/ggml-org/llama.cpp:server-b11706" already present on machine and can be accessed by the pod
+2026-12-14T08:48:23.937Z [qwen] 2026-12-14T08:48:23Znull Normal Created Pod/qwen-766bc58c76-fnmm7: Container created
+2026-12-14T08:48:24.248Z [qwen] 2026-12-14T08:48:24Znull Normal Started Pod/qwen-766bc58c76-fnmm7: Container started
+2026-12-14T08:48:24.258Z [qwen] 2026-12-14T08:48:24Znull Warning Unhealthy Pod/qwen-766bc58c76-fnmm7: Readiness probe failed: Get "http://10.244.0.49:8080/health": dial tcp 10.244.0.49:8080: connect: connection refused
+2026-12-14T08:48:25.110Z [qwen] 2026-12-14T08:48:25Znull Warning Unhealthy Pod/qwen-766bc58c76-fnmm7: Readiness probe failed: Get "http://10.244.0.49:8080/health": dial tcp 10.244.0.49:8080: connect: connection refused
+2026-12-14T08:48:26.105Z [qwen] 2026-12-14T08:48:26Znull Warning Unhealthy Pod/qwen-766bc58c76-fnmm7: Readiness probe failed: Get "http://10.244.0.49:8080/health": dial tcp 10.244.0.49:8080: connect: connection refused
+2026-12-14T08:48:36.100Z [qwen] 2026-12-14T08:48:36Znull Warning Unhealthy Pod/qwen-766bc58c76-fnmm7: Readiness probe failed: HTTP probe failed with statuscode: 503
+2026-12-14T08:54:22.463Z [qwen] 2026-12-14T08:54:22Znull Normal KEDAScaleTargetDeactivated ScaledObject/qwen-scaledobject: Deactivated argoproj.io/v1alpha1.Rollout qwen/qwen from 1 to 0
+2026-12-14T08:54:22.506Z [qwen] 2026-12-14T08:54:22Znull Normal ScalingReplicaSet Rollout/qwen: Scaled down ReplicaSet qwen-766bc58c76 (revision 1) from 1 to 0
+2026-12-14T08:54:22.524Z [qwen] 2026-12-14T08:54:22Znull Normal Killing Pod/qwen-766bc58c76-fnmm7: Stopping container user-container
+2026-12-14T08:54:22.532Z [qwen] 2026-12-14T08:54:22Znull Normal SuccessfulDelete ReplicaSet/qwen-766bc58c76: Deleted pod: qwen-766bc58c76-fnmm7
+2026-12-14T08:54:23.650Z [qwen] 2026-12-14T08:54:23Znull Normal NoPods PodDisruptionBudget/qwen-pdb: No matching pods found
+2026-12-14T08:54:23.655Z [qwen] 2026-12-14T08:54:23Znull Normal NoPods PodDisruptionBudget/qwen-pdb: No matching pods found
+2026-12-14T08:54:31.832Z [ingress-nginx] 2026-12-14T08:54:31Znull Normal Killing Pod/ingress-nginx-controller-5c49fbc89-b8wgb: Stopping container controller
+2026-12-14T08:54:31.151Z [ingress-nginx] 2026-12-14T08:54:31Znull Normal Killing Pod/ingress-nginx-controller-5c49fbc89-fg759: Stopping container controller
+2026-12-14T08:54:31.162Z [ingress-nginx] 2026-12-14T08:54:31Znull Normal SuccessfulCreate ReplicaSet/ingress-nginx-controller-5c49fbc89: Created pod: ingress-nginx-controller-5c49fbc89-472cj
+2026-12-14T08:54:31.222Z [ingress-nginx] 2026-12-14T08:54:31Znull Normal Scheduled Pod/ingress-nginx-controller-5c49fbc89-472cj: Successfully assigned ingress-nginx/ingress-nginx-controller-5c49fbc89-472cj to ccluster-cp-control-plane
+2026-12-14T08:54:31.255Z [ingress-nginx] 2026-12-14T08:54:31Znull Normal Killing Pod/ingress-nginx-controller-5c49fbc89-ml8g7: Stopping container controller
+2026-12-14T08:54:31.304Z [ingress-nginx] 2026-12-14T08:54:31Znull Normal SuccessfulCreate ReplicaSet/ingress-nginx-controller-5c49fbc89: Created pod: ingress-nginx-controller-5c49fbc89-9mn2h
+2026-12-14T08:54:31.318Z [ingress-nginx] 2026-12-14T08:54:31Znull Normal Scheduled Pod/ingress-nginx-controller-5c49fbc89-9mn2h: Successfully assigned ingress-nginx/ingress-nginx-controller-5c49fbc89-9mn2h to ccluster-cp-control-plane
+2026-12-14T08:54:31.325Z [ingress-nginx] 2026-12-14T08:54:31Znull Normal Killing Pod/ingress-nginx-controller-5c49fbc89-p8zft: Stopping container controller
+2026-12-14T08:54:31.363Z [ingress-nginx] 2026-12-14T08:54:31Znull Normal SuccessfulCreate ReplicaSet/ingress-nginx-controller-5c49fbc89: Created pod: ingress-nginx-controller-5c49fbc89-2gd8t
+2026-12-14T08:54:31.418Z [ingress-nginx] 2026-12-14T08:54:31Znull Normal Scheduled Pod/ingress-nginx-controller-5c49fbc89-2gd8t: Successfully assigned ingress-nginx/ingress-nginx-controller-5c49fbc89-2gd8t to ccluster-cp-control-plane
+2026-12-14T08:54:31.438Z [ingress-nginx] 2026-12-14T08:54:31Znull Normal SuccessfulCreate ReplicaSet/ingress-nginx-controller-5c49fbc89: Created pod: ingress-nginx-controller-5c49fbc89-bc4b9
+2026-12-14T08:54:31.478Z [ingress-nginx] 2026-12-14T08:54:31Znull Normal Scheduled Pod/ingress-nginx-controller-5c49fbc89-bc4b9: Successfully assigned ingress-nginx/ingress-nginx-controller-5c49fbc89-bc4b9 to ccluster-cp-control-plane
+2026-12-14T08:54:32.494Z [ingress-nginx] 2026-12-14T08:54:32Znull Normal Pulled Pod/ingress-nginx-controller-5c49fbc89-472cj: Container image "registry.k8s.io/ingress-nginx/controller:v1.11.5@sha256:a1cbad75b0a7098bf9325132794dddf9eef917e8a7fe246749a4cea7ff6f01eb" already present on machine and can be accessed by the pod
+2026-12-14T08:54:32.901Z [ingress-nginx] 2026-12-14T08:54:32Znull Normal Pulled Pod/ingress-nginx-controller-5c49fbc89-9mn2h: Container image "registry.k8s.io/ingress-nginx/controller:v1.11.5@sha256:a1cbad75b0a7098bf9325132794dddf9eef917e8a7fe246749a4cea7ff6f01eb" already present on machine and can be accessed by the pod
+2026-12-14T08:54:32.137Z [ingress-nginx] 2026-12-14T08:54:32Znull Normal Created Pod/ingress-nginx-controller-5c49fbc89-472cj: Container created
+2026-12-14T08:54:32.161Z [ingress-nginx] 2026-12-14T08:54:32Znull Normal Created Pod/ingress-nginx-controller-5c49fbc89-9mn2h: Container created
+2026-12-14T08:54:32.249Z [ingress-nginx] 2026-12-14T08:54:32Znull Normal Pulled Pod/ingress-nginx-controller-5c49fbc89-2gd8t: Container image "registry.k8s.io/ingress-nginx/controller:v1.11.5@sha256:a1cbad75b0a7098bf9325132794dddf9eef917e8a7fe246749a4cea7ff6f01eb" already present on machine and can be accessed by the pod
+2026-12-14T08:54:32.296Z [ingress-nginx] 2026-12-14T08:54:32Znull Normal Created Pod/ingress-nginx-controller-5c49fbc89-2gd8t: Container created
+2026-12-14T08:54:32.355Z [ingress-nginx] 2026-12-14T08:54:32Znull Normal Pulled Pod/ingress-nginx-controller-5c49fbc89-bc4b9: Container image "registry.k8s.io/ingress-nginx/controller:v1.11.5@sha256:a1cbad75b0a7098bf9325132794dddf9eef917e8a7fe246749a4cea7ff6f01eb" already present on machine and can be accessed by the pod
+2026-12-14T08:54:32.394Z [ingress-nginx] 2026-12-14T08:54:32Znull Normal Created Pod/ingress-nginx-controller-5c49fbc89-bc4b9: Container created
+2026-12-14T08:54:32.461Z [ingress-nginx] 2026-12-14T08:54:32Znull Normal Started Pod/ingress-nginx-controller-5c49fbc89-9mn2h: Container started
+2026-12-14T08:54:32.478Z [ingress-nginx] 2026-12-14T08:54:32Znull Normal Started Pod/ingress-nginx-controller-5c49fbc89-472cj: Container started
+2026-12-14T08:54:32.511Z [ingress-nginx] 2026-12-14T08:54:32Znull Normal Started Pod/ingress-nginx-controller-5c49fbc89-2gd8t: Container started
+2026-12-14T08:54:32.659Z [ingress-nginx] 2026-12-14T08:54:32Znull Normal Started Pod/ingress-nginx-controller-5c49fbc89-bc4b9: Container started
+2026-12-14T08:54:33.388Z [ingress-nginx] 2026-12-14T08:54:33Znull Normal CREATE ConfigMap/ingress-nginx-controller: ConfigMap ingress-nginx/ingress-nginx-controller
+2026-12-14T08:54:33.436Z [ingress-nginx] 2026-12-14T08:54:33Znull Normal CREATE ConfigMap/ingress-nginx-controller: ConfigMap ingress-nginx/ingress-nginx-controller
+2026-12-14T08:54:33.451Z [ingress-nginx] 2026-12-14T08:54:33Znull Normal CREATE ConfigMap/ingress-nginx-controller: ConfigMap ingress-nginx/ingress-nginx-controller
+2026-12-14T08:54:33.787Z [ingress-nginx] 2026-12-14T08:54:33Znull Normal CREATE ConfigMap/ingress-nginx-controller: ConfigMap ingress-nginx/ingress-nginx-controller
+2026-12-14T08:54:34.454Z [qwen] 2026-12-14T08:54:34Znull Normal Sync Ingress/qwen: Scheduled for sync
+2026-12-14T08:54:34.505Z [qwen] 2026-12-14T08:54:34Znull Normal Sync Ingress/qwen: Scheduled for sync
+2026-12-14T08:54:34.534Z [qwen] 2026-12-14T08:54:34Znull Normal Sync Ingress/qwen: Scheduled for sync
+2026-12-14T08:54:34.665Z [ingress-nginx] 2026-12-14T08:54:34Znull Normal RELOAD Pod/ingress-nginx-controller-5c49fbc89-472cj: NGINX reload triggered due to a change in configuration
+2026-12-14T08:54:34.693Z [ingress-nginx] 2026-12-14T08:54:34Znull Normal RELOAD Pod/ingress-nginx-controller-5c49fbc89-9mn2h: NGINX reload triggered due to a change in configuration
+2026-12-14T08:54:34.723Z [ingress-nginx] 2026-12-14T08:54:34Znull Normal RELOAD Pod/ingress-nginx-controller-5c49fbc89-bc4b9: NGINX reload triggered due to a change in configuration
+2026-12-14T08:54:34.866Z [ingress-nginx] 2026-12-14T08:54:34Znull Warning Unhealthy Pod/ingress-nginx-controller-5c49fbc89-p8zft: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T08:54:34.867Z [qwen] 2026-12-14T08:54:34Znull Normal Sync Ingress/qwen: Scheduled for sync
+2026-12-14T08:54:34.877Z [ingress-nginx] 2026-12-14T08:54:34Znull Warning Unhealthy Pod/ingress-nginx-controller-5c49fbc89-ml8g7: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T08:54:34.884Z [ingress-nginx] 2026-12-14T08:54:34Znull Warning Unhealthy Pod/ingress-nginx-controller-5c49fbc89-b8wgb: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T08:54:34.890Z [ingress-nginx] 2026-12-14T08:54:34Znull Warning Unhealthy Pod/ingress-nginx-controller-5c49fbc89-fg759: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T08:54:35.623Z [ingress-nginx] 2026-12-14T08:54:35Znull Normal RELOAD Pod/ingress-nginx-controller-5c49fbc89-2gd8t: NGINX reload triggered due to a change in configuration
+2026-12-14T08:54:36.710Z [ingress-nginx] 2026-12-14T08:54:36Znull Warning FailedGetResourceMetric HorizontalPodAutoscaler/ingress-nginx-controller: failed to get memory utilization: did not receive metrics for targeted pods (pods might be unready)
+2026-12-14T08:54:36.714Z [ingress-nginx] 2026-12-14T08:54:36Znull Warning FailedGetResourceMetric HorizontalPodAutoscaler/ingress-nginx-controller: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+2026-12-14T08:54:36.719Z [ingress-nginx] 2026-12-14T08:54:36Znull Warning FailedComputeMetricsReplicas HorizontalPodAutoscaler/ingress-nginx-controller: invalid metrics (2 invalid out of 2), first error is: failed to get memory resource metric value: failed to get memory utilization: did not receive metrics for targeted pods (pods might be unready)
+2026-12-14T08:54:51.718Z [ingress-nginx] 2026-12-14T08:54:51Znull Warning FailedGetResourceMetric HorizontalPodAutoscaler/ingress-nginx-controller: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+2026-12-14T08:54:51.730Z [ingress-nginx] 2026-12-14T08:54:51Znull Warning FailedComputeMetricsReplicas HorizontalPodAutoscaler/ingress-nginx-controller: invalid metrics (1 invalid out of 2), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+2026-12-14T09:02:22.457Z [qwen] 2026-12-14T09:02:22Znull Normal KEDAScaleTargetActivated ScaledObject/qwen-scaledobject: Scaled argoproj.io/v1alpha1.Rollout qwen/qwen from 0 to 1, triggered by s1-prometheus
+2026-12-14T09:02:22.471Z [qwen] 2026-12-14T09:02:22Znull Normal ScalingReplicaSet Rollout/qwen: Scaled up ReplicaSet qwen-766bc58c76 (revision 1) from 0 to 1
+2026-12-14T09:02:22.482Z [qwen] 2026-12-14T09:02:22Znull Normal SuccessfulCreate ReplicaSet/qwen-766bc58c76: Created pod: qwen-766bc58c76-bqpph
+2026-12-14T09:02:22.489Z [qwen] 2026-12-14T09:02:22Znull Normal Scheduled Pod/qwen-766bc58c76-bqpph: Successfully assigned qwen/qwen-766bc58c76-bqpph to ccluster-cp-control-plane
+2026-12-14T09:02:22.989Z [qwen] 2026-12-14T09:02:22Znull Normal Pulled Pod/qwen-766bc58c76-bqpph: Container image "ghcr.io/ggml-org/llama.cpp:server-b11706" already present on machine and can be accessed by the pod
+2026-12-14T09:02:23.949Z [qwen] 2026-12-14T09:02:23Znull Normal Created Pod/qwen-766bc58c76-bqpph: Container created
+2026-12-14T09:02:23.759Z [qwen] 2026-12-14T09:02:23Znull Normal Started Pod/qwen-766bc58c76-bqpph: Container started
+2026-12-14T09:02:23.801Z [qwen] 2026-12-14T09:02:23Znull Warning Unhealthy Pod/qwen-766bc58c76-bqpph: Readiness probe failed: Get "http://10.244.0.54:8080/health": dial tcp 10.244.0.54:8080: connect: connection refused
+2026-12-14T09:02:23.939Z [qwen] 2026-12-14T09:02:23Znull Warning Unhealthy Pod/qwen-766bc58c76-bqpph: Readiness probe failed: Get "http://10.244.0.54:8080/health": dial tcp 10.244.0.54:8080: connect: connection refused
+2026-12-14T09:07:58.583Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Killing Pod/ingress-nginx-controller-5c49fbc89-2gd8t: Stopping container controller
+2026-12-14T09:07:58.666Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal SuccessfulCreate ReplicaSet/ingress-nginx-controller-5c49fbc89: Created pod: ingress-nginx-controller-5c49fbc89-jjhvw
+2026-12-14T09:07:58.822Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Killing Pod/ingress-nginx-controller-5c49fbc89-472cj: Stopping container controller
+2026-12-14T09:07:58.102Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Killing Pod/ingress-nginx-controller-5c49fbc89-9mn2h: Stopping container controller
+2026-12-14T09:07:58.107Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Scheduled Pod/ingress-nginx-controller-5c49fbc89-jjhvw: Successfully assigned ingress-nginx/ingress-nginx-controller-5c49fbc89-jjhvw to ccluster-cp-control-plane
+2026-12-14T09:07:58.145Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Killing Pod/ingress-nginx-controller-5c49fbc89-bc4b9: Stopping container controller
+2026-12-14T09:07:58.157Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal SuccessfulCreate ReplicaSet/ingress-nginx-controller-5c49fbc89: Created pod: ingress-nginx-controller-5c49fbc89-bdvnh
+2026-12-14T09:07:58.174Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Scheduled Pod/ingress-nginx-controller-5c49fbc89-bdvnh: Successfully assigned ingress-nginx/ingress-nginx-controller-5c49fbc89-bdvnh to ccluster-cp-control-plane
+2026-12-14T09:07:58.179Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal SuccessfulCreate ReplicaSet/ingress-nginx-controller-5c49fbc89: Created pod: ingress-nginx-controller-5c49fbc89-d6c6v
+2026-12-14T09:07:58.202Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Scheduled Pod/ingress-nginx-controller-5c49fbc89-d6c6v: Successfully assigned ingress-nginx/ingress-nginx-controller-5c49fbc89-d6c6v to ccluster-cp-control-plane
+2026-12-14T09:07:58.226Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal SuccessfulCreate ReplicaSet/ingress-nginx-controller-5c49fbc89: Created pod: ingress-nginx-controller-5c49fbc89-pdx6f
+2026-12-14T09:07:58.247Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Scheduled Pod/ingress-nginx-controller-5c49fbc89-pdx6f: Successfully assigned ingress-nginx/ingress-nginx-controller-5c49fbc89-pdx6f to ccluster-cp-control-plane
+2026-12-14T09:07:58.557Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Pulled Pod/ingress-nginx-controller-5c49fbc89-jjhvw: Container image "registry.k8s.io/ingress-nginx/controller:v1.11.5@sha256:a1cbad75b0a7098bf9325132794dddf9eef917e8a7fe246749a4cea7ff6f01eb" already present on machine and can be accessed by the pod
+2026-12-14T09:07:58.603Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Created Pod/ingress-nginx-controller-5c49fbc89-jjhvw: Container created
+2026-12-14T09:07:58.686Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Pulled Pod/ingress-nginx-controller-5c49fbc89-bdvnh: Container image "registry.k8s.io/ingress-nginx/controller:v1.11.5@sha256:a1cbad75b0a7098bf9325132794dddf9eef917e8a7fe246749a4cea7ff6f01eb" already present on machine and can be accessed by the pod
+2026-12-14T09:07:58.715Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Created Pod/ingress-nginx-controller-5c49fbc89-bdvnh: Container created
+2026-12-14T09:07:58.724Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Pulled Pod/ingress-nginx-controller-5c49fbc89-d6c6v: Container image "registry.k8s.io/ingress-nginx/controller:v1.11.5@sha256:a1cbad75b0a7098bf9325132794dddf9eef917e8a7fe246749a4cea7ff6f01eb" already present on machine and can be accessed by the pod
+2026-12-14T09:07:58.757Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Created Pod/ingress-nginx-controller-5c49fbc89-d6c6v: Container created
+2026-12-14T09:07:58.770Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Started Pod/ingress-nginx-controller-5c49fbc89-jjhvw: Container started
+2026-12-14T09:07:58.822Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Pulled Pod/ingress-nginx-controller-5c49fbc89-pdx6f: Container image "registry.k8s.io/ingress-nginx/controller:v1.11.5@sha256:a1cbad75b0a7098bf9325132794dddf9eef917e8a7fe246749a4cea7ff6f01eb" already present on machine and can be accessed by the pod
+2026-12-14T09:07:58.843Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Created Pod/ingress-nginx-controller-5c49fbc89-pdx6f: Container created
+2026-12-14T09:07:58.859Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Started Pod/ingress-nginx-controller-5c49fbc89-bdvnh: Container started
+2026-12-14T09:07:58.895Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Started Pod/ingress-nginx-controller-5c49fbc89-d6c6v: Container started
+2026-12-14T09:07:58.970Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Started Pod/ingress-nginx-controller-5c49fbc89-pdx6f: Container started
+2026-12-14T09:07:59.357Z [ingress-nginx] 2026-12-14T09:07:59Znull Normal CREATE ConfigMap/ingress-nginx-controller: ConfigMap ingress-nginx/ingress-nginx-controller
+2026-12-14T09:07:59.518Z [ingress-nginx] 2026-12-14T09:07:59Znull Normal CREATE ConfigMap/ingress-nginx-controller: ConfigMap ingress-nginx/ingress-nginx-controller
+2026-12-14T09:07:59.639Z [ingress-nginx] 2026-12-14T09:07:59Znull Normal CREATE ConfigMap/ingress-nginx-controller: ConfigMap ingress-nginx/ingress-nginx-controller
+2026-12-14T09:07:59.689Z [ingress-nginx] 2026-12-14T09:07:59Znull Normal CREATE ConfigMap/ingress-nginx-controller: ConfigMap ingress-nginx/ingress-nginx-controller
+2026-12-14T09:08:00.423Z [qwen] 2026-12-14T09:08:00Znull Normal Sync Ingress/qwen: Scheduled for sync
+2026-12-14T09:08:00.610Z [qwen] 2026-12-14T09:08:00Znull Normal Sync Ingress/qwen: Scheduled for sync
+2026-12-14T09:08:00.683Z [qwen] 2026-12-14T09:08:00Znull Normal Sync Ingress/qwen: Scheduled for sync
+2026-12-14T09:08:00.685Z [ingress-nginx] 2026-12-14T09:08:00Znull Normal RELOAD Pod/ingress-nginx-controller-5c49fbc89-pdx6f: NGINX reload triggered due to a change in configuration
+2026-12-14T09:08:00.785Z [qwen] 2026-12-14T09:08:00Znull Normal Sync Ingress/qwen: Scheduled for sync
+2026-12-14T09:08:00.811Z [ingress-nginx] 2026-12-14T09:08:00Znull Normal RELOAD Pod/ingress-nginx-controller-5c49fbc89-bdvnh: NGINX reload triggered due to a change in configuration
+2026-12-14T09:08:00.818Z [ingress-nginx] 2026-12-14T09:08:00Znull Normal RELOAD Pod/ingress-nginx-controller-5c49fbc89-jjhvw: NGINX reload triggered due to a change in configuration
+2026-12-14T09:08:01.316Z [ingress-nginx] 2026-12-14T09:08:00Znull Normal RELOAD Pod/ingress-nginx-controller-5c49fbc89-d6c6v: NGINX reload triggered due to a change in configuration
+2026-12-14T09:08:02.670Z [ingress-nginx] 2026-12-14T09:08:02Znull Warning Unhealthy Pod/ingress-nginx-controller-5c49fbc89-bc4b9: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T09:08:02.677Z [ingress-nginx] 2026-12-14T09:08:02Znull Warning Unhealthy Pod/ingress-nginx-controller-5c49fbc89-2gd8t: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T09:08:02.682Z [ingress-nginx] 2026-12-14T09:08:02Znull Warning Unhealthy Pod/ingress-nginx-controller-5c49fbc89-472cj: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T09:08:02.687Z [ingress-nginx] 2026-12-14T09:08:02Znull Warning Unhealthy Pod/ingress-nginx-controller-5c49fbc89-9mn2h: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T09:08:07.932Z [ingress-nginx] 2026-12-14T09:08:07Znull Warning FailedGetResourceMetric HorizontalPodAutoscaler/ingress-nginx-controller: failed to get memory utilization: did not receive metrics for targeted pods (pods might be unready)
+2026-12-14T09:08:07.939Z [ingress-nginx] 2026-12-14T09:08:07Znull Warning FailedGetResourceMetric HorizontalPodAutoscaler/ingress-nginx-controller: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+2026-12-14T09:08:07.944Z [ingress-nginx] 2026-12-14T09:08:07Znull Warning FailedComputeMetricsReplicas HorizontalPodAutoscaler/ingress-nginx-controller: invalid metrics (2 invalid out of 2), first error is: failed to get memory resource metric value: failed to get memory utilization: did not receive metrics for targeted pods (pods might be unready)
+2026-12-14T09:08:22.467Z [qwen] 2026-12-14T09:08:22Znull Normal KEDAScaleTargetDeactivated ScaledObject/qwen-scaledobject: Deactivated argoproj.io/v1alpha1.Rollout qwen/qwen from 1 to 0
+2026-12-14T09:08:22.484Z [qwen] 2026-12-14T09:08:22Znull Normal ScalingReplicaSet Rollout/qwen: Scaled down ReplicaSet qwen-766bc58c76 (revision 1) from 1 to 0
+2026-12-14T09:08:22.490Z [qwen] 2026-12-14T09:08:22Znull Normal SuccessfulDelete ReplicaSet/qwen-766bc58c76: Deleted pod: qwen-766bc58c76-bqpph
+2026-12-14T09:08:22.498Z [qwen] 2026-12-14T09:08:22Znull Normal Killing Pod/qwen-766bc58c76-bqpph: Stopping container user-container
+2026-12-14T09:08:22.950Z [ingress-nginx] 2026-12-14T09:08:22Znull Warning FailedGetResourceMetric HorizontalPodAutoscaler/ingress-nginx-controller: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+2026-12-14T09:08:22.961Z [ingress-nginx] 2026-12-14T09:08:22Znull Warning FailedComputeMetricsReplicas HorizontalPodAutoscaler/ingress-nginx-controller: invalid metrics (1 invalid out of 2), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+2026-12-14T09:08:23.679Z [qwen] 2026-12-14T09:08:23Znull Normal NoPods PodDisruptionBudget/qwen-pdb: No matching pods found
+2026-12-14T09:08:23.685Z [qwen] 2026-12-14T09:08:23Znull Normal NoPods PodDisruptionBudget/qwen-pdb: No matching pods found
+2026-12-14T09:16:22.472Z [qwen] 2026-12-14T09:16:22Znull Normal KEDAScaleTargetActivated ScaledObject/qwen-scaledobject: Scaled argoproj.io/v1alpha1.Rollout qwen/qwen from 0 to 1, triggered by s1-prometheus
+2026-12-14T09:16:22.494Z [qwen] 2026-12-14T09:16:22Znull Normal ScalingReplicaSet Rollout/qwen: Scaled up ReplicaSet qwen-766bc58c76 (revision 1) from 0 to 1
+2026-12-14T09:16:22.511Z [qwen] 2026-12-14T09:16:22Znull Normal SuccessfulCreate ReplicaSet/qwen-766bc58c76: Created pod: qwen-766bc58c76-t7cxj
+2026-12-14T09:16:22.528Z [qwen] 2026-12-14T09:16:22Znull Normal Scheduled Pod/qwen-766bc58c76-t7cxj: Successfully assigned qwen/qwen-766bc58c76-t7cxj to ccluster-cp-control-plane
+2026-12-14T09:16:23.137Z [qwen] 2026-12-14T09:16:23Znull Normal Pulled Pod/qwen-766bc58c76-t7cxj: Container image "ghcr.io/ggml-org/llama.cpp:server-b11706" already present on machine and can be accessed by the pod
+2026-12-14T09:16:23.160Z [qwen] 2026-12-14T09:16:23Znull Normal Created Pod/qwen-766bc58c76-t7cxj: Container created
+2026-12-14T09:16:23.246Z [qwen] 2026-12-14T09:16:23Znull Normal Started Pod/qwen-766bc58c76-t7cxj: Container started
+2026-12-14T09:22:22.523Z [qwen] 2026-12-14T09:22:22Znull Normal KEDAScaleTargetDeactivated ScaledObject/qwen-scaledobject: Deactivated argoproj.io/v1alpha1.Rollout qwen/qwen from 1 to 0
+2026-12-14T09:22:22.563Z [qwen] 2026-12-14T09:22:22Znull Normal ScalingReplicaSet Rollout/qwen: Scaled down ReplicaSet qwen-766bc58c76 (revision 1) from 1 to 0
+2026-12-14T09:22:22.585Z [qwen] 2026-12-14T09:22:22Znull Normal SuccessfulDelete ReplicaSet/qwen-766bc58c76: Deleted pod: qwen-766bc58c76-t7cxj
+2026-12-14T09:22:22.632Z [qwen] 2026-12-14T09:22:22Znull Normal Killing Pod/qwen-766bc58c76-t7cxj: Stopping container user-container
+2026-12-14T09:22:24.739Z [qwen] 2026-12-14T09:22:24Znull Normal NoPods PodDisruptionBudget/qwen-pdb: No matching pods found
+2026-12-14T09:22:24.907Z [qwen] 2026-12-14T09:22:24Znull Normal NoPods PodDisruptionBudget/qwen-pdb: No matching pods found
+2026-12-14T09:24:22.602Z [qwen] 2026-12-14T09:24:22Znull Normal KEDAScaleTargetActivated ScaledObject/qwen-scaledobject: Scaled argoproj.io/v1alpha1.Rollout qwen/qwen from 0 to 1, triggered by s1-prometheus
+2026-12-14T09:24:22.607Z [qwen] 2026-12-14T09:24:22Znull Normal SuccessfulCreate ReplicaSet/qwen-766bc58c76: Created pod: qwen-766bc58c76-j9fzz
+2026-12-14T09:24:22.647Z [qwen] 2026-12-14T09:24:22Znull Normal Scheduled Pod/qwen-766bc58c76-j9fzz: Successfully assigned qwen/qwen-766bc58c76-j9fzz to ccluster-cp-control-plane
+2026-12-14T09:24:22.668Z [qwen] 2026-12-14T09:24:22Znull Normal ScalingReplicaSet Rollout/qwen: Scaled up ReplicaSet qwen-766bc58c76 (revision 1) from 0 to 1
+2026-12-14T09:24:23.214Z [qwen] 2026-12-14T09:24:23Znull Normal Pulled Pod/qwen-766bc58c76-j9fzz: Container image "ghcr.io/ggml-org/llama.cpp:server-b11706" already present on machine and can be accessed by the pod
+2026-12-14T09:24:23.237Z [qwen] 2026-12-14T09:24:23Znull Normal Created Pod/qwen-766bc58c76-j9fzz: Container created
+2026-12-14T09:24:23.411Z [qwen] 2026-12-14T09:24:23Znull Normal Started Pod/qwen-766bc58c76-j9fzz: Container started
+2026-12-14T09:24:23.423Z [qwen] 2026-12-14T09:24:23Znull Warning Unhealthy Pod/qwen-766bc58c76-j9fzz: Readiness probe failed: Get "http://10.244.0.60:8080/health": dial tcp 10.244.0.60:8080: connect: connection refused
+2026-12-14T09:24:24.140Z [qwen] 2026-12-14T09:24:23Znull Warning Unhealthy Pod/qwen-766bc58c76-j9fzz: Readiness probe failed: Get "http://10.244.0.60:8080/health": dial tcp 10.244.0.60:8080: connect: connection refused
+2026-12-14T09:24:34.169Z [qwen] 2026-12-14T09:24:34Znull Warning Unhealthy Pod/qwen-766bc58c76-j9fzz: Readiness probe failed: HTTP probe failed with statuscode: 503
+2026-12-14T09:28:39.797Z [ingress-nginx] 2026-12-14T08:27:49Znull Normal WaitingForApproval CertificateRequest/ingress-nginx-admission-1: Not signing CertificateRequest until it is Approved
+2026-12-14T09:28:39.804Z [ingress-nginx] 2026-12-14T08:27:49Znull Normal WaitingForApproval CertificateRequest/ingress-nginx-admission-1: Not signing CertificateRequest until it is Approved
+2026-12-14T09:28:39.821Z [ingress-nginx] 2026-12-14T08:27:49Znull Normal WaitingForApproval CertificateRequest/ingress-nginx-admission-1: Not signing CertificateRequest until it is Approved
+2026-12-14T09:28:39.828Z [ingress-nginx] 2026-12-14T08:27:49Znull Normal WaitingForApproval CertificateRequest/ingress-nginx-admission-1: Not signing CertificateRequest until it is Approved
+2026-12-14T09:28:39.839Z [ingress-nginx] 2026-12-14T08:27:49Znull Normal WaitingForApproval CertificateRequest/ingress-nginx-admission-1: Not signing CertificateRequest until it is Approved
+2026-12-14T09:28:39.854Z [ingress-nginx] 2026-12-14T08:27:49Znull Normal cert-manager.io CertificateRequest/ingress-nginx-admission-1: Certificate request has been approved by cert-manager.io
+2026-12-14T09:28:39.863Z [ingress-nginx] 2026-12-14T08:27:49Znull Normal IssuerNotReady CertificateRequest/ingress-nginx-admission-1: Referenced issuer does not have a Ready status condition
+2026-12-14T09:28:39.869Z [ingress-nginx] 2026-12-14T08:27:49Znull Normal CertificateIssued CertificateRequest/ingress-nginx-admission-1: Certificate fetched from issuer successfully
+2026-12-14T09:28:39.874Z [ingress-nginx] 2026-12-14T08:27:49Znull Normal Issuing Certificate/ingress-nginx-admission: Issuing certificate as Secret does not exist
+2026-12-14T09:28:39.881Z [ingress-nginx] 2026-12-14T08:27:49Znull Normal Generated Certificate/ingress-nginx-admission: Stored new private key in temporary Secret resource "ingress-nginx-admission-s96xv"
+2026-12-14T09:28:39.890Z [ingress-nginx] 2026-12-14T08:27:49Znull Normal Requested Certificate/ingress-nginx-admission: Created new CertificateRequest resource "ingress-nginx-admission-1"
+2026-12-14T09:28:39.899Z [ingress-nginx] 2026-12-14T08:27:49Znull Normal Issuing Certificate/ingress-nginx-admission: The certificate has been successfully issued
+2026-12-14T09:28:39.907Z [ingress-nginx] 2026-12-14T08:27:49Znull Normal Scheduled Pod/ingress-nginx-controller-5c49fbc89-7tx29: Successfully assigned ingress-nginx/ingress-nginx-controller-5c49fbc89-7tx29 to ccluster-cp-control-plane
+2026-12-14T09:28:39.913Z [ingress-nginx] 2026-12-14T08:27:49Znull Warning FailedMount Pod/ingress-nginx-controller-5c49fbc89-7tx29: MountVolume.SetUp failed for volume "webhook-cert" : secret "ingress-nginx-admission" not found
+2026-12-14T09:28:39.919Z [ingress-nginx] 2026-12-14T08:27:51Znull Normal Pulling Pod/ingress-nginx-controller-5c49fbc89-7tx29: Pulling image "registry.k8s.io/ingress-nginx/controller:v1.11.5@sha256:a1cbad75b0a7098bf9325132794dddf9eef917e8a7fe246749a4cea7ff6f01eb"
+2026-12-14T09:28:39.924Z [ingress-nginx] 2026-12-14T08:27:57Znull Normal Pulled Pod/ingress-nginx-controller-5c49fbc89-7tx29: Successfully pulled image "registry.k8s.io/ingress-nginx/controller:v1.11.5@sha256:a1cbad75b0a7098bf9325132794dddf9eef917e8a7fe246749a4cea7ff6f01eb" in 6.087s (6.087s including waiting). Image size: 105563032 bytes.
+2026-12-14T09:28:39.929Z [ingress-nginx] 2026-12-14T08:27:57Znull Normal Created Pod/ingress-nginx-controller-5c49fbc89-7tx29: Container created
+2026-12-14T09:28:39.933Z [ingress-nginx] 2026-12-14T08:27:57Znull Normal Started Pod/ingress-nginx-controller-5c49fbc89-7tx29: Container started
+2026-12-14T09:28:39.938Z [ingress-nginx] 2026-12-14T08:27:49Znull Normal Scheduled Pod/ingress-nginx-controller-5c49fbc89-f9qgh: Successfully assigned ingress-nginx/ingress-nginx-controller-5c49fbc89-f9qgh to ccluster-cp-control-plane
+2026-12-14T09:28:39.943Z [ingress-nginx] 2026-12-14T08:27:49Znull Warning FailedMount Pod/ingress-nginx-controller-5c49fbc89-f9qgh: MountVolume.SetUp failed for volume "webhook-cert" : secret "ingress-nginx-admission" not found
+2026-12-14T09:28:39.947Z [ingress-nginx] 2026-12-14T08:27:51Znull Normal Pulling Pod/ingress-nginx-controller-5c49fbc89-f9qgh: Pulling image "registry.k8s.io/ingress-nginx/controller:v1.11.5@sha256:a1cbad75b0a7098bf9325132794dddf9eef917e8a7fe246749a4cea7ff6f01eb"
+2026-12-14T09:28:39.952Z [ingress-nginx] 2026-12-14T08:27:58Znull Normal Pulled Pod/ingress-nginx-controller-5c49fbc89-f9qgh: Successfully pulled image "registry.k8s.io/ingress-nginx/controller:v1.11.5@sha256:a1cbad75b0a7098bf9325132794dddf9eef917e8a7fe246749a4cea7ff6f01eb" in 481ms (7.063s including waiting). Image size: 105563032 bytes.
+2026-12-14T09:28:39.956Z [ingress-nginx] 2026-12-14T08:27:58Znull Normal Created Pod/ingress-nginx-controller-5c49fbc89-f9qgh: Container created
+2026-12-14T09:28:39.960Z [ingress-nginx] 2026-12-14T08:27:58Znull Normal Started Pod/ingress-nginx-controller-5c49fbc89-f9qgh: Container started
+2026-12-14T09:28:39.967Z [ingress-nginx] 2026-12-14T08:27:48Znull Normal Scheduled Pod/ingress-nginx-controller-5c49fbc89-hqs6v: Successfully assigned ingress-nginx/ingress-nginx-controller-5c49fbc89-hqs6v to ccluster-cp-control-plane
+2026-12-14T09:28:39.971Z [ingress-nginx] 2026-12-14T08:27:49Znull Warning FailedMount Pod/ingress-nginx-controller-5c49fbc89-hqs6v: MountVolume.SetUp failed for volume "webhook-cert" : secret "ingress-nginx-admission" not found
+2026-12-14T09:28:39.975Z [ingress-nginx] 2026-12-14T08:27:51Znull Normal Pulling Pod/ingress-nginx-controller-5c49fbc89-hqs6v: Pulling image "registry.k8s.io/ingress-nginx/controller:v1.11.5@sha256:a1cbad75b0a7098bf9325132794dddf9eef917e8a7fe246749a4cea7ff6f01eb"
+2026-12-14T09:28:39.980Z [ingress-nginx] 2026-12-14T08:27:59Znull Normal Pulled Pod/ingress-nginx-controller-5c49fbc89-hqs6v: Successfully pulled image "registry.k8s.io/ingress-nginx/controller:v1.11.5@sha256:a1cbad75b0a7098bf9325132794dddf9eef917e8a7fe246749a4cea7ff6f01eb" in 557ms (7.614s including waiting). Image size: 105563032 bytes.
+2026-12-14T09:28:39.984Z [ingress-nginx] 2026-12-14T08:27:59Znull Normal Created Pod/ingress-nginx-controller-5c49fbc89-hqs6v: Container created
+2026-12-14T09:28:39.989Z [ingress-nginx] 2026-12-14T08:27:59Znull Normal Started Pod/ingress-nginx-controller-5c49fbc89-hqs6v: Container started
+2026-12-14T09:28:39.993Z [ingress-nginx] 2026-12-14T08:27:49Znull Normal Scheduled Pod/ingress-nginx-controller-5c49fbc89-rg427: Successfully assigned ingress-nginx/ingress-nginx-controller-5c49fbc89-rg427 to ccluster-cp-control-plane
+2026-12-14T09:28:39.997Z [ingress-nginx] 2026-12-14T08:27:49Znull Warning FailedMount Pod/ingress-nginx-controller-5c49fbc89-rg427: MountVolume.SetUp failed for volume "webhook-cert" : secret "ingress-nginx-admission" not found
+2026-12-14T09:28:40.545Z [ingress-nginx] 2026-12-14T08:27:51Znull Normal Pulling Pod/ingress-nginx-controller-5c49fbc89-rg427: Pulling image "registry.k8s.io/ingress-nginx/controller:v1.11.5@sha256:a1cbad75b0a7098bf9325132794dddf9eef917e8a7fe246749a4cea7ff6f01eb"
+2026-12-14T09:28:40.119Z [ingress-nginx] 2026-12-14T08:27:58Znull Normal Pulled Pod/ingress-nginx-controller-5c49fbc89-rg427: Successfully pulled image "registry.k8s.io/ingress-nginx/controller:v1.11.5@sha256:a1cbad75b0a7098bf9325132794dddf9eef917e8a7fe246749a4cea7ff6f01eb" in 566ms (6.59s including waiting). Image size: 105563032 bytes.
+2026-12-14T09:28:40.168Z [ingress-nginx] 2026-12-14T08:27:58Znull Normal Created Pod/ingress-nginx-controller-5c49fbc89-rg427: Container created
+2026-12-14T09:28:40.217Z [ingress-nginx] 2026-12-14T08:27:58Znull Normal Started Pod/ingress-nginx-controller-5c49fbc89-rg427: Container started
+2026-12-14T09:28:40.270Z [ingress-nginx] 2026-12-14T08:27:48Znull Normal SuccessfulCreate ReplicaSet/ingress-nginx-controller-5c49fbc89: Created pod: ingress-nginx-controller-5c49fbc89-hqs6v
+2026-12-14T09:28:40.327Z [ingress-nginx] 2026-12-14T08:27:49Znull Normal SuccessfulCreate ReplicaSet/ingress-nginx-controller-5c49fbc89: Created pod: ingress-nginx-controller-5c49fbc89-rg427
+2026-12-14T09:28:40.373Z [ingress-nginx] 2026-12-14T08:27:49Znull Normal SuccessfulCreate ReplicaSet/ingress-nginx-controller-5c49fbc89: Created pod: ingress-nginx-controller-5c49fbc89-7tx29
+2026-12-14T09:28:40.439Z [ingress-nginx] 2026-12-14T08:27:49Znull Normal SuccessfulCreate ReplicaSet/ingress-nginx-controller-5c49fbc89: Created pod: ingress-nginx-controller-5c49fbc89-f9qgh
+2026-12-14T09:28:40.483Z [ingress-nginx] 2026-12-14T08:27:48Znull Normal NoPods PodDisruptionBudget/ingress-nginx-controller: No matching pods found
+2026-12-14T09:28:40.526Z [ingress-nginx] 2026-12-14T08:27:48Znull Normal EnsuringLoadBalancer Service/ingress-nginx-controller: Ensuring load balancer
+2026-12-14T09:28:40.575Z [ingress-nginx] 2026-12-14T08:27:48Znull Normal ScalingReplicaSet Deployment/ingress-nginx-controller: Scaled up replica set ingress-nginx-controller-5c49fbc89 from 0 to 1
+2026-12-14T09:28:40.713Z [ingress-nginx] 2026-12-14T08:27:49Znull Normal SuccessfulRescale HorizontalPodAutoscaler/ingress-nginx-controller: New size: 4; reason: Current number of replicas below Spec.MinReplicas
+2026-12-14T09:28:40.758Z [ingress-nginx] 2026-12-14T08:27:49Znull Normal ScalingReplicaSet Deployment/ingress-nginx-controller: Scaled up replica set ingress-nginx-controller-5c49fbc89 from 1 to 4
+2026-12-14T09:28:40.802Z [ingress-nginx] 2026-12-14T08:27:55Znull Normal EnsuredLoadBalancer Service/ingress-nginx-controller: Ensured load balancer
+2026-12-14T09:28:40.845Z [ingress-nginx] 2026-12-14T08:27:57Znull Normal CREATE ConfigMap/ingress-nginx-controller: ConfigMap ingress-nginx/ingress-nginx-controller
+2026-12-14T09:28:40.897Z [ingress-nginx] 2026-12-14T08:27:58Znull Normal CREATE ConfigMap/ingress-nginx-controller: ConfigMap ingress-nginx/ingress-nginx-controller
+2026-12-14T09:28:40.946Z [ingress-nginx] 2026-12-14T08:27:59Znull Normal CREATE ConfigMap/ingress-nginx-controller: ConfigMap ingress-nginx/ingress-nginx-controller
+2026-12-14T09:28:40.100Z [ingress-nginx] 2026-12-14T08:27:59Znull Normal CREATE ConfigMap/ingress-nginx-controller: ConfigMap ingress-nginx/ingress-nginx-controller
+2026-12-14T09:28:40.104Z [ingress-nginx] 2026-12-14T08:28:04Znull Warning FailedGetResourceMetric HorizontalPodAutoscaler/ingress-nginx-controller: failed to get memory utilization: unable to get metrics for resource memory: no metrics returned from resource metrics API
+2026-12-14T09:28:40.109Z [ingress-nginx] 2026-12-14T08:28:04Znull Warning FailedGetResourceMetric HorizontalPodAutoscaler/ingress-nginx-controller: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+2026-12-14T09:28:40.113Z [ingress-nginx] 2026-12-14T08:28:04Znull Warning FailedComputeMetricsReplicas HorizontalPodAutoscaler/ingress-nginx-controller: invalid metrics (2 invalid out of 2), first error is: failed to get memory resource metric value: failed to get memory utilization: unable to get metrics for resource memory: no metrics returned from resource metrics API
+2026-12-14T09:28:40.118Z [ingress-nginx] 2026-12-14T08:27:49Znull Normal WaitingForApproval CertificateRequest/ingress-nginx-root-cert-1: Not signing CertificateRequest until it is Approved
+2026-12-14T09:28:40.123Z [ingress-nginx] 2026-12-14T08:27:49Znull Normal WaitingForApproval CertificateRequest/ingress-nginx-root-cert-1: Not signing CertificateRequest until it is Approved
+2026-12-14T09:28:40.127Z [ingress-nginx] 2026-12-14T08:27:49Znull Normal WaitingForApproval CertificateRequest/ingress-nginx-root-cert-1: Not signing CertificateRequest until it is Approved
+2026-12-14T09:28:40.132Z [ingress-nginx] 2026-12-14T08:27:49Znull Normal WaitingForApproval CertificateRequest/ingress-nginx-root-cert-1: Not signing CertificateRequest until it is Approved
+2026-12-14T09:28:40.136Z [ingress-nginx] 2026-12-14T08:27:49Znull Normal WaitingForApproval CertificateRequest/ingress-nginx-root-cert-1: Not signing CertificateRequest until it is Approved
+2026-12-14T09:28:40.140Z [ingress-nginx] 2026-12-14T08:27:49Znull Normal cert-manager.io CertificateRequest/ingress-nginx-root-cert-1: Certificate request has been approved by cert-manager.io
+2026-12-14T09:28:40.145Z [ingress-nginx] 2026-12-14T08:27:49Znull Normal CertificateIssued CertificateRequest/ingress-nginx-root-cert-1: Certificate fetched from issuer successfully
+2026-12-14T09:28:40.150Z [ingress-nginx] 2026-12-14T08:27:49Znull Normal Issuing Certificate/ingress-nginx-root-cert: Issuing certificate as Secret does not exist
+2026-12-14T09:28:40.154Z [ingress-nginx] 2026-12-14T08:27:49Znull Normal Generated Certificate/ingress-nginx-root-cert: Stored new private key in temporary Secret resource "ingress-nginx-root-cert-7khvb"
+2026-12-14T09:28:40.159Z [ingress-nginx] 2026-12-14T08:27:49Znull Normal Requested Certificate/ingress-nginx-root-cert: Created new CertificateRequest resource "ingress-nginx-root-cert-1"
+2026-12-14T09:28:40.163Z [ingress-nginx] 2026-12-14T08:27:49Znull Normal Issuing Certificate/ingress-nginx-root-cert: The certificate has been successfully issued
+2026-12-14T09:28:40.167Z [ingress-nginx] 2026-12-14T08:27:49Znull Warning ErrGetKeyPair Issuer/ingress-nginx-root-issuer: Error getting keypair for CA issuer: secrets "ingress-nginx-root-cert" not found
+2026-12-14T09:28:40.172Z [ingress-nginx] 2026-12-14T08:27:49Znull Warning ErrInitIssuer Issuer/ingress-nginx-root-issuer: Error initializing issuer: secrets "ingress-nginx-root-cert" not found
+2026-12-14T09:28:40.176Z [ingress-nginx] 2026-12-14T08:27:54Znull Normal KeyPairVerified Issuer/ingress-nginx-root-issuer: Signing CA verified
+2026-12-14T09:30:22.851Z [qwen] 2026-12-14T09:30:22Znull Normal Issuing Certificate/qwen-tls: Issuing certificate as Secret does not exist
+2026-12-14T09:30:22.215Z [qwen] 2026-12-14T09:30:22Znull Normal Generated Certificate/qwen-tls: Stored new private key in temporary Secret resource "qwen-tls-bnvqf"
+2026-12-14T09:30:22.293Z [qwen] 2026-12-14T09:30:22Znull Normal WaitingForApproval CertificateRequest/qwen-tls-1: Not signing CertificateRequest until it is Approved
+2026-12-14T09:30:22.298Z [qwen] 2026-12-14T09:30:22Znull Normal WaitingForApproval CertificateRequest/qwen-tls-1: Not signing CertificateRequest until it is Approved
+2026-12-14T09:30:22.305Z [qwen] 2026-12-14T09:30:22Znull Normal WaitingForApproval CertificateRequest/qwen-tls-1: Not signing CertificateRequest until it is Approved
+2026-12-14T09:30:22.310Z [qwen] 2026-12-14T09:30:22Znull Normal WaitingForApproval CertificateRequest/qwen-tls-1: Not signing CertificateRequest until it is Approved
+2026-12-14T09:30:22.315Z [qwen] 2026-12-14T09:30:22Znull Normal WaitingForApproval CertificateRequest/qwen-tls-1: Not signing CertificateRequest until it is Approved
+2026-12-14T09:30:22.319Z [qwen] 2026-12-14T09:30:22Znull Normal Requested Certificate/qwen-tls: Created new CertificateRequest resource "qwen-tls-1"
+2026-12-14T09:30:22.353Z [qwen] 2026-12-14T09:30:22Znull Normal cert-manager.io CertificateRequest/qwen-tls-1: Certificate request has been approved by cert-manager.io
+2026-12-14T09:30:22.360Z [qwen] 2026-12-14T09:30:22Znull Normal OrderCreated CertificateRequest/qwen-tls-1: Created Order resource qwen/qwen-tls-1-2195734480
+2026-12-14T09:30:22.388Z [qwen] 2026-12-14T09:30:22Znull Normal OrderPending CertificateRequest/qwen-tls-1: Waiting on certificate issuance from order qwen/qwen-tls-1-2195734480: ""
+2026-12-14T09:30:24.757Z [qwen] 2026-12-14T09:30:23Znull Warning OrderFailed CertificateRequest/qwen-tls-1: Failed to wait for order resource "qwen-tls-1-2195734480" to become ready: order is in "errored" state: Failed to create Order: 400 urn:ietf:params:acme:error:rejectedIdentifier: Error creating new order :: Cannot issue for "qwen.nginx.ccluster-local.ccluster-quickstart.example.com": The ACME server refuses to issue a certificate for this domain name, because it is forbidden by policy
+2026-12-14T09:30:24.312Z [qwen] 2026-12-14T09:30:24Znull Warning Failed Certificate/qwen-tls: The certificate request has failed to complete and will be retried: Failed to wait for order resource "qwen-tls-1-2195734480" to become ready: order is in "errored" state: Failed to create Order: 400 urn:ietf:params:acme:error:rejectedIdentifier: Error creating new order :: Cannot issue for "qwen.nginx.ccluster-local.ccluster-quickstart.example.com": The ACME server refuses to issue a certificate for this domain name, because it is forbidden by policy
+2026-12-14T09:30:53.770Z [qwen] 2026-12-14T08:30:21Znull Normal Scheduled Pod/qwen-766bc58c76-hq2pc: Successfully assigned qwen/qwen-766bc58c76-hq2pc to ccluster-cp-control-plane
+2026-12-14T09:30:53.775Z [qwen] 2026-12-14T08:30:22Znull Normal Pulling Pod/qwen-766bc58c76-hq2pc: Pulling image "ghcr.io/ggml-org/llama.cpp:server-b11706"
+2026-12-14T09:30:53.777Z [ingress-nginx] 2026-12-14T08:30:24Znull Normal RELOAD Pod/ingress-nginx-controller-5c49fbc89-7tx29: NGINX reload triggered due to a change in configuration
+2026-12-14T09:30:53.780Z [qwen] 2026-12-14T08:30:40Znull Normal Pulled Pod/qwen-766bc58c76-hq2pc: Successfully pulled image "ghcr.io/ggml-org/llama.cpp:server-b11706" in 18.009s (18.009s including waiting). Image size: 309301648 bytes.
+2026-12-14T09:30:53.788Z [ingress-nginx] 2026-12-14T08:30:24Znull Normal RELOAD Pod/ingress-nginx-controller-5c49fbc89-f9qgh: NGINX reload triggered due to a change in configuration
+2026-12-14T09:30:53.787Z [qwen] 2026-12-14T08:30:40Znull Normal Created Pod/qwen-766bc58c76-hq2pc: Container created
+2026-12-14T09:30:53.794Z [ingress-nginx] 2026-12-14T08:30:24Znull Normal RELOAD Pod/ingress-nginx-controller-5c49fbc89-hqs6v: NGINX reload triggered due to a change in configuration
+2026-12-14T09:30:53.797Z [qwen] 2026-12-14T08:30:40Znull Normal Started Pod/qwen-766bc58c76-hq2pc: Container started
+2026-12-14T09:30:53.801Z [ingress-nginx] 2026-12-14T08:30:24Znull Normal RELOAD Pod/ingress-nginx-controller-5c49fbc89-rg427: NGINX reload triggered due to a change in configuration
+2026-12-14T09:30:53.802Z [qwen] 2026-12-14T08:30:41Znull Warning Unhealthy Pod/qwen-766bc58c76-hq2pc: Readiness probe failed: Get "http://10.244.0.44:8080/health": dial tcp 10.244.0.44:8080: connect: connection refused
+2026-12-14T09:30:53.807Z [qwen] 2026-12-14T08:30:21Znull Normal SuccessfulCreate ReplicaSet/qwen-766bc58c76: Created pod: qwen-766bc58c76-hq2pc
+2026-12-14T09:30:53.812Z [qwen] 2026-12-14T08:30:22Znull Normal KEDAScalersStarted ScaledObject/qwen-scaledobject: Scaler prometheus is built
+2026-12-14T09:30:53.817Z [qwen] 2026-12-14T08:30:22Znull Normal KEDAScalersStarted ScaledObject/qwen-scaledobject: Started scalers watch
+2026-12-14T09:30:53.822Z [qwen] 2026-12-14T08:30:22Znull Normal ScaledObjectReady ScaledObject/qwen-scaledobject: ScaledObject is ready for scaling
+2026-12-14T09:30:53.830Z [qwen] 2026-12-14T08:30:22Znull Normal WaitingForApproval CertificateRequest/qwen-tls-1: Not signing CertificateRequest until it is Approved
+2026-12-14T09:30:53.838Z [qwen] 2026-12-14T08:30:22Znull Normal WaitingForApproval CertificateRequest/qwen-tls-1: Not signing CertificateRequest until it is Approved
+2026-12-14T09:30:53.842Z [qwen] 2026-12-14T08:30:22Znull Normal WaitingForApproval CertificateRequest/qwen-tls-1: Not signing CertificateRequest until it is Approved
+2026-12-14T09:30:53.846Z [qwen] 2026-12-14T08:30:22Znull Normal WaitingForApproval CertificateRequest/qwen-tls-1: Not signing CertificateRequest until it is Approved
+2026-12-14T09:30:53.851Z [qwen] 2026-12-14T08:30:22Znull Normal WaitingForApproval CertificateRequest/qwen-tls-1: Not signing CertificateRequest until it is Approved
+2026-12-14T09:30:53.855Z [qwen] 2026-12-14T08:30:22Znull Normal cert-manager.io CertificateRequest/qwen-tls-1: Certificate request has been approved by cert-manager.io
+2026-12-14T09:30:53.860Z [qwen] 2026-12-14T08:30:22Znull Normal OrderCreated CertificateRequest/qwen-tls-1: Created Order resource qwen/qwen-tls-1-2195734480
+2026-12-14T09:30:53.864Z [qwen] 2026-12-14T08:30:22Znull Normal OrderPending CertificateRequest/qwen-tls-1: Waiting on certificate issuance from order qwen/qwen-tls-1-2195734480: ""
+2026-12-14T09:30:53.869Z [qwen] 2026-12-14T08:30:22Znull Warning OrderFailed CertificateRequest/qwen-tls-1: Failed to wait for order resource "qwen-tls-1-2195734480" to become ready: order is in "errored" state: Failed to create Order: 400 urn:ietf:params:acme:error:rejectedIdentifier: Error creating new order :: Cannot issue for "qwen.nginx.ccluster-local.ccluster-quickstart.example.com": The ACME server refuses to issue a certificate for this domain name, because it is forbidden by policy
+2026-12-14T09:30:53.873Z [qwen] 2026-12-14T08:30:21Znull Normal Generated Certificate/qwen-tls: Stored new private key in temporary Secret resource "qwen-tls-26pmj"
+2026-12-14T09:30:53.878Z [qwen] 2026-12-14T08:30:21Znull Normal CreateCertificate Ingress/qwen: Successfully created Certificate "qwen-tls"
+2026-12-14T09:30:53.883Z [qwen] 2026-12-14T08:30:21Znull Normal RolloutAddedToInformer Rollout/qwen: Rollout resource added to informer: qwen/qwen
+2026-12-14T09:30:53.890Z [qwen] 2026-12-14T08:30:21Znull Normal RolloutNotCompleted Rollout/qwen: Rollout not completed, started update to revision 1 (766bc58c76)
+2026-12-14T09:30:53.897Z [qwen] 2026-12-14T08:30:21Znull Normal RolloutUpdated Rollout/qwen: Rollout updated to revision 1
+2026-12-14T09:30:53.905Z [qwen] 2026-12-14T08:30:21Znull Normal NewReplicaSetCreated Rollout/qwen: Created ReplicaSet qwen-766bc58c76 (revision 1)
+2026-12-14T09:30:53.910Z [qwen] 2026-12-14T08:30:21Znull Normal RolloutCompleted Rollout/qwen: Rollout completed update to revision 1 (766bc58c76): Initial deploy
+2026-12-14T09:31:22.504Z [qwen] 2026-12-14T09:31:22Znull Normal KEDAScaleTargetDeactivated ScaledObject/qwen-scaledobject: Deactivated argoproj.io/v1alpha1.Rollout qwen/qwen from 1 to 0
+2026-12-14T09:31:22.535Z [qwen] 2026-12-14T09:31:22Znull Normal ScalingReplicaSet Rollout/qwen: Scaled down ReplicaSet qwen-766bc58c76 (revision 1) from 1 to 0
+2026-12-14T09:31:22.541Z [qwen] 2026-12-14T09:31:22Znull Normal Killing Pod/qwen-766bc58c76-j9fzz: Stopping container user-container
+2026-12-14T09:31:22.553Z [qwen] 2026-12-14T09:31:22Znull Normal SuccessfulDelete ReplicaSet/qwen-766bc58c76: Deleted pod: qwen-766bc58c76-j9fzz
+2026-12-14T09:31:23.501Z [qwen] 2026-12-14T09:31:23Znull Normal NoPods PodDisruptionBudget/qwen-pdb: No matching pods found
+2026-12-14T09:31:23.508Z [qwen] 2026-12-14T09:31:23Znull Normal NoPods PodDisruptionBudget/qwen-pdb: No matching pods found
+2026-12-14T09:31:59.263Z [qwen] 2026-12-14T08:30:59Znull Normal Sync Ingress/qwen: Scheduled for sync
+2026-12-14T09:31:59.267Z [qwen] 2026-12-14T08:30:59Znull Normal Sync Ingress/qwen: Scheduled for sync
+2026-12-14T09:31:59.273Z [qwen] 2026-12-14T08:30:59Znull Normal Sync Ingress/qwen: Scheduled for sync
+2026-12-14T09:31:59.277Z [qwen] 2026-12-14T08:30:59Znull Normal Sync Ingress/qwen: Scheduled for sync
+2026-12-14T09:32:52.510Z [qwen] 2026-12-14T09:32:52Znull Normal KEDAScaleTargetActivated ScaledObject/qwen-scaledobject: Scaled argoproj.io/v1alpha1.Rollout qwen/qwen from 0 to 1, triggered by s1-prometheus
+2026-12-14T09:32:52.537Z [qwen] 2026-12-14T09:32:52Znull Normal ScalingReplicaSet Rollout/qwen: Scaled up ReplicaSet qwen-766bc58c76 (revision 1) from 0 to 1
+2026-12-14T09:32:52.558Z [qwen] 2026-12-14T09:32:52Znull Normal SuccessfulCreate ReplicaSet/qwen-766bc58c76: Created pod: qwen-766bc58c76-hp6qz
+2026-12-14T09:32:52.569Z [qwen] 2026-12-14T09:32:52Znull Normal Scheduled Pod/qwen-766bc58c76-hp6qz: Successfully assigned qwen/qwen-766bc58c76-hp6qz to ccluster-cp-control-plane
+2026-12-14T09:32:53.303Z [qwen] 2026-12-14T09:32:53Znull Normal Pulled Pod/qwen-766bc58c76-hp6qz: Container image "ghcr.io/ggml-org/llama.cpp:server-b11706" already present on machine and can be accessed by the pod
+2026-12-14T09:32:53.334Z [qwen] 2026-12-14T09:32:53Znull Normal Created Pod/qwen-766bc58c76-hp6qz: Container created
+2026-12-14T09:32:53.442Z [qwen] 2026-12-14T09:32:53Znull Normal Started Pod/qwen-766bc58c76-hp6qz: Container started
+2026-12-14T09:32:53.449Z [qwen] 2026-12-14T09:32:53Znull Warning Unhealthy Pod/qwen-766bc58c76-hp6qz: Readiness probe failed: Get "http://10.244.0.61:8080/health": dial tcp 10.244.0.61:8080: connect: connection refused
+2026-12-14T09:32:53.927Z [qwen] 2026-12-14T09:32:53Znull Warning Unhealthy Pod/qwen-766bc58c76-hp6qz: Readiness probe failed: Get "http://10.244.0.61:8080/health": dial tcp 10.244.0.61:8080: connect: connection refused
+2026-12-14T09:33:03.949Z [qwen] 2026-12-14T09:33:03Znull Warning Unhealthy Pod/qwen-766bc58c76-hp6qz: Readiness probe failed: HTTP probe failed with statuscode: 503
+2026-12-14T09:33:22.770Z [ingress-nginx] 2026-12-14T08:33:13Znull Normal Killing Pod/ingress-nginx-controller-5c49fbc89-7tx29: Stopping container controller
+2026-12-14T09:33:22.777Z [qwen] 2026-12-14T08:32:22Znull Normal Killing Pod/qwen-766bc58c76-hq2pc: Stopping container user-container
+2026-12-14T09:33:22.779Z [ingress-nginx] 2026-12-14T08:33:18Znull Warning Unhealthy Pod/ingress-nginx-controller-5c49fbc89-7tx29: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T09:33:22.784Z [ingress-nginx] 2026-12-14T08:33:13Znull Normal Scheduled Pod/ingress-nginx-controller-5c49fbc89-b8wgb: Successfully assigned ingress-nginx/ingress-nginx-controller-5c49fbc89-b8wgb to ccluster-cp-control-plane
+2026-12-14T09:33:22.784Z [qwen] 2026-12-14T08:32:22Znull Normal SuccessfulDelete ReplicaSet/qwen-766bc58c76: Deleted pod: qwen-766bc58c76-hq2pc
+2026-12-14T09:33:22.789Z [ingress-nginx] 2026-12-14T08:33:14Znull Normal Pulled Pod/ingress-nginx-controller-5c49fbc89-b8wgb: Container image "registry.k8s.io/ingress-nginx/controller:v1.11.5@sha256:a1cbad75b0a7098bf9325132794dddf9eef917e8a7fe246749a4cea7ff6f01eb" already present on machine and can be accessed by the pod
+2026-12-14T09:33:22.795Z [qwen] 2026-12-14T08:33:15Znull Normal Sync Ingress/qwen: Scheduled for sync
+2026-12-14T09:33:22.800Z [ingress-nginx] 2026-12-14T08:33:14Znull Normal Created Pod/ingress-nginx-controller-5c49fbc89-b8wgb: Container created
+2026-12-14T09:33:22.807Z [ingress-nginx] 2026-12-14T08:33:14Znull Normal Started Pod/ingress-nginx-controller-5c49fbc89-b8wgb: Container started
+2026-12-14T09:33:22.807Z [qwen] 2026-12-14T08:33:16Znull Normal Sync Ingress/qwen: Scheduled for sync
+2026-12-14T09:33:22.816Z [ingress-nginx] 2026-12-14T08:33:16Znull Normal RELOAD Pod/ingress-nginx-controller-5c49fbc89-b8wgb: NGINX reload triggered due to a change in configuration
+2026-12-14T09:33:22.826Z [qwen] 2026-12-14T08:33:16Znull Normal Sync Ingress/qwen: Scheduled for sync
+2026-12-14T09:33:22.840Z [ingress-nginx] 2026-12-14T08:33:13Znull Normal Killing Pod/ingress-nginx-controller-5c49fbc89-f9qgh: Stopping container controller
+2026-12-14T09:33:22.851Z [qwen] 2026-12-14T08:33:16Znull Normal Sync Ingress/qwen: Scheduled for sync
+2026-12-14T09:33:22.854Z [ingress-nginx] 2026-12-14T08:33:19Znull Warning Unhealthy Pod/ingress-nginx-controller-5c49fbc89-f9qgh: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T09:33:22.869Z [ingress-nginx] 2026-12-14T08:33:13Znull Normal Scheduled Pod/ingress-nginx-controller-5c49fbc89-fg759: Successfully assigned ingress-nginx/ingress-nginx-controller-5c49fbc89-fg759 to ccluster-cp-control-plane
+2026-12-14T09:33:22.880Z [ingress-nginx] 2026-12-14T08:33:14Znull Normal Pulled Pod/ingress-nginx-controller-5c49fbc89-fg759: Container image "registry.k8s.io/ingress-nginx/controller:v1.11.5@sha256:a1cbad75b0a7098bf9325132794dddf9eef917e8a7fe246749a4cea7ff6f01eb" already present on machine and can be accessed by the pod
+2026-12-14T09:33:22.884Z [ingress-nginx] 2026-12-14T08:33:14Znull Normal Created Pod/ingress-nginx-controller-5c49fbc89-fg759: Container created
+2026-12-14T09:33:22.888Z [ingress-nginx] 2026-12-14T08:33:14Znull Normal Started Pod/ingress-nginx-controller-5c49fbc89-fg759: Container started
+2026-12-14T09:33:22.893Z [ingress-nginx] 2026-12-14T08:33:15Znull Normal RELOAD Pod/ingress-nginx-controller-5c49fbc89-fg759: NGINX reload triggered due to a change in configuration
+2026-12-14T09:33:22.898Z [ingress-nginx] 2026-12-14T08:33:13Znull Normal Killing Pod/ingress-nginx-controller-5c49fbc89-hqs6v: Stopping container controller
+2026-12-14T09:33:22.904Z [ingress-nginx] 2026-12-14T08:33:21Znull Warning Unhealthy Pod/ingress-nginx-controller-5c49fbc89-hqs6v: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T09:33:22.908Z [ingress-nginx] 2026-12-14T08:33:13Znull Normal Scheduled Pod/ingress-nginx-controller-5c49fbc89-ml8g7: Successfully assigned ingress-nginx/ingress-nginx-controller-5c49fbc89-ml8g7 to ccluster-cp-control-plane
+2026-12-14T09:33:22.915Z [ingress-nginx] 2026-12-14T08:33:14Znull Normal Pulled Pod/ingress-nginx-controller-5c49fbc89-ml8g7: Container image "registry.k8s.io/ingress-nginx/controller:v1.11.5@sha256:a1cbad75b0a7098bf9325132794dddf9eef917e8a7fe246749a4cea7ff6f01eb" already present on machine and can be accessed by the pod
+2026-12-14T09:33:22.919Z [ingress-nginx] 2026-12-14T08:33:14Znull Normal Created Pod/ingress-nginx-controller-5c49fbc89-ml8g7: Container created
+2026-12-14T09:33:22.927Z [ingress-nginx] 2026-12-14T08:33:14Znull Normal Started Pod/ingress-nginx-controller-5c49fbc89-ml8g7: Container started
+2026-12-14T09:33:22.933Z [ingress-nginx] 2026-12-14T08:33:16Znull Normal RELOAD Pod/ingress-nginx-controller-5c49fbc89-ml8g7: NGINX reload triggered due to a change in configuration
+2026-12-14T09:33:22.946Z [ingress-nginx] 2026-12-14T08:33:13Znull Normal Scheduled Pod/ingress-nginx-controller-5c49fbc89-p8zft: Successfully assigned ingress-nginx/ingress-nginx-controller-5c49fbc89-p8zft to ccluster-cp-control-plane
+2026-12-14T09:33:22.954Z [ingress-nginx] 2026-12-14T08:33:14Znull Normal Pulled Pod/ingress-nginx-controller-5c49fbc89-p8zft: Container image "registry.k8s.io/ingress-nginx/controller:v1.11.5@sha256:a1cbad75b0a7098bf9325132794dddf9eef917e8a7fe246749a4cea7ff6f01eb" already present on machine and can be accessed by the pod
+2026-12-14T09:33:22.959Z [ingress-nginx] 2026-12-14T08:33:14Znull Normal Created Pod/ingress-nginx-controller-5c49fbc89-p8zft: Container created
+2026-12-14T09:33:22.967Z [ingress-nginx] 2026-12-14T08:33:14Znull Normal Started Pod/ingress-nginx-controller-5c49fbc89-p8zft: Container started
+2026-12-14T09:33:22.975Z [ingress-nginx] 2026-12-14T08:33:17Znull Normal RELOAD Pod/ingress-nginx-controller-5c49fbc89-p8zft: NGINX reload triggered due to a change in configuration
+2026-12-14T09:33:22.980Z [ingress-nginx] 2026-12-14T08:33:13Znull Normal Killing Pod/ingress-nginx-controller-5c49fbc89-rg427: Stopping container controller
+2026-12-14T09:33:22.986Z [ingress-nginx] 2026-12-14T08:33:20Znull Warning Unhealthy Pod/ingress-nginx-controller-5c49fbc89-rg427: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T09:33:22.990Z [ingress-nginx] 2026-12-14T08:33:13Znull Normal SuccessfulCreate ReplicaSet/ingress-nginx-controller-5c49fbc89: Created pod: ingress-nginx-controller-5c49fbc89-fg759
+2026-12-14T09:33:22.994Z [ingress-nginx] 2026-12-14T08:33:13Znull Normal SuccessfulCreate ReplicaSet/ingress-nginx-controller-5c49fbc89: Created pod: ingress-nginx-controller-5c49fbc89-p8zft
+2026-12-14T09:33:22.999Z [ingress-nginx] 2026-12-14T08:33:13Znull Normal SuccessfulCreate ReplicaSet/ingress-nginx-controller-5c49fbc89: Created pod: ingress-nginx-controller-5c49fbc89-b8wgb
+2026-12-14T09:33:23.345Z [ingress-nginx] 2026-12-14T08:33:13Znull Normal SuccessfulCreate ReplicaSet/ingress-nginx-controller-5c49fbc89: Created pod: ingress-nginx-controller-5c49fbc89-ml8g7
+2026-12-14T09:33:23.773Z [ingress-nginx] 2026-12-14T08:33:14Znull Normal CREATE ConfigMap/ingress-nginx-controller: ConfigMap ingress-nginx/ingress-nginx-controller
+2026-12-14T09:33:23.174Z [ingress-nginx] 2026-12-14T08:33:15Znull Normal CREATE ConfigMap/ingress-nginx-controller: ConfigMap ingress-nginx/ingress-nginx-controller
+2026-12-14T09:33:23.246Z [ingress-nginx] 2026-12-14T08:33:15Znull Normal CREATE ConfigMap/ingress-nginx-controller: ConfigMap ingress-nginx/ingress-nginx-controller
+2026-12-14T09:33:23.379Z [ingress-nginx] 2026-12-14T08:33:15Znull Normal CREATE ConfigMap/ingress-nginx-controller: ConfigMap ingress-nginx/ingress-nginx-controller
+2026-12-14T09:39:22.514Z [qwen] 2026-12-14T09:39:22Znull Normal KEDAScaleTargetDeactivated ScaledObject/qwen-scaledobject: Deactivated argoproj.io/v1alpha1.Rollout qwen/qwen from 1 to 0
+2026-12-14T09:39:22.544Z [qwen] 2026-12-14T09:39:22Znull Normal ScalingReplicaSet Rollout/qwen: Scaled down ReplicaSet qwen-766bc58c76 (revision 1) from 1 to 0
+2026-12-14T09:39:22.567Z [qwen] 2026-12-14T09:39:22Znull Normal SuccessfulDelete ReplicaSet/qwen-766bc58c76: Deleted pod: qwen-766bc58c76-hp6qz
+2026-12-14T09:39:22.585Z [qwen] 2026-12-14T09:39:22Znull Normal Killing Pod/qwen-766bc58c76-hp6qz: Stopping container user-container
+2026-12-14T09:39:23.524Z [qwen] 2026-12-14T09:39:23Znull Normal NoPods PodDisruptionBudget/qwen-pdb: No matching pods found
+2026-12-14T09:39:23.532Z [qwen] 2026-12-14T09:39:23Znull Normal NoPods PodDisruptionBudget/qwen-pdb: No matching pods found
+2026-12-14T09:40:52.525Z [qwen] 2026-12-14T09:40:52Znull Normal KEDAScaleTargetActivated ScaledObject/qwen-scaledobject: Scaled argoproj.io/v1alpha1.Rollout qwen/qwen from 0 to 1, triggered by s1-prometheus
+2026-12-14T09:40:52.538Z [qwen] 2026-12-14T09:40:52Znull Normal ScalingReplicaSet Rollout/qwen: Scaled up ReplicaSet qwen-766bc58c76 (revision 1) from 0 to 1
+2026-12-14T09:40:52.555Z [qwen] 2026-12-14T09:40:52Znull Normal SuccessfulCreate ReplicaSet/qwen-766bc58c76: Created pod: qwen-766bc58c76-9ph66
+2026-12-14T09:40:52.579Z [qwen] 2026-12-14T09:40:52Znull Normal Scheduled Pod/qwen-766bc58c76-9ph66: Successfully assigned qwen/qwen-766bc58c76-9ph66 to ccluster-cp-control-plane
+2026-12-14T09:40:53.264Z [qwen] 2026-12-14T09:40:53Znull Normal Pulled Pod/qwen-766bc58c76-9ph66: Container image "ghcr.io/ggml-org/llama.cpp:server-b11706" already present on machine and can be accessed by the pod
+2026-12-14T09:40:53.291Z [qwen] 2026-12-14T09:40:53Znull Normal Created Pod/qwen-766bc58c76-9ph66: Container created
+2026-12-14T09:40:53.479Z [qwen] 2026-12-14T09:40:53Znull Normal Started Pod/qwen-766bc58c76-9ph66: Container started
+2026-12-14T09:47:52.563Z [qwen] 2026-12-14T09:47:52Znull Normal KEDAScaleTargetDeactivated ScaledObject/qwen-scaledobject: Deactivated argoproj.io/v1alpha1.Rollout qwen/qwen from 1 to 0
+2026-12-14T09:47:52.601Z [qwen] 2026-12-14T09:47:52Znull Normal ScalingReplicaSet Rollout/qwen: Scaled down ReplicaSet qwen-766bc58c76 (revision 1) from 1 to 0
+2026-12-14T09:47:52.624Z [qwen] 2026-12-14T09:47:52Znull Normal SuccessfulDelete ReplicaSet/qwen-766bc58c76: Deleted pod: qwen-766bc58c76-9ph66
+2026-12-14T09:47:52.632Z [qwen] 2026-12-14T09:47:52Znull Normal Killing Pod/qwen-766bc58c76-9ph66: Stopping container user-container
+2026-12-14T09:47:53.827Z [qwen] 2026-12-14T09:47:53Znull Normal NoPods PodDisruptionBudget/qwen-pdb: No matching pods found
+2026-12-14T09:47:53.841Z [qwen] 2026-12-14T09:47:53Znull Normal NoPods PodDisruptionBudget/qwen-pdb: No matching pods found
+2026-12-14T09:49:22.535Z [qwen] 2026-12-14T09:49:22Znull Normal KEDAScaleTargetActivated ScaledObject/qwen-scaledobject: Scaled argoproj.io/v1alpha1.Rollout qwen/qwen from 0 to 1, triggered by s1-prometheus
+2026-12-14T09:49:22.569Z [qwen] 2026-12-14T09:49:22Znull Normal ScalingReplicaSet Rollout/qwen: Scaled up ReplicaSet qwen-766bc58c76 (revision 1) from 0 to 1
+2026-12-14T09:49:22.603Z [qwen] 2026-12-14T09:49:22Znull Normal SuccessfulCreate ReplicaSet/qwen-766bc58c76: Created pod: qwen-766bc58c76-jhp8r
+2026-12-14T09:49:22.625Z [qwen] 2026-12-14T09:49:22Znull Normal Scheduled Pod/qwen-766bc58c76-jhp8r: Successfully assigned qwen/qwen-766bc58c76-jhp8r to ccluster-cp-control-plane
+2026-12-14T09:49:22.772Z [qwen] 2026-12-14T08:48:22Znull Normal Scheduled Pod/qwen-766bc58c76-fnmm7: Successfully assigned qwen/qwen-766bc58c76-fnmm7 to ccluster-cp-control-plane
+2026-12-14T09:49:22.778Z [qwen] 2026-12-14T08:48:23Znull Normal Pulled Pod/qwen-766bc58c76-fnmm7: Container image "ghcr.io/ggml-org/llama.cpp:server-b11706" already present on machine and can be accessed by the pod
+2026-12-14T09:49:22.804Z [qwen] 2026-12-14T08:48:23Znull Normal Created Pod/qwen-766bc58c76-fnmm7: Container created
+2026-12-14T09:49:22.825Z [qwen] 2026-12-14T08:48:24Znull Normal Started Pod/qwen-766bc58c76-fnmm7: Container started
+2026-12-14T09:49:22.829Z [qwen] 2026-12-14T08:48:26Znull Warning Unhealthy Pod/qwen-766bc58c76-fnmm7: Readiness probe failed: Get "http://10.244.0.49:8080/health": dial tcp 10.244.0.49:8080: connect: connection refused
+2026-12-14T09:49:22.837Z [qwen] 2026-12-14T08:48:36Znull Warning Unhealthy Pod/qwen-766bc58c76-fnmm7: Readiness probe failed: HTTP probe failed with statuscode: 503
+2026-12-14T09:49:22.845Z [qwen] 2026-12-14T08:48:22Znull Normal SuccessfulCreate ReplicaSet/qwen-766bc58c76: Created pod: qwen-766bc58c76-fnmm7
+2026-12-14T09:49:23.252Z [qwen] 2026-12-14T09:49:23Znull Normal Pulling Pod/qwen-766bc58c76-jhp8r: Pulling image "ghcr.io/ggml-org/llama.cpp:server-b11706"
+2026-12-14T09:49:42.654Z [qwen] 2026-12-14T09:49:42Znull Normal Pulled Pod/qwen-766bc58c76-jhp8r: Successfully pulled image "ghcr.io/ggml-org/llama.cpp:server-b11706" in 19.373s (19.373s including waiting). Image size: 309301648 bytes.
+2026-12-14T09:49:42.708Z [qwen] 2026-12-14T09:49:42Znull Normal Created Pod/qwen-766bc58c76-jhp8r: Container created
+2026-12-14T09:49:42.821Z [qwen] 2026-12-14T09:49:42Znull Normal Started Pod/qwen-766bc58c76-jhp8r: Container started
+2026-12-14T09:49:42.846Z [qwen] 2026-12-14T09:49:42Znull Warning Unhealthy Pod/qwen-766bc58c76-jhp8r: Readiness probe failed: Get "http://10.244.0.63:8080/health": dial tcp 10.244.0.63:8080: connect: connection refused
+2026-12-14T09:49:43.381Z [qwen] 2026-12-14T09:49:43Znull Warning Unhealthy Pod/qwen-766bc58c76-jhp8r: Readiness probe failed: Get "http://10.244.0.63:8080/health": dial tcp 10.244.0.63:8080: connect: connection refused
+2026-12-14T09:49:44.377Z [qwen] 2026-12-14T09:49:44Znull Warning Unhealthy Pod/qwen-766bc58c76-jhp8r: Readiness probe failed: Get "http://10.244.0.63:8080/health": dial tcp 10.244.0.63:8080: connect: connection refused
+2026-12-14T09:55:22.775Z [ingress-nginx] 2026-12-14T08:54:31Znull Normal Scheduled Pod/ingress-nginx-controller-5c49fbc89-2gd8t: Successfully assigned ingress-nginx/ingress-nginx-controller-5c49fbc89-2gd8t to ccluster-cp-control-plane
+2026-12-14T09:55:22.777Z [qwen] 2026-12-14T08:54:22Znull Normal Killing Pod/qwen-766bc58c76-fnmm7: Stopping container user-container
+2026-12-14T09:55:22.782Z [ingress-nginx] 2026-12-14T08:54:32Znull Normal Pulled Pod/ingress-nginx-controller-5c49fbc89-2gd8t: Container image "registry.k8s.io/ingress-nginx/controller:v1.11.5@sha256:a1cbad75b0a7098bf9325132794dddf9eef917e8a7fe246749a4cea7ff6f01eb" already present on machine and can be accessed by the pod
+2026-12-14T09:55:22.783Z [qwen] 2026-12-14T08:54:22Znull Normal SuccessfulDelete ReplicaSet/qwen-766bc58c76: Deleted pod: qwen-766bc58c76-fnmm7
+2026-12-14T09:55:22.791Z [ingress-nginx] 2026-12-14T08:54:32Znull Normal Created Pod/ingress-nginx-controller-5c49fbc89-2gd8t: Container created
+2026-12-14T09:55:22.797Z [qwen] 2026-12-14T08:54:34Znull Normal Sync Ingress/qwen: Scheduled for sync
+2026-12-14T09:55:22.799Z [ingress-nginx] 2026-12-14T08:54:32Znull Normal Started Pod/ingress-nginx-controller-5c49fbc89-2gd8t: Container started
+2026-12-14T09:55:22.806Z [qwen] 2026-12-14T08:54:34Znull Normal Sync Ingress/qwen: Scheduled for sync
+2026-12-14T09:55:22.808Z [ingress-nginx] 2026-12-14T08:54:35Znull Normal RELOAD Pod/ingress-nginx-controller-5c49fbc89-2gd8t: NGINX reload triggered due to a change in configuration
+2026-12-14T09:55:22.815Z [ingress-nginx] 2026-12-14T08:54:31Znull Normal Scheduled Pod/ingress-nginx-controller-5c49fbc89-472cj: Successfully assigned ingress-nginx/ingress-nginx-controller-5c49fbc89-472cj to ccluster-cp-control-plane
+2026-12-14T09:55:22.818Z [qwen] 2026-12-14T08:54:34Znull Normal Sync Ingress/qwen: Scheduled for sync
+2026-12-14T09:55:22.821Z [ingress-nginx] 2026-12-14T08:54:32Znull Normal Pulled Pod/ingress-nginx-controller-5c49fbc89-472cj: Container image "registry.k8s.io/ingress-nginx/controller:v1.11.5@sha256:a1cbad75b0a7098bf9325132794dddf9eef917e8a7fe246749a4cea7ff6f01eb" already present on machine and can be accessed by the pod
+2026-12-14T09:55:22.826Z [qwen] 2026-12-14T08:54:34Znull Normal Sync Ingress/qwen: Scheduled for sync
+2026-12-14T09:55:22.831Z [ingress-nginx] 2026-12-14T08:54:32Znull Normal Created Pod/ingress-nginx-controller-5c49fbc89-472cj: Container created
+2026-12-14T09:55:22.837Z [ingress-nginx] 2026-12-14T08:54:32Znull Normal Started Pod/ingress-nginx-controller-5c49fbc89-472cj: Container started
+2026-12-14T09:55:22.842Z [ingress-nginx] 2026-12-14T08:54:34Znull Normal RELOAD Pod/ingress-nginx-controller-5c49fbc89-472cj: NGINX reload triggered due to a change in configuration
+2026-12-14T09:55:22.846Z [ingress-nginx] 2026-12-14T08:54:31Znull Normal Scheduled Pod/ingress-nginx-controller-5c49fbc89-9mn2h: Successfully assigned ingress-nginx/ingress-nginx-controller-5c49fbc89-9mn2h to ccluster-cp-control-plane
+2026-12-14T09:55:22.851Z [ingress-nginx] 2026-12-14T08:54:32Znull Normal Pulled Pod/ingress-nginx-controller-5c49fbc89-9mn2h: Container image "registry.k8s.io/ingress-nginx/controller:v1.11.5@sha256:a1cbad75b0a7098bf9325132794dddf9eef917e8a7fe246749a4cea7ff6f01eb" already present on machine and can be accessed by the pod
+2026-12-14T09:55:22.856Z [ingress-nginx] 2026-12-14T08:54:32Znull Normal Created Pod/ingress-nginx-controller-5c49fbc89-9mn2h: Container created
+2026-12-14T09:55:22.860Z [ingress-nginx] 2026-12-14T08:54:32Znull Normal Started Pod/ingress-nginx-controller-5c49fbc89-9mn2h: Container started
+2026-12-14T09:55:22.865Z [ingress-nginx] 2026-12-14T08:54:34Znull Normal RELOAD Pod/ingress-nginx-controller-5c49fbc89-9mn2h: NGINX reload triggered due to a change in configuration
+2026-12-14T09:55:22.871Z [ingress-nginx] 2026-12-14T08:54:31Znull Normal Killing Pod/ingress-nginx-controller-5c49fbc89-b8wgb: Stopping container controller
+2026-12-14T09:55:22.876Z [ingress-nginx] 2026-12-14T08:54:34Znull Warning Unhealthy Pod/ingress-nginx-controller-5c49fbc89-b8wgb: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T09:55:22.881Z [ingress-nginx] 2026-12-14T08:54:31Znull Normal Scheduled Pod/ingress-nginx-controller-5c49fbc89-bc4b9: Successfully assigned ingress-nginx/ingress-nginx-controller-5c49fbc89-bc4b9 to ccluster-cp-control-plane
+2026-12-14T09:55:22.886Z [ingress-nginx] 2026-12-14T08:54:32Znull Normal Pulled Pod/ingress-nginx-controller-5c49fbc89-bc4b9: Container image "registry.k8s.io/ingress-nginx/controller:v1.11.5@sha256:a1cbad75b0a7098bf9325132794dddf9eef917e8a7fe246749a4cea7ff6f01eb" already present on machine and can be accessed by the pod
+2026-12-14T09:55:22.891Z [ingress-nginx] 2026-12-14T08:54:32Znull Normal Created Pod/ingress-nginx-controller-5c49fbc89-bc4b9: Container created
+2026-12-14T09:55:22.895Z [ingress-nginx] 2026-12-14T08:54:32Znull Normal Started Pod/ingress-nginx-controller-5c49fbc89-bc4b9: Container started
+2026-12-14T09:55:22.902Z [ingress-nginx] 2026-12-14T08:54:34Znull Normal RELOAD Pod/ingress-nginx-controller-5c49fbc89-bc4b9: NGINX reload triggered due to a change in configuration
+2026-12-14T09:55:22.907Z [ingress-nginx] 2026-12-14T08:54:31Znull Normal Killing Pod/ingress-nginx-controller-5c49fbc89-fg759: Stopping container controller
+2026-12-14T09:55:22.912Z [ingress-nginx] 2026-12-14T08:54:34Znull Warning Unhealthy Pod/ingress-nginx-controller-5c49fbc89-fg759: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T09:55:22.918Z [ingress-nginx] 2026-12-14T08:54:31Znull Normal Killing Pod/ingress-nginx-controller-5c49fbc89-ml8g7: Stopping container controller
+2026-12-14T09:55:22.923Z [ingress-nginx] 2026-12-14T08:54:34Znull Warning Unhealthy Pod/ingress-nginx-controller-5c49fbc89-ml8g7: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T09:55:22.929Z [ingress-nginx] 2026-12-14T08:54:31Znull Normal Killing Pod/ingress-nginx-controller-5c49fbc89-p8zft: Stopping container controller
+2026-12-14T09:55:22.936Z [ingress-nginx] 2026-12-14T08:54:34Znull Warning Unhealthy Pod/ingress-nginx-controller-5c49fbc89-p8zft: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T09:55:22.941Z [ingress-nginx] 2026-12-14T08:54:31Znull Normal SuccessfulCreate ReplicaSet/ingress-nginx-controller-5c49fbc89: Created pod: ingress-nginx-controller-5c49fbc89-472cj
+2026-12-14T09:55:22.947Z [ingress-nginx] 2026-12-14T08:54:31Znull Normal SuccessfulCreate ReplicaSet/ingress-nginx-controller-5c49fbc89: Created pod: ingress-nginx-controller-5c49fbc89-9mn2h
+2026-12-14T09:55:22.956Z [ingress-nginx] 2026-12-14T08:54:31Znull Normal SuccessfulCreate ReplicaSet/ingress-nginx-controller-5c49fbc89: Created pod: ingress-nginx-controller-5c49fbc89-2gd8t
+2026-12-14T09:55:22.960Z [ingress-nginx] 2026-12-14T08:54:31Znull Normal SuccessfulCreate ReplicaSet/ingress-nginx-controller-5c49fbc89: Created pod: ingress-nginx-controller-5c49fbc89-bc4b9
+2026-12-14T09:55:22.965Z [ingress-nginx] 2026-12-14T08:54:33Znull Normal CREATE ConfigMap/ingress-nginx-controller: ConfigMap ingress-nginx/ingress-nginx-controller
+2026-12-14T09:55:22.971Z [ingress-nginx] 2026-12-14T08:54:33Znull Normal CREATE ConfigMap/ingress-nginx-controller: ConfigMap ingress-nginx/ingress-nginx-controller
+2026-12-14T09:55:22.975Z [ingress-nginx] 2026-12-14T08:54:33Znull Normal CREATE ConfigMap/ingress-nginx-controller: ConfigMap ingress-nginx/ingress-nginx-controller
+2026-12-14T09:55:22.980Z [ingress-nginx] 2026-12-14T08:54:33Znull Normal CREATE ConfigMap/ingress-nginx-controller: ConfigMap ingress-nginx/ingress-nginx-controller
+2026-12-14T09:56:22.547Z [qwen] 2026-12-14T09:56:22Znull Normal KEDAScaleTargetDeactivated ScaledObject/qwen-scaledobject: Deactivated argoproj.io/v1alpha1.Rollout qwen/qwen from 1 to 0
+2026-12-14T09:56:22.557Z [qwen] 2026-12-14T09:56:22Znull Normal ScalingReplicaSet Rollout/qwen: Scaled down ReplicaSet qwen-766bc58c76 (revision 1) from 1 to 0
+2026-12-14T09:56:22.593Z [qwen] 2026-12-14T09:56:22Znull Normal SuccessfulDelete ReplicaSet/qwen-766bc58c76: Deleted pod: qwen-766bc58c76-jhp8r
+2026-12-14T09:56:22.597Z [qwen] 2026-12-14T09:56:22Znull Normal Killing Pod/qwen-766bc58c76-jhp8r: Stopping container user-container
+2026-12-14T09:56:23.668Z [qwen] 2026-12-14T09:56:23Znull Normal NoPods PodDisruptionBudget/qwen-pdb: No matching pods found
+2026-12-14T09:56:23.689Z [qwen] 2026-12-14T09:56:23Znull Normal NoPods PodDisruptionBudget/qwen-pdb: No matching pods found
+2026-12-14T09:57:52.575Z [qwen] 2026-12-14T09:57:52Znull Normal KEDAScaleTargetActivated ScaledObject/qwen-scaledobject: Scaled argoproj.io/v1alpha1.Rollout qwen/qwen from 0 to 1, triggered by s1-prometheus
+2026-12-14T09:57:52.606Z [qwen] 2026-12-14T09:57:52Znull Normal ScalingReplicaSet Rollout/qwen: Scaled up ReplicaSet qwen-766bc58c76 (revision 1) from 0 to 1
+2026-12-14T09:57:52.639Z [qwen] 2026-12-14T09:57:52Znull Normal SuccessfulCreate ReplicaSet/qwen-766bc58c76: Created pod: qwen-766bc58c76-nvcxg
+2026-12-14T09:57:52.660Z [qwen] 2026-12-14T09:57:52Znull Normal Scheduled Pod/qwen-766bc58c76-nvcxg: Successfully assigned qwen/qwen-766bc58c76-nvcxg to ccluster-cp-control-plane
+2026-12-14T09:57:53.348Z [qwen] 2026-12-14T09:57:53Znull Normal Pulled Pod/qwen-766bc58c76-nvcxg: Container image "ghcr.io/ggml-org/llama.cpp:server-b11706" already present on machine and can be accessed by the pod
+2026-12-14T09:57:53.369Z [qwen] 2026-12-14T09:57:53Znull Normal Created Pod/qwen-766bc58c76-nvcxg: Container created
+2026-12-14T09:57:53.502Z [qwen] 2026-12-14T09:57:53Znull Normal Started Pod/qwen-766bc58c76-nvcxg: Container started
+2026-12-14T09:57:53.517Z [qwen] 2026-12-14T09:57:53Znull Warning Unhealthy Pod/qwen-766bc58c76-nvcxg: Readiness probe failed: Get "http://10.244.0.64:8080/health": dial tcp 10.244.0.64:8080: connect: connection refused
+2026-12-14T09:57:54.151Z [qwen] 2026-12-14T09:57:54Znull Warning Unhealthy Pod/qwen-766bc58c76-nvcxg: Readiness probe failed: Get "http://10.244.0.64:8080/health": dial tcp 10.244.0.64:8080: connect: connection refused
+2026-12-14T09:58:04.273Z [qwen] 2026-12-14T09:58:04Znull Warning Unhealthy Pod/qwen-766bc58c76-nvcxg: Readiness probe failed: HTTP probe failed with statuscode: 503
+2026-12-14T10:03:22.788Z [qwen] 2026-12-14T09:02:22Znull Normal Scheduled Pod/qwen-766bc58c76-bqpph: Successfully assigned qwen/qwen-766bc58c76-bqpph to ccluster-cp-control-plane
+2026-12-14T10:03:22.833Z [qwen] 2026-12-14T09:02:22Znull Normal Pulled Pod/qwen-766bc58c76-bqpph: Container image "ghcr.io/ggml-org/llama.cpp:server-b11706" already present on machine and can be accessed by the pod
+2026-12-14T10:03:22.859Z [qwen] 2026-12-14T09:02:23Znull Normal Created Pod/qwen-766bc58c76-bqpph: Container created
+2026-12-14T10:03:22.898Z [qwen] 2026-12-14T09:02:23Znull Normal Started Pod/qwen-766bc58c76-bqpph: Container started
+2026-12-14T10:03:22.905Z [qwen] 2026-12-14T09:02:23Znull Warning Unhealthy Pod/qwen-766bc58c76-bqpph: Readiness probe failed: Get "http://10.244.0.54:8080/health": dial tcp 10.244.0.54:8080: connect: connection refused
+2026-12-14T10:03:22.910Z [qwen] 2026-12-14T09:02:22Znull Normal SuccessfulCreate ReplicaSet/qwen-766bc58c76: Created pod: qwen-766bc58c76-bqpph
+2026-12-14T10:04:52.762Z [qwen] 2026-12-14T10:04:52Znull Normal KEDAScaleTargetDeactivated ScaledObject/qwen-scaledobject: Deactivated argoproj.io/v1alpha1.Rollout qwen/qwen from 1 to 0
+2026-12-14T10:04:53.290Z [qwen] 2026-12-14T10:04:52Znull Normal ScalingReplicaSet Rollout/qwen: Scaled down ReplicaSet qwen-766bc58c76 (revision 1) from 1 to 0
+2026-12-14T10:04:53.551Z [qwen] 2026-12-14T10:04:52Znull Normal SuccessfulDelete ReplicaSet/qwen-766bc58c76: Deleted pod: qwen-766bc58c76-nvcxg
+2026-12-14T10:04:53.770Z [qwen] 2026-12-14T10:04:52Znull Normal Killing Pod/qwen-766bc58c76-nvcxg: Stopping container user-container
+2026-12-14T10:04:54.171Z [qwen] 2026-12-14T10:04:54Znull Warning Unhealthy Pod/qwen-766bc58c76-nvcxg: Readiness probe failed: Get "http://10.244.0.64:8080/health": dial tcp 10.244.0.64:8080: connect: connection refused
+2026-12-14T10:05:04.155Z [qwen] 2026-12-14T10:05:04Znull Warning Unhealthy Pod/qwen-766bc58c76-nvcxg: Readiness probe failed: Get "http://10.244.0.64:8080/health": dial tcp 10.244.0.64:8080: connect: connection refused
+2026-12-14T10:05:14.180Z [qwen] 2026-12-14T10:05:14Znull Warning Unhealthy Pod/qwen-766bc58c76-nvcxg: Readiness probe failed: Get "http://10.244.0.64:8080/health": dial tcp 10.244.0.64:8080: connect: connection refused
+2026-12-14T10:05:23.833Z [qwen] 2026-12-14T10:05:23Znull Normal NoPods PodDisruptionBudget/qwen-pdb: No matching pods found
+2026-12-14T10:05:23.852Z [qwen] 2026-12-14T10:05:23Znull Normal NoPods PodDisruptionBudget/qwen-pdb: No matching pods found
+2026-12-14T10:05:52.569Z [qwen] 2026-12-14T10:05:52Znull Normal KEDAScaleTargetActivated ScaledObject/qwen-scaledobject: Scaled argoproj.io/v1alpha1.Rollout qwen/qwen from 0 to 1, triggered by s1-prometheus
+2026-12-14T10:05:52.631Z [qwen] 2026-12-14T10:05:52Znull Normal ScalingReplicaSet Rollout/qwen: Scaled up ReplicaSet qwen-766bc58c76 (revision 1) from 0 to 1
+2026-12-14T10:05:52.663Z [qwen] 2026-12-14T10:05:52Znull Normal SuccessfulCreate ReplicaSet/qwen-766bc58c76: Created pod: qwen-766bc58c76-dr89r
+2026-12-14T10:05:52.694Z [qwen] 2026-12-14T10:05:52Znull Normal Scheduled Pod/qwen-766bc58c76-dr89r: Successfully assigned qwen/qwen-766bc58c76-dr89r to ccluster-cp-control-plane
+2026-12-14T10:05:53.320Z [qwen] 2026-12-14T10:05:53Znull Normal Pulled Pod/qwen-766bc58c76-dr89r: Container image "ghcr.io/ggml-org/llama.cpp:server-b11706" already present on machine and can be accessed by the pod
+2026-12-14T10:05:53.341Z [qwen] 2026-12-14T10:05:53Znull Normal Created Pod/qwen-766bc58c76-dr89r: Container created
+2026-12-14T10:05:53.502Z [qwen] 2026-12-14T10:05:53Znull Normal Started Pod/qwen-766bc58c76-dr89r: Container started
+2026-12-14T10:05:53.548Z [qwen] 2026-12-14T10:05:53Znull Warning Unhealthy Pod/qwen-766bc58c76-dr89r: Readiness probe failed: Get "http://10.244.0.65:8080/health": dial tcp 10.244.0.65:8080: connect: connection refused
+2026-12-14T10:05:53.682Z [qwen] 2026-12-14T10:05:53Znull Warning Unhealthy Pod/qwen-766bc58c76-dr89r: Readiness probe failed: Get "http://10.244.0.65:8080/health": dial tcp 10.244.0.65:8080: connect: connection refused
+2026-12-14T10:06:03.682Z [qwen] 2026-12-14T10:06:03Znull Warning Unhealthy Pod/qwen-766bc58c76-dr89r: Readiness probe failed: HTTP probe failed with statuscode: 503
+2026-12-14T10:08:58.273Z [qwen] 2026-12-14T09:08:22Znull Normal Killing Pod/qwen-766bc58c76-bqpph: Stopping container user-container
+2026-12-14T10:08:58.279Z [qwen] 2026-12-14T09:08:22Znull Normal SuccessfulDelete ReplicaSet/qwen-766bc58c76: Deleted pod: qwen-766bc58c76-bqpph
+2026-12-14T10:08:58.276Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Killing Pod/ingress-nginx-controller-5c49fbc89-2gd8t: Stopping container controller
+2026-12-14T10:08:58.284Z [qwen] 2026-12-14T09:08:00Znull Normal Sync Ingress/qwen: Scheduled for sync
+2026-12-14T10:08:58.285Z [ingress-nginx] 2026-12-14T09:08:02Znull Warning Unhealthy Pod/ingress-nginx-controller-5c49fbc89-2gd8t: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T10:08:58.288Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Killing Pod/ingress-nginx-controller-5c49fbc89-472cj: Stopping container controller
+2026-12-14T10:08:58.289Z [qwen] 2026-12-14T09:08:00Znull Normal Sync Ingress/qwen: Scheduled for sync
+2026-12-14T10:08:58.292Z [ingress-nginx] 2026-12-14T09:08:02Znull Warning Unhealthy Pod/ingress-nginx-controller-5c49fbc89-472cj: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T10:08:58.293Z [qwen] 2026-12-14T09:08:00Znull Normal Sync Ingress/qwen: Scheduled for sync
+2026-12-14T10:08:58.297Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Killing Pod/ingress-nginx-controller-5c49fbc89-9mn2h: Stopping container controller
+2026-12-14T10:08:58.297Z [qwen] 2026-12-14T09:08:00Znull Normal Sync Ingress/qwen: Scheduled for sync
+2026-12-14T10:08:58.302Z [ingress-nginx] 2026-12-14T09:08:02Znull Warning Unhealthy Pod/ingress-nginx-controller-5c49fbc89-9mn2h: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T10:08:58.307Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Killing Pod/ingress-nginx-controller-5c49fbc89-bc4b9: Stopping container controller
+2026-12-14T10:08:58.314Z [ingress-nginx] 2026-12-14T09:08:02Znull Warning Unhealthy Pod/ingress-nginx-controller-5c49fbc89-bc4b9: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T10:08:58.320Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Scheduled Pod/ingress-nginx-controller-5c49fbc89-bdvnh: Successfully assigned ingress-nginx/ingress-nginx-controller-5c49fbc89-bdvnh to ccluster-cp-control-plane
+2026-12-14T10:08:58.325Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Pulled Pod/ingress-nginx-controller-5c49fbc89-bdvnh: Container image "registry.k8s.io/ingress-nginx/controller:v1.11.5@sha256:a1cbad75b0a7098bf9325132794dddf9eef917e8a7fe246749a4cea7ff6f01eb" already present on machine and can be accessed by the pod
+2026-12-14T10:08:58.328Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Created Pod/ingress-nginx-controller-5c49fbc89-bdvnh: Container created
+2026-12-14T10:08:58.332Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Started Pod/ingress-nginx-controller-5c49fbc89-bdvnh: Container started
+2026-12-14T10:08:58.336Z [ingress-nginx] 2026-12-14T09:08:00Znull Normal RELOAD Pod/ingress-nginx-controller-5c49fbc89-bdvnh: NGINX reload triggered due to a change in configuration
+2026-12-14T10:08:58.340Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Scheduled Pod/ingress-nginx-controller-5c49fbc89-d6c6v: Successfully assigned ingress-nginx/ingress-nginx-controller-5c49fbc89-d6c6v to ccluster-cp-control-plane
+2026-12-14T10:08:58.344Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Pulled Pod/ingress-nginx-controller-5c49fbc89-d6c6v: Container image "registry.k8s.io/ingress-nginx/controller:v1.11.5@sha256:a1cbad75b0a7098bf9325132794dddf9eef917e8a7fe246749a4cea7ff6f01eb" already present on machine and can be accessed by the pod
+2026-12-14T10:08:58.347Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Created Pod/ingress-nginx-controller-5c49fbc89-d6c6v: Container created
+2026-12-14T10:08:58.351Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Started Pod/ingress-nginx-controller-5c49fbc89-d6c6v: Container started
+2026-12-14T10:08:58.355Z [ingress-nginx] 2026-12-14T09:08:00Znull Normal RELOAD Pod/ingress-nginx-controller-5c49fbc89-d6c6v: NGINX reload triggered due to a change in configuration
+2026-12-14T10:08:58.359Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Scheduled Pod/ingress-nginx-controller-5c49fbc89-jjhvw: Successfully assigned ingress-nginx/ingress-nginx-controller-5c49fbc89-jjhvw to ccluster-cp-control-plane
+2026-12-14T10:08:58.363Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Pulled Pod/ingress-nginx-controller-5c49fbc89-jjhvw: Container image "registry.k8s.io/ingress-nginx/controller:v1.11.5@sha256:a1cbad75b0a7098bf9325132794dddf9eef917e8a7fe246749a4cea7ff6f01eb" already present on machine and can be accessed by the pod
+2026-12-14T10:08:58.367Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Created Pod/ingress-nginx-controller-5c49fbc89-jjhvw: Container created
+2026-12-14T10:08:58.379Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Started Pod/ingress-nginx-controller-5c49fbc89-jjhvw: Container started
+2026-12-14T10:08:58.384Z [ingress-nginx] 2026-12-14T09:08:00Znull Normal RELOAD Pod/ingress-nginx-controller-5c49fbc89-jjhvw: NGINX reload triggered due to a change in configuration
+2026-12-14T10:08:58.388Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Scheduled Pod/ingress-nginx-controller-5c49fbc89-pdx6f: Successfully assigned ingress-nginx/ingress-nginx-controller-5c49fbc89-pdx6f to ccluster-cp-control-plane
+2026-12-14T10:08:58.392Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Pulled Pod/ingress-nginx-controller-5c49fbc89-pdx6f: Container image "registry.k8s.io/ingress-nginx/controller:v1.11.5@sha256:a1cbad75b0a7098bf9325132794dddf9eef917e8a7fe246749a4cea7ff6f01eb" already present on machine and can be accessed by the pod
+2026-12-14T10:08:58.404Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Created Pod/ingress-nginx-controller-5c49fbc89-pdx6f: Container created
+2026-12-14T10:08:58.413Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal Started Pod/ingress-nginx-controller-5c49fbc89-pdx6f: Container started
+2026-12-14T10:08:58.417Z [ingress-nginx] 2026-12-14T09:08:00Znull Normal RELOAD Pod/ingress-nginx-controller-5c49fbc89-pdx6f: NGINX reload triggered due to a change in configuration
+2026-12-14T10:08:58.423Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal SuccessfulCreate ReplicaSet/ingress-nginx-controller-5c49fbc89: Created pod: ingress-nginx-controller-5c49fbc89-jjhvw
+2026-12-14T10:08:58.427Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal SuccessfulCreate ReplicaSet/ingress-nginx-controller-5c49fbc89: Created pod: ingress-nginx-controller-5c49fbc89-bdvnh
+2026-12-14T10:08:58.431Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal SuccessfulCreate ReplicaSet/ingress-nginx-controller-5c49fbc89: Created pod: ingress-nginx-controller-5c49fbc89-d6c6v
+2026-12-14T10:08:58.437Z [ingress-nginx] 2026-12-14T09:07:58Znull Normal SuccessfulCreate ReplicaSet/ingress-nginx-controller-5c49fbc89: Created pod: ingress-nginx-controller-5c49fbc89-pdx6f
+2026-12-14T10:08:58.444Z [ingress-nginx] 2026-12-14T09:08:22Znull Warning FailedGetResourceMetric HorizontalPodAutoscaler/ingress-nginx-controller: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+2026-12-14T10:08:58.449Z [ingress-nginx] 2026-12-14T09:08:22Znull Warning FailedComputeMetricsReplicas HorizontalPodAutoscaler/ingress-nginx-controller: invalid metrics (1 invalid out of 2), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+2026-12-14T10:08:58.455Z [ingress-nginx] 2026-12-14T09:08:07Znull Warning FailedGetResourceMetric HorizontalPodAutoscaler/ingress-nginx-controller: failed to get memory utilization: did not receive metrics for targeted pods (pods might be unready)
+2026-12-14T10:08:58.459Z [ingress-nginx] 2026-12-14T09:08:07Znull Warning FailedComputeMetricsReplicas HorizontalPodAutoscaler/ingress-nginx-controller: invalid metrics (2 invalid out of 2), first error is: failed to get memory resource metric value: failed to get memory utilization: did not receive metrics for targeted pods (pods might be unready)
+2026-12-14T10:08:58.464Z [ingress-nginx] 2026-12-14T09:07:59Znull Normal CREATE ConfigMap/ingress-nginx-controller: ConfigMap ingress-nginx/ingress-nginx-controller
+2026-12-14T10:08:58.468Z [ingress-nginx] 2026-12-14T09:07:59Znull Normal CREATE ConfigMap/ingress-nginx-controller: ConfigMap ingress-nginx/ingress-nginx-controller
+2026-12-14T10:08:58.479Z [ingress-nginx] 2026-12-14T09:07:59Znull Normal CREATE ConfigMap/ingress-nginx-controller: ConfigMap ingress-nginx/ingress-nginx-controller
+2026-12-14T10:08:58.485Z [ingress-nginx] 2026-12-14T09:07:59Znull Normal CREATE ConfigMap/ingress-nginx-controller: ConfigMap ingress-nginx/ingress-nginx-controller
+2026-12-14T10:11:52.602Z [qwen] 2026-12-14T10:11:52Znull Normal KEDAScaleTargetDeactivated ScaledObject/qwen-scaledobject: Deactivated argoproj.io/v1alpha1.Rollout qwen/qwen from 1 to 0
+2026-12-14T10:11:52.643Z [qwen] 2026-12-14T10:11:52Znull Normal ScalingReplicaSet Rollout/qwen: Scaled down ReplicaSet qwen-766bc58c76 (revision 1) from 1 to 0
+2026-12-14T10:11:52.661Z [qwen] 2026-12-14T10:11:52Znull Normal SuccessfulDelete ReplicaSet/qwen-766bc58c76: Deleted pod: qwen-766bc58c76-dr89r
+2026-12-14T10:11:52.687Z [qwen] 2026-12-14T10:11:52Znull Normal Killing Pod/qwen-766bc58c76-dr89r: Stopping container user-container
+2026-12-14T10:11:53.849Z [qwen] 2026-12-14T10:11:53Znull Normal NoPods PodDisruptionBudget/qwen-pdb: No matching pods found
+2026-12-14T10:11:53.858Z [qwen] 2026-12-14T10:11:53Znull Normal NoPods PodDisruptionBudget/qwen-pdb: No matching pods found
+2026-12-14T10:13:22.775Z [qwen] 2026-12-14T10:13:22Znull Normal KEDAScaleTargetActivated ScaledObject/qwen-scaledobject: Scaled argoproj.io/v1alpha1.Rollout qwen/qwen from 0 to 1, triggered by s1-prometheus
+2026-12-14T10:13:22.831Z [qwen] 2026-12-14T10:13:22Znull Normal ScalingReplicaSet Rollout/qwen: Scaled up ReplicaSet qwen-766bc58c76 (revision 1) from 0 to 1
+2026-12-14T10:13:22.852Z [qwen] 2026-12-14T10:13:22Znull Normal SuccessfulCreate ReplicaSet/qwen-766bc58c76: Created pod: qwen-766bc58c76-cmt2g
+2026-12-14T10:13:22.896Z [qwen] 2026-12-14T10:13:22Znull Normal Scheduled Pod/qwen-766bc58c76-cmt2g: Successfully assigned qwen/qwen-766bc58c76-cmt2g to ccluster-cp-control-plane
+2026-12-14T10:13:23.722Z [qwen] 2026-12-14T10:13:23Znull Normal Pulling Pod/qwen-766bc58c76-cmt2g: Pulling image "docker.io/istio/proxyv2:1.32.0"
+2026-12-14T10:13:29.194Z [qwen] 2026-12-14T10:13:29Znull Normal Pulled Pod/qwen-766bc58c76-cmt2g: Successfully pulled image "docker.io/istio/proxyv2:1.32.0" in 5.387s (5.387s including waiting). Image size: 92200187 bytes.
+2026-12-14T10:13:29.420Z [qwen] 2026-12-14T10:13:29Znull Normal Created Pod/qwen-766bc58c76-cmt2g: Container created
+2026-12-14T10:13:29.532Z [qwen] 2026-12-14T10:13:29Znull Normal Started Pod/qwen-766bc58c76-cmt2g: Container started
+2026-12-14T10:13:30.601Z [qwen] 2026-12-14T10:13:30Znull Normal Pulled Pod/qwen-766bc58c76-cmt2g: Container image "docker.io/istio/proxyv2:1.32.0" already present on machine and can be accessed by the pod
+2026-12-14T10:13:30.632Z [qwen] 2026-12-14T10:13:30Znull Normal Created Pod/qwen-766bc58c76-cmt2g: Container created
+2026-12-14T10:13:30.684Z [qwen] 2026-12-14T10:13:30Znull Normal Started Pod/qwen-766bc58c76-cmt2g: Container started
+2026-12-14T10:13:31.688Z [qwen] 2026-12-14T10:13:31Znull Warning Unhealthy Pod/qwen-766bc58c76-cmt2g: Startup probe failed: Get "http://10.244.0.66:15021/healthz/ready": dial tcp 10.244.0.66:15021: connect: connection refused
+2026-12-14T10:13:32.449Z [qwen] 2026-12-14T10:13:32Znull Normal Pulled Pod/qwen-766bc58c76-cmt2g: Container image "ghcr.io/ggml-org/llama.cpp:server-b11706" already present on machine and can be accessed by the pod
+2026-12-14T10:13:32.470Z [qwen] 2026-12-14T10:13:32Znull Normal Created Pod/qwen-766bc58c76-cmt2g: Container created
+2026-12-14T10:13:32.600Z [qwen] 2026-12-14T10:13:32Znull Normal Started Pod/qwen-766bc58c76-cmt2g: Container started
+2026-12-14T10:13:32.608Z [qwen] 2026-12-14T10:13:32Znull Warning Unhealthy Pod/qwen-766bc58c76-cmt2g: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T10:13:33.421Z [qwen] 2026-12-14T10:13:33Znull Warning Unhealthy Pod/qwen-766bc58c76-cmt2g: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T10:13:43.446Z [qwen] 2026-12-14T10:13:43Znull Warning Unhealthy Pod/qwen-766bc58c76-cmt2g: Readiness probe failed: HTTP probe failed with statuscode: 503
+2026-12-14T10:17:23.232Z [qwen] 2026-12-14T09:16:22Znull Normal Scheduled Pod/qwen-766bc58c76-t7cxj: Successfully assigned qwen/qwen-766bc58c76-t7cxj to ccluster-cp-control-plane
+2026-12-14T10:17:23.358Z [qwen] 2026-12-14T09:16:23Znull Normal Pulled Pod/qwen-766bc58c76-t7cxj: Container image "ghcr.io/ggml-org/llama.cpp:server-b11706" already present on machine and can be accessed by the pod
+2026-12-14T10:17:23.389Z [qwen] 2026-12-14T09:16:23Znull Normal Created Pod/qwen-766bc58c76-t7cxj: Container created
+2026-12-14T10:17:23.406Z [qwen] 2026-12-14T09:16:23Znull Normal Started Pod/qwen-766bc58c76-t7cxj: Container started
+2026-12-14T10:17:23.508Z [qwen] 2026-12-14T09:16:22Znull Normal SuccessfulCreate ReplicaSet/qwen-766bc58c76: Created pod: qwen-766bc58c76-t7cxj
+2026-12-14T10:21:22.616Z [qwen] 2026-12-14T10:21:22Znull Normal KEDAScaleTargetDeactivated ScaledObject/qwen-scaledobject: Deactivated argoproj.io/v1alpha1.Rollout qwen/qwen from 1 to 0
+2026-12-14T10:21:22.703Z [qwen] 2026-12-14T10:21:22Znull Normal ScalingReplicaSet Rollout/qwen: Scaled down ReplicaSet qwen-766bc58c76 (revision 1) from 1 to 0
+2026-12-14T10:21:22.961Z [qwen] 2026-12-14T10:21:22Znull Normal SuccessfulDelete ReplicaSet/qwen-766bc58c76: Deleted pod: qwen-766bc58c76-cmt2g
+2026-12-14T10:21:22.980Z [qwen] 2026-12-14T10:21:22Znull Normal Killing Pod/qwen-766bc58c76-cmt2g: Stopping container istio-proxy
+2026-12-14T10:21:22.987Z [qwen] 2026-12-14T10:21:22Znull Normal Killing Pod/qwen-766bc58c76-cmt2g: Stopping container user-container
+2026-12-14T10:21:23.449Z [qwen] 2026-12-14T10:21:23Znull Warning Unhealthy Pod/qwen-766bc58c76-cmt2g: Readiness probe failed: Get "http://10.244.0.66:15020/app-health/user-container/readyz": dial tcp 10.244.0.66:15020: connect: connection refused
+2026-12-14T10:21:24.356Z [qwen] 2026-12-14T10:21:24Znull Normal NoPods PodDisruptionBudget/qwen-pdb: No matching pods found
+2026-12-14T10:21:24.427Z [qwen] 2026-12-14T10:21:24Znull Normal NoPods PodDisruptionBudget/qwen-pdb: No matching pods found
+2026-12-14T10:23:22.591Z [qwen] 2026-12-14T10:23:22Znull Normal KEDAScaleTargetActivated ScaledObject/qwen-scaledobject: Scaled argoproj.io/v1alpha1.Rollout qwen/qwen from 0 to 1, triggered by s1-prometheus
+2026-12-14T10:23:22.787Z [qwen] 2026-12-14T10:23:22Znull Normal ScalingReplicaSet Rollout/qwen: Scaled up ReplicaSet qwen-766bc58c76 (revision 1) from 0 to 1
+2026-12-14T10:23:22.866Z [qwen] 2026-12-14T10:23:22Znull Normal SuccessfulCreate ReplicaSet/qwen-766bc58c76: Created pod: qwen-766bc58c76-wv98f
+2026-12-14T10:23:22.900Z [qwen] 2026-12-14T10:23:22Znull Normal Scheduled Pod/qwen-766bc58c76-wv98f: Successfully assigned qwen/qwen-766bc58c76-wv98f to ccluster-cp-control-plane
+2026-12-14T10:23:22.914Z [qwen] 2026-12-14T09:22:22Znull Normal Killing Pod/qwen-766bc58c76-t7cxj: Stopping container user-container
+2026-12-14T10:23:23.667Z [qwen] 2026-12-14T09:22:22Znull Normal SuccessfulDelete ReplicaSet/qwen-766bc58c76: Deleted pod: qwen-766bc58c76-t7cxj
+2026-12-14T10:23:23.616Z [qwen] 2026-12-14T10:23:23Znull Normal Pulled Pod/qwen-766bc58c76-wv98f: Container image "docker.io/istio/proxyv2:1.32.0" already present on machine and can be accessed by the pod
+2026-12-14T10:23:23.850Z [qwen] 2026-12-14T10:23:23Znull Normal Created Pod/qwen-766bc58c76-wv98f: Container created
+2026-12-14T10:23:23.946Z [qwen] 2026-12-14T10:23:23Znull Normal Started Pod/qwen-766bc58c76-wv98f: Container started
+2026-12-14T10:23:25.584Z [qwen] 2026-12-14T10:23:24Znull Normal Pulled Pod/qwen-766bc58c76-wv98f: Container image "docker.io/istio/proxyv2:1.32.0" already present on machine and can be accessed by the pod
+2026-12-14T10:23:25.365Z [qwen] 2026-12-14T10:23:24Znull Normal Created Pod/qwen-766bc58c76-wv98f: Container created
+2026-12-14T10:23:25.153Z [qwen] 2026-12-14T10:23:25Znull Normal Started Pod/qwen-766bc58c76-wv98f: Container started
+2026-12-14T10:23:27.122Z [qwen] 2026-12-14T10:23:26Znull Normal Pulled Pod/qwen-766bc58c76-wv98f: Container image "ghcr.io/ggml-org/llama.cpp:server-b11706" already present on machine and can be accessed by the pod
+2026-12-14T10:23:27.430Z [qwen] 2026-12-14T10:23:27Znull Normal Created Pod/qwen-766bc58c76-wv98f: Container created
+2026-12-14T10:23:27.246Z [qwen] 2026-12-14T10:23:27Znull Normal Started Pod/qwen-766bc58c76-wv98f: Container started
+2026-12-14T10:23:27.260Z [qwen] 2026-12-14T10:23:27Znull Warning Unhealthy Pod/qwen-766bc58c76-wv98f: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T10:23:28.283Z [qwen] 2026-12-14T10:23:27Znull Warning Unhealthy Pod/qwen-766bc58c76-wv98f: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T10:23:29.940Z [qwen] 2026-12-14T10:23:28Znull Warning Unhealthy Pod/qwen-766bc58c76-wv98f: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T10:23:39.171Z [qwen] 2026-12-14T10:23:39Znull Warning Unhealthy Pod/qwen-766bc58c76-wv98f: Readiness probe failed: HTTP probe failed with statuscode: 503
+2026-12-14T10:25:02.498Z [qwen] 2026-12-14T10:25:02Znull Normal SuccessfulRescale HorizontalPodAutoscaler/keda-hpa-qwen-scaledobject: New size: 2; reason: external metric s0-prometheus(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: qwen-scaledobject,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
+2026-12-14T10:25:02.594Z [qwen] 2026-12-14T10:25:02Znull Normal ScalingReplicaSet Rollout/qwen: Scaled up ReplicaSet qwen-766bc58c76 (revision 1) from 1 to 2
+2026-12-14T10:25:02.610Z [qwen] 2026-12-14T10:25:02Znull Normal SuccessfulCreate ReplicaSet/qwen-766bc58c76: Created pod: qwen-766bc58c76-cvcnc
+2026-12-14T10:25:02.663Z [qwen] 2026-12-14T10:25:02Znull Normal Scheduled Pod/qwen-766bc58c76-cvcnc: Successfully assigned qwen/qwen-766bc58c76-cvcnc to ccluster-cp-control-plane
+2026-12-14T10:25:04.241Z [qwen] 2026-12-14T10:25:04Znull Normal Pulled Pod/qwen-766bc58c76-cvcnc: Container image "docker.io/istio/proxyv2:1.32.0" already present on machine and can be accessed by the pod
+2026-12-14T10:25:04.294Z [qwen] 2026-12-14T10:25:04Znull Normal Created Pod/qwen-766bc58c76-cvcnc: Container created
+2026-12-14T10:25:04.674Z [qwen] 2026-12-14T10:25:04Znull Normal Started Pod/qwen-766bc58c76-cvcnc: Container started
+2026-12-14T10:25:05.735Z [qwen] 2026-12-14T10:25:04Znull Normal Pulled Pod/qwen-766bc58c76-cvcnc: Container image "docker.io/istio/proxyv2:1.32.0" already present on machine and can be accessed by the pod
+2026-12-14T10:25:06.710Z [qwen] 2026-12-14T10:25:04Znull Normal Created Pod/qwen-766bc58c76-cvcnc: Container created
+2026-12-14T10:25:06.310Z [qwen] 2026-12-14T10:25:05Znull Normal Started Pod/qwen-766bc58c76-cvcnc: Container started
+2026-12-14T10:25:06.915Z [qwen] 2026-12-14T10:25:05Znull Warning Unhealthy Pod/qwen-766bc58c76-cvcnc: Startup probe failed: Get "http://10.244.0.68:15021/healthz/ready": dial tcp 10.244.0.68:15021: connect: connection refused
+2026-12-14T10:25:07.831Z [qwen] 2026-12-14T10:25:06Znull Normal Pulled Pod/qwen-766bc58c76-cvcnc: Container image "ghcr.io/ggml-org/llama.cpp:server-b11706" already present on machine and can be accessed by the pod
+2026-12-14T10:25:07.138Z [qwen] 2026-12-14T10:25:06Znull Normal Created Pod/qwen-766bc58c76-cvcnc: Container created
+2026-12-14T10:25:07.666Z [qwen] 2026-12-14T10:25:07Znull Normal Started Pod/qwen-766bc58c76-cvcnc: Container started
+2026-12-14T10:25:08.349Z [qwen] 2026-12-14T10:25:07Znull Warning Unhealthy Pod/qwen-766bc58c76-cvcnc: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T10:25:08.356Z [qwen] 2026-12-14T10:25:07Znull Warning Unhealthy Pod/qwen-766bc58c76-cvcnc: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T10:25:18.713Z [qwen] 2026-12-14T10:25:17Znull Warning Unhealthy Pod/qwen-766bc58c76-cvcnc: Readiness probe failed: HTTP probe failed with statuscode: 503
+2026-12-14T10:25:22.816Z [qwen] 2026-12-14T09:24:22Znull Normal Scheduled Pod/qwen-766bc58c76-j9fzz: Successfully assigned qwen/qwen-766bc58c76-j9fzz to ccluster-cp-control-plane
+2026-12-14T10:25:22.873Z [qwen] 2026-12-14T09:24:23Znull Normal Pulled Pod/qwen-766bc58c76-j9fzz: Container image "ghcr.io/ggml-org/llama.cpp:server-b11706" already present on machine and can be accessed by the pod
+2026-12-14T10:25:23.569Z [qwen] 2026-12-14T09:24:23Znull Normal Created Pod/qwen-766bc58c76-j9fzz: Container created
+2026-12-14T10:25:23.819Z [qwen] 2026-12-14T09:24:23Znull Normal Started Pod/qwen-766bc58c76-j9fzz: Container started
+2026-12-14T10:25:23.919Z [qwen] 2026-12-14T09:24:23Znull Warning Unhealthy Pod/qwen-766bc58c76-j9fzz: Readiness probe failed: Get "http://10.244.0.60:8080/health": dial tcp 10.244.0.60:8080: connect: connection refused
+2026-12-14T10:25:23.111Z [qwen] 2026-12-14T09:24:34Znull Warning Unhealthy Pod/qwen-766bc58c76-j9fzz: Readiness probe failed: HTTP probe failed with statuscode: 503
+2026-12-14T10:25:23.134Z [qwen] 2026-12-14T09:24:22Znull Normal SuccessfulCreate ReplicaSet/qwen-766bc58c76: Created pod: qwen-766bc58c76-j9fzz
+2026-12-14T10:25:28.390Z [qwen] 2026-12-14T10:25:27Znull Warning Unhealthy Pod/qwen-766bc58c76-cvcnc: Readiness probe failed: HTTP probe failed with statuscode: 503
+2026-12-14T10:31:22.313Z [qwen] 2026-12-14T09:30:22Znull Normal WaitingForApproval CertificateRequest/qwen-tls-1: Not signing CertificateRequest until it is Approved
+2026-12-14T10:31:22.366Z [qwen] 2026-12-14T09:30:22Znull Normal WaitingForApproval CertificateRequest/qwen-tls-1: Not signing CertificateRequest until it is Approved
+2026-12-14T10:31:22.827Z [qwen] 2026-12-14T09:30:22Znull Normal WaitingForApproval CertificateRequest/qwen-tls-1: Not signing CertificateRequest until it is Approved
+2026-12-14T10:31:22.848Z [qwen] 2026-12-14T09:30:22Znull Normal WaitingForApproval CertificateRequest/qwen-tls-1: Not signing CertificateRequest until it is Approved
+2026-12-14T10:31:23.373Z [qwen] 2026-12-14T09:30:22Znull Normal WaitingForApproval CertificateRequest/qwen-tls-1: Not signing CertificateRequest until it is Approved
+2026-12-14T10:31:23.188Z [qwen] 2026-12-14T09:30:22Znull Normal cert-manager.io CertificateRequest/qwen-tls-1: Certificate request has been approved by cert-manager.io
+2026-12-14T10:31:23.263Z [qwen] 2026-12-14T09:30:22Znull Normal OrderCreated CertificateRequest/qwen-tls-1: Created Order resource qwen/qwen-tls-1-2195734480
+2026-12-14T10:31:23.296Z [qwen] 2026-12-14T09:30:22Znull Normal OrderPending CertificateRequest/qwen-tls-1: Waiting on certificate issuance from order qwen/qwen-tls-1-2195734480: ""
+2026-12-14T10:31:23.343Z [qwen] 2026-12-14T09:30:23Znull Warning OrderFailed CertificateRequest/qwen-tls-1: Failed to wait for order resource "qwen-tls-1-2195734480" to become ready: order is in "errored" state: Failed to create Order: 400 urn:ietf:params:acme:error:rejectedIdentifier: Error creating new order :: Cannot issue for "qwen.nginx.ccluster-local.ccluster-quickstart.example.com": The ACME server refuses to issue a certificate for this domain name, because it is forbidden by policy
+2026-12-14T10:31:23.351Z [qwen] 2026-12-14T09:30:22Znull Normal Issuing Certificate/qwen-tls: Issuing certificate as Secret does not exist
+2026-12-14T10:31:23.359Z [qwen] 2026-12-14T09:30:22Znull Normal Requested Certificate/qwen-tls: Created new CertificateRequest resource "qwen-tls-1"
+2026-12-14T10:31:23.421Z [qwen] 2026-12-14T09:30:24Znull Warning Failed Certificate/qwen-tls: The certificate request has failed to complete and will be retried: Failed to wait for order resource "qwen-tls-1-2195734480" to become ready: order is in "errored" state: Failed to create Order: 400 urn:ietf:params:acme:error:rejectedIdentifier: Error creating new order :: Cannot issue for "qwen.nginx.ccluster-local.ccluster-quickstart.example.com": The ACME server refuses to issue a certificate for this domain name, because it is forbidden by policy
+2026-12-14T10:31:23.466Z [qwen] 2026-12-14T09:30:22Znull Normal Generated Certificate/qwen-tls: Stored new private key in temporary Secret resource "qwen-tls-bnvqf"
+2026-12-14T10:32:24.696Z [qwen] 2026-12-14T09:31:22Znull Normal Killing Pod/qwen-766bc58c76-j9fzz: Stopping container user-container
+2026-12-14T10:32:24.356Z [qwen] 2026-12-14T09:31:22Znull Normal SuccessfulDelete ReplicaSet/qwen-766bc58c76: Deleted pod: qwen-766bc58c76-j9fzz
+2026-12-14T10:33:53.962Z [qwen] 2026-12-14T09:32:52Znull Normal Scheduled Pod/qwen-766bc58c76-hp6qz: Successfully assigned qwen/qwen-766bc58c76-hp6qz to ccluster-cp-control-plane
+2026-12-14T10:33:54.785Z [qwen] 2026-12-14T09:32:53Znull Normal Pulled Pod/qwen-766bc58c76-hp6qz: Container image "ghcr.io/ggml-org/llama.cpp:server-b11706" already present on machine and can be accessed by the pod
+2026-12-14T10:33:56.228Z [qwen] 2026-12-14T09:32:53Znull Normal Created Pod/qwen-766bc58c76-hp6qz: Container created
+2026-12-14T10:33:56.845Z [qwen] 2026-12-14T09:32:53Znull Normal Started Pod/qwen-766bc58c76-hp6qz: Container started
+2026-12-14T10:33:57.167Z [qwen] 2026-12-14T09:32:53Znull Warning Unhealthy Pod/qwen-766bc58c76-hp6qz: Readiness probe failed: Get "http://10.244.0.61:8080/health": dial tcp 10.244.0.61:8080: connect: connection refused
+2026-12-14T10:33:58.782Z [qwen] 2026-12-14T09:33:03Znull Warning Unhealthy Pod/qwen-766bc58c76-hp6qz: Readiness probe failed: HTTP probe failed with statuscode: 503
+2026-12-14T10:33:59.842Z [qwen] 2026-12-14T09:32:52Znull Normal SuccessfulCreate ReplicaSet/qwen-766bc58c76: Created pod: qwen-766bc58c76-hp6qz
+2026-12-14T10:40:23.838Z [qwen] 2026-12-14T09:39:22Znull Normal Killing Pod/qwen-766bc58c76-hp6qz: Stopping container user-container
+2026-12-14T10:40:24.281Z [qwen] 2026-12-14T09:39:22Znull Normal SuccessfulDelete ReplicaSet/qwen-766bc58c76: Deleted pod: qwen-766bc58c76-hp6qz
+2026-12-14T10:41:23.468Z [qwen] 2026-12-14T10:41:22Znull Normal KEDAScaleTargetDeactivated ScaledObject/qwen-scaledobject: Deactivated argoproj.io/v1alpha1.Rollout qwen/qwen from 2 to 0
+2026-12-14T10:41:23.525Z [qwen] 2026-12-14T10:41:22Znull Normal ScalingReplicaSet Rollout/qwen: Scaled down ReplicaSet qwen-766bc58c76 (revision 1) from 2 to 0
+2026-12-14T10:41:23.886Z [qwen] 2026-12-14T10:41:22Znull Normal SuccessfulDelete ReplicaSet/qwen-766bc58c76: Deleted pod: qwen-766bc58c76-cvcnc
+2026-12-14T10:41:23.911Z [qwen] 2026-12-14T10:41:22Znull Normal SuccessfulDelete ReplicaSet/qwen-766bc58c76: Deleted pod: qwen-766bc58c76-wv98f
+2026-12-14T10:41:23.933Z [qwen] 2026-12-14T10:41:23Znull Normal Killing Pod/qwen-766bc58c76-wv98f: Stopping container istio-proxy
+2026-12-14T10:41:23.948Z [qwen] 2026-12-14T10:41:23Znull Normal Killing Pod/qwen-766bc58c76-wv98f: Stopping container user-container
+2026-12-14T10:41:23.959Z [qwen] 2026-12-14T10:41:23Znull Normal Killing Pod/qwen-766bc58c76-cvcnc: Stopping container user-container
+2026-12-14T10:41:24.137Z [qwen] 2026-12-14T10:41:23Znull Normal Killing Pod/qwen-766bc58c76-cvcnc: Stopping container istio-proxy
+2026-12-14T10:41:25.879Z [qwen] 2026-12-14T10:41:25Znull Normal NoPods PodDisruptionBudget/qwen-pdb: No matching pods found
+2026-12-14T10:41:25.895Z [qwen] 2026-12-14T10:41:25Znull Normal NoPods PodDisruptionBudget/qwen-pdb: No matching pods found
+2026-12-14T10:41:53.764Z [qwen] 2026-12-14T09:40:52Znull Normal Scheduled Pod/qwen-766bc58c76-9ph66: Successfully assigned qwen/qwen-766bc58c76-9ph66 to ccluster-cp-control-plane
+2026-12-14T10:41:53.177Z [qwen] 2026-12-14T09:40:53Znull Normal Pulled Pod/qwen-766bc58c76-9ph66: Container image "ghcr.io/ggml-org/llama.cpp:server-b11706" already present on machine and can be accessed by the pod
+2026-12-14T10:41:53.328Z [qwen] 2026-12-14T09:40:53Znull Normal Created Pod/qwen-766bc58c76-9ph66: Container created
+2026-12-14T10:41:53.373Z [qwen] 2026-12-14T09:40:53Znull Normal Started Pod/qwen-766bc58c76-9ph66: Container started
+2026-12-14T10:41:53.379Z [qwen] 2026-12-14T09:40:52Znull Normal SuccessfulCreate ReplicaSet/qwen-766bc58c76: Created pod: qwen-766bc58c76-9ph66
+2026-12-14T10:43:23.967Z [qwen] 2026-12-14T10:43:22Znull Normal KEDAScaleTargetActivated ScaledObject/qwen-scaledobject: Scaled argoproj.io/v1alpha1.Rollout qwen/qwen from 0 to 1, triggered by s1-prometheus
+2026-12-14T10:43:24.218Z [qwen] 2026-12-14T10:43:22Znull Normal ScalingReplicaSet Rollout/qwen: Scaled up ReplicaSet qwen-766bc58c76 (revision 1) from 0 to 1
+2026-12-14T10:43:24.500Z [qwen] 2026-12-14T10:43:22Znull Normal SuccessfulCreate ReplicaSet/qwen-766bc58c76: Created pod: qwen-766bc58c76-6hrkf
+2026-12-14T10:43:25.197Z [qwen] 2026-12-14T10:43:22Znull Normal Scheduled Pod/qwen-766bc58c76-6hrkf: Successfully assigned qwen/qwen-766bc58c76-6hrkf to ccluster-cp-control-plane
+2026-12-14T10:43:25.647Z [qwen] 2026-12-14T10:43:24Znull Normal Pulled Pod/qwen-766bc58c76-6hrkf: Container image "docker.io/istio/proxyv2:1.32.0" already present on machine and can be accessed by the pod
+2026-12-14T10:43:25.744Z [qwen] 2026-12-14T10:43:24Znull Normal Created Pod/qwen-766bc58c76-6hrkf: Container created
+2026-12-14T10:43:26.561Z [qwen] 2026-12-14T10:43:24Znull Normal Started Pod/qwen-766bc58c76-6hrkf: Container started
+2026-12-14T10:43:27.529Z [qwen] 2026-12-14T10:43:25Znull Normal Pulled Pod/qwen-766bc58c76-6hrkf: Container image "docker.io/istio/proxyv2:1.32.0" already present on machine and can be accessed by the pod
+2026-12-14T10:43:27.890Z [qwen] 2026-12-14T10:43:25Znull Normal Created Pod/qwen-766bc58c76-6hrkf: Container created
+2026-12-14T10:43:28.351Z [qwen] 2026-12-14T10:43:25Znull Normal Started Pod/qwen-766bc58c76-6hrkf: Container started
+2026-12-14T10:43:28.510Z [qwen] 2026-12-14T10:43:26Znull Warning Unhealthy Pod/qwen-766bc58c76-6hrkf: Startup probe failed: Get "http://10.244.0.69:15021/healthz/ready": dial tcp 10.244.0.69:15021: connect: connection refused
+2026-12-14T10:43:28.545Z [qwen] 2026-12-14T10:43:27Znull Normal Pulled Pod/qwen-766bc58c76-6hrkf: Container image "ghcr.io/ggml-org/llama.cpp:server-b11706" already present on machine and can be accessed by the pod
+2026-12-14T10:43:28.608Z [qwen] 2026-12-14T10:43:27Znull Normal Created Pod/qwen-766bc58c76-6hrkf: Container created
+2026-12-14T10:43:29.153Z [qwen] 2026-12-14T10:43:27Znull Normal Started Pod/qwen-766bc58c76-6hrkf: Container started
+2026-12-14T10:43:29.769Z [qwen] 2026-12-14T10:43:27Znull Warning Unhealthy Pod/qwen-766bc58c76-6hrkf: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T10:43:29.143Z [qwen] 2026-12-14T10:43:28Znull Warning Unhealthy Pod/qwen-766bc58c76-6hrkf: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T10:43:31.851Z [qwen] 2026-12-14T10:43:31Znull Normal SuccessfulRescale HorizontalPodAutoscaler/keda-hpa-qwen-scaledobject: New size: 2; reason: 
+2026-12-14T10:43:31.983Z [qwen] 2026-12-14T10:43:31Znull Normal ScalingReplicaSet Rollout/qwen: Scaled up ReplicaSet qwen-766bc58c76 (revision 1) from 1 to 2
+2026-12-14T10:43:32.346Z [qwen] 2026-12-14T10:43:31Znull Normal SuccessfulCreate ReplicaSet/qwen-766bc58c76: Created pod: qwen-766bc58c76-7gkf6
+2026-12-14T10:43:32.333Z [qwen] 2026-12-14T10:43:31Znull Normal Scheduled Pod/qwen-766bc58c76-7gkf6: Successfully assigned qwen/qwen-766bc58c76-7gkf6 to ccluster-cp-control-plane
+2026-12-14T10:43:33.416Z [qwen] 2026-12-14T10:43:32Znull Normal Pulled Pod/qwen-766bc58c76-7gkf6: Container image "docker.io/istio/proxyv2:1.32.0" already present on machine and can be accessed by the pod
+2026-12-14T10:43:33.968Z [qwen] 2026-12-14T10:43:33Znull Normal Created Pod/qwen-766bc58c76-7gkf6: Container created
+2026-12-14T10:43:33.375Z [qwen] 2026-12-14T10:43:33Znull Normal Started Pod/qwen-766bc58c76-7gkf6: Container started
+2026-12-14T10:43:34.752Z [qwen] 2026-12-14T10:43:34Znull Normal Pulled Pod/qwen-766bc58c76-7gkf6: Container image "docker.io/istio/proxyv2:1.32.0" already present on machine and can be accessed by the pod
+2026-12-14T10:43:35.234Z [qwen] 2026-12-14T10:43:34Znull Normal Created Pod/qwen-766bc58c76-7gkf6: Container created
+2026-12-14T10:43:36.195Z [qwen] 2026-12-14T10:43:34Znull Normal Started Pod/qwen-766bc58c76-7gkf6: Container started
+2026-12-14T10:43:36.803Z [qwen] 2026-12-14T10:43:35Znull Warning Unhealthy Pod/qwen-766bc58c76-7gkf6: Startup probe failed: Get "http://10.244.0.70:15021/healthz/ready": dial tcp 10.244.0.70:15021: connect: connection refused
+2026-12-14T10:43:37.969Z [qwen] 2026-12-14T10:43:36Znull Normal Pulled Pod/qwen-766bc58c76-7gkf6: Container image "ghcr.io/ggml-org/llama.cpp:server-b11706" already present on machine and can be accessed by the pod
+2026-12-14T10:43:37.234Z [qwen] 2026-12-14T10:43:36Znull Normal Created Pod/qwen-766bc58c76-7gkf6: Container created
+2026-12-14T10:43:37.315Z [qwen] 2026-12-14T10:43:37Znull Normal Started Pod/qwen-766bc58c76-7gkf6: Container started
+2026-12-14T10:43:37.692Z [qwen] 2026-12-14T10:43:37Znull Warning Unhealthy Pod/qwen-766bc58c76-7gkf6: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T10:43:37.950Z [qwen] 2026-12-14T10:43:37Znull Warning Unhealthy Pod/qwen-766bc58c76-7gkf6: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T10:43:38.738Z [qwen] 2026-12-14T10:43:38Znull Warning Unhealthy Pod/qwen-766bc58c76-6hrkf: Readiness probe failed: HTTP probe failed with statuscode: 503
+2026-12-14T10:43:48.625Z [qwen] 2026-12-14T10:43:47Znull Warning Unhealthy Pod/qwen-766bc58c76-7gkf6: Readiness probe failed: HTTP probe failed with statuscode: 503
+2026-12-14T10:43:48.589Z [qwen] 2026-12-14T10:43:48Znull Warning Unhealthy Pod/qwen-766bc58c76-6hrkf: Readiness probe failed: HTTP probe failed with statuscode: 503
+2026-12-14T10:43:57.897Z [qwen] 2026-12-14T10:43:57Znull Warning Unhealthy Pod/qwen-766bc58c76-7gkf6: Readiness probe failed: HTTP probe failed with statuscode: 503
+2026-12-14T10:44:09.239Z [qwen] 2026-12-14T10:44:07Znull Warning Unhealthy Pod/qwen-766bc58c76-7gkf6: Readiness probe failed: HTTP probe failed with statuscode: 503
+2026-12-14T10:44:39.602Z [qwen] 2026-12-14T10:44:38Znull Warning Unhealthy Pod/qwen-766bc58c76-7gkf6: Readiness probe failed: Get "http://10.244.0.70:15020/app-health/user-container/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026-12-14T10:44:50.895Z [qwen] 2026-12-14T10:44:50Znull Normal SuccessfulRescale HorizontalPodAutoscaler/keda-hpa-qwen-scaledobject: New size: 1; reason: All metrics below target
+2026-12-14T10:44:52.724Z [qwen] 2026-12-14T10:44:51Znull Normal SuccessfulDelete ReplicaSet/qwen-766bc58c76: Deleted pod: qwen-766bc58c76-7gkf6
+2026-12-14T10:44:52.416Z [qwen] 2026-12-14T10:44:51Znull Normal Killing Pod/qwen-766bc58c76-7gkf6: Stopping container istio-proxy
+2026-12-14T10:44:52.886Z [qwen] 2026-12-14T10:44:51Znull Normal Killing Pod/qwen-766bc58c76-7gkf6: Stopping container user-container
+2026-12-14T10:44:52.953Z [qwen] 2026-12-14T10:44:51Znull Normal ScalingReplicaSet Rollout/qwen: Scaled down ReplicaSet qwen-766bc58c76 (revision 1) from 2 to 1
+2026-12-14T10:45:21.420Z [qwen] 2026-12-14T10:45:21Znull Normal SuccessfulRescale HorizontalPodAutoscaler/keda-hpa-qwen-scaledobject: New size: 2; reason: external metric s0-prometheus(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: qwen-scaledobject,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
+2026-12-14T10:45:21.442Z [qwen] 2026-12-14T10:45:21Znull Normal ScalingReplicaSet Rollout/qwen: Scaled up ReplicaSet qwen-766bc58c76 (revision 1) from 1 to 2
+2026-12-14T10:45:22.399Z [qwen] 2026-12-14T10:45:21Znull Normal SuccessfulCreate ReplicaSet/qwen-766bc58c76: Created pod: qwen-766bc58c76-wph49
+2026-12-14T10:45:22.411Z [qwen] 2026-12-14T10:45:21Znull Normal Scheduled Pod/qwen-766bc58c76-wph49: Successfully assigned qwen/qwen-766bc58c76-wph49 to ccluster-cp-control-plane
+2026-12-14T10:45:24.753Z [qwen] 2026-12-14T10:45:24Znull Normal Pulled Pod/qwen-766bc58c76-wph49: Container image "docker.io/istio/proxyv2:1.32.0" already present on machine and can be accessed by the pod
+2026-12-14T10:45:25.424Z [qwen] 2026-12-14T10:45:24Znull Normal Created Pod/qwen-766bc58c76-wph49: Container created
+2026-12-14T10:45:25.216Z [qwen] 2026-12-14T10:45:24Znull Normal Started Pod/qwen-766bc58c76-wph49: Container started
+2026-12-14T10:45:25.732Z [qwen] 2026-12-14T10:45:25Znull Normal Pulled Pod/qwen-766bc58c76-wph49: Container image "docker.io/istio/proxyv2:1.32.0" already present on machine and can be accessed by the pod
+2026-12-14T10:45:25.756Z [qwen] 2026-12-14T10:45:25Znull Normal Created Pod/qwen-766bc58c76-wph49: Container created
+2026-12-14T10:45:26.564Z [qwen] 2026-12-14T10:45:26Znull Normal Started Pod/qwen-766bc58c76-wph49: Container started
+2026-12-14T10:45:27.717Z [qwen] 2026-12-14T10:45:26Znull Warning Unhealthy Pod/qwen-766bc58c76-wph49: Startup probe failed: Get "http://10.244.0.71:15021/healthz/ready": dial tcp 10.244.0.71:15021: connect: connection refused
+2026-12-14T10:45:28.766Z [qwen] 2026-12-14T10:45:27Znull Warning Unhealthy Pod/qwen-766bc58c76-wph49: Startup probe failed: Get "http://10.244.0.71:15021/healthz/ready": dial tcp 10.244.0.71:15021: connect: connection refused
+2026-12-14T10:45:28.858Z [qwen] 2026-12-14T10:45:28Znull Normal Pulled Pod/qwen-766bc58c76-wph49: Container image "ghcr.io/ggml-org/llama.cpp:server-b11706" already present on machine and can be accessed by the pod
+2026-12-14T10:45:28.947Z [qwen] 2026-12-14T10:45:28Znull Normal Created Pod/qwen-766bc58c76-wph49: Container created
+2026-12-14T10:45:29.220Z [qwen] 2026-12-14T10:45:29Znull Normal Started Pod/qwen-766bc58c76-wph49: Container started
+2026-12-14T10:45:29.347Z [qwen] 2026-12-14T10:45:29Znull Warning Unhealthy Pod/qwen-766bc58c76-wph49: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T10:45:29.835Z [qwen] 2026-12-14T10:45:29Znull Warning Unhealthy Pod/qwen-766bc58c76-wph49: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T10:45:30.855Z [qwen] 2026-12-14T10:45:30Znull Warning Unhealthy Pod/qwen-766bc58c76-wph49: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T10:45:43.548Z [qwen] 2026-12-14T10:45:40Znull Warning Unhealthy Pod/qwen-766bc58c76-wph49: Readiness probe failed: HTTP probe failed with statuscode: 500
+2026-12-14T10:45:50.709Z [qwen] 2026-12-14T10:45:50Znull Warning Unhealthy Pod/qwen-766bc58c76-wph49: Readiness probe failed: HTTP probe failed with statuscode: 503
+2026-12-14T10:46:01.238Z [qwen] 2026-12-14T10:46:00Znull Warning Unhealthy Pod/qwen-766bc58c76-wph49: Readiness probe failed: HTTP probe failed with statuscode: 503
+2026-12-14T10:48:52.899Z [qwen] 2026-12-14T09:47:52Znull Normal Killing Pod/qwen-766bc58c76-9ph66: Stopping container user-container
+2026-12-14T10:48:55.413Z [qwen] 2026-12-14T09:47:52Znull Normal SuccessfulDelete ReplicaSet/qwen-766bc58c76: Deleted pod: qwen-766bc58c76-9ph66
+2026-12-14T10:50:24.183Z [qwen] 2026-12-14T09:49:22Znull Normal Scheduled Pod/qwen-766bc58c76-jhp8r: Successfully assigned qwen/qwen-766bc58c76-jhp8r to ccluster-cp-control-plane
+2026-12-14T10:50:24.324Z [qwen] 2026-12-14T09:49:23Znull Normal Pulling Pod/qwen-766bc58c76-jhp8r: Pulling image "ghcr.io/ggml-org/llama.cpp:server-b11706"
+2026-12-14T10:50:26.635Z [qwen] 2026-12-14T09:49:42Znull Normal Pulled Pod/qwen-766bc58c76-jhp8r: Successfully pulled image "ghcr.io/ggml-org/llama.cpp:server-b11706" in 19.373s (19.373s including waiting). Image size: 309301648 bytes.
+2026-12-14T10:50:28.517Z [qwen] 2026-12-14T09:49:42Znull Normal Created Pod/qwen-766bc58c76-jhp8r: Container created
+2026-12-14T10:50:28.521Z [qwen] 2026-12-14T09:49:42Znull Normal Started Pod/qwen-766bc58c76-jhp8r: Container started
+2026-12-14T10:50:28.526Z [qwen] 2026-12-14T09:49:44Znull Warning Unhealthy Pod/qwen-766bc58c76-jhp8r: Readiness probe failed: Get "http://10.244.0.63:8080/health": dial tcp 10.244.0.63:8080: connect: connection refused
+2026-12-14T10:50:28.677Z [qwen] 2026-12-14T09:49:22Znull Normal SuccessfulCreate ReplicaSet/qwen-766bc58c76: Created pod: qwen-766bc58c76-jhp8r
+2026-12-14T10:57:23.260Z [qwen] 2026-12-14T09:56:22Znull Normal Killing Pod/qwen-766bc58c76-jhp8r: Stopping container user-container
+2026-12-14T10:57:23.369Z [qwen] 2026-12-14T09:56:22Znull Normal SuccessfulDelete ReplicaSet/qwen-766bc58c76: Deleted pod: qwen-766bc58c76-jhp8r
+2026-12-14T10:58:53.908Z [qwen] 2026-12-14T09:57:52Znull Normal Scheduled Pod/qwen-766bc58c76-nvcxg: Successfully assigned qwen/qwen-766bc58c76-nvcxg to ccluster-cp-control-plane
+2026-12-14T10:58:53.311Z [qwen] 2026-12-14T09:57:53Znull Normal Pulled Pod/qwen-766bc58c76-nvcxg: Container image "ghcr.io/ggml-org/llama.cpp:server-b11706" already present on machine and can be accessed by the pod
+2026-12-14T10:58:53.321Z [qwen] 2026-12-14T09:57:53Znull Normal Created Pod/qwen-766bc58c76-nvcxg: Container created
+2026-12-14T10:58:53.329Z [qwen] 2026-12-14T09:57:53Znull Normal Started Pod/qwen-766bc58c76-nvcxg: Container started
+2026-12-14T10:58:53.336Z [qwen] 2026-12-14T09:58:04Znull Warning Unhealthy Pod/qwen-766bc58c76-nvcxg: Readiness probe failed: HTTP probe failed with statuscode: 503
+2026-12-14T10:58:53.348Z [qwen] 2026-12-14T09:57:52Znull Normal SuccessfulCreate ReplicaSet/qwen-766bc58c76: Created pod: qwen-766bc58c76-nvcxg
+2026-12-14T10:59:03.242Z [ingress-nginx] 2026-12-14T10:59:00Znull Warning FailedGetResourceMetric HorizontalPodAutoscaler/ingress-nginx-controller: failed to get memory utilization: unable to get metrics for resource memory: no metrics returned from resource metrics API
+2026-12-14T10:59:04.155Z [ingress-nginx] 2026-12-14T10:59:00Znull Warning FailedGetResourceMetric HorizontalPodAutoscaler/ingress-nginx-controller: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+2026-12-14T10:59:04.291Z [ingress-nginx] 2026-12-14T10:59:00Znull Warning FailedComputeMetricsReplicas HorizontalPodAutoscaler/ingress-nginx-controller: invalid metrics (2 invalid out of 2), first error is: failed to get memory resource metric value: failed to get memory utilization: unable to get metrics for resource memory: no metrics returned from resource metrics API
+2026-12-14T10:59:15.500Z [ingress-nginx] 2026-12-14T10:59:14Znull Warning FailedGetResourceMetric HorizontalPodAutoscaler/ingress-nginx-controller: failed to get memory utilization: unable to get metrics for resource memory: no metrics returned from resource metrics API
+2026-12-14T10:59:15.600Z [ingress-nginx] 2026-12-14T10:59:14Znull Warning FailedGetResourceMetric HorizontalPodAutoscaler/ingress-nginx-controller: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+2026-12-14T10:59:15.650Z [ingress-nginx] 2026-12-14T10:59:14Znull Warning FailedComputeMetricsReplicas HorizontalPodAutoscaler/ingress-nginx-controller: invalid metrics (2 invalid out of 2), first error is: failed to get memory resource metric value: failed to get memory utilization: unable to get metrics for resource memory: no metrics returned from resource metrics API
+2026-12-14T11:05:20.107Z [qwen] 2026-12-14T11:05:18Znull Normal SuccessfulRescale HorizontalPodAutoscaler/keda-hpa-qwen-scaledobject: New size: 1; reason: All metrics below target
+2026-12-14T11:05:20.642Z [qwen] 2026-12-14T11:05:18Znull Normal ScalingReplicaSet Rollout/qwen: Scaled down ReplicaSet qwen-766bc58c76 (revision 1) from 2 to 1
+2026-12-14T11:05:20.861Z [qwen] 2026-12-14T11:05:18Znull Normal SuccessfulDelete ReplicaSet/qwen-766bc58c76: Deleted pod: qwen-766bc58c76-wph49
+2026-12-14T11:05:20.887Z [qwen] 2026-12-14T11:05:18Znull Normal Killing Pod/qwen-766bc58c76-wph49: Stopping container user-container
+2026-12-14T11:05:20.994Z [qwen] 2026-12-14T11:05:18Znull Normal Killing Pod/qwen-766bc58c76-wph49: Stopping container istio-proxy
+2026-12-14T11:05:21.404Z [qwen] 2026-12-14T11:05:20Znull Warning Unhealthy Pod/qwen-766bc58c76-wph49: Readiness probe failed: Get "http://10.244.0.71:15020/app-health/user-container/readyz": dial tcp 10.244.0.71:15020: connect: connection refused
+2026-12-14T11:05:53.262Z [qwen] 2026-12-14T10:05:14Znull Warning Unhealthy Pod/qwen-766bc58c76-nvcxg: Readiness probe failed: Get "http://10.244.0.64:8080/health": dial tcp 10.244.0.64:8080: connect: connection refused
+2026-12-14T11:05:53.594Z [qwen] 2026-12-14T10:04:52Znull Normal Killing Pod/qwen-766bc58c76-nvcxg: Stopping container user-container
+2026-12-14T11:05:55.535Z [qwen] 2026-12-14T10:04:52Znull Normal SuccessfulDelete ReplicaSet/qwen-766bc58c76: Deleted pod: qwen-766bc58c76-nvcxg
+2026-12-14T11:06:22.788Z [qwen] 2026-12-14T11:06:22Znull Normal KEDAScaleTargetDeactivated ScaledObject/qwen-scaledobject: Deactivated argoproj.io/v1alpha1.Rollout qwen/qwen from 1 to 0
+2026-12-14T11:06:23.972Z [qwen] 2026-12-14T11:06:22Znull Normal ScalingReplicaSet Rollout/qwen: Scaled down ReplicaSet qwen-766bc58c76 (revision 1) from 1 to 0
+2026-12-14T11:06:24.523Z [qwen] 2026-12-14T11:06:22Znull Normal SuccessfulDelete ReplicaSet/qwen-766bc58c76: Deleted pod: qwen-766bc58c76-6hrkf
+2026-12-14T11:06:24.171Z [qwen] 2026-12-14T11:06:22Znull Normal Killing Pod/qwen-766bc58c76-6hrkf: Stopping container istio-proxy
+2026-12-14T11:06:24.179Z [qwen] 2026-12-14T11:06:22Znull Normal Killing Pod/qwen-766bc58c76-6hrkf: Stopping container user-container
+2026-12-14T11:06:25.184Z [qwen] 2026-12-14T11:06:25Znull Normal NoPods PodDisruptionBudget/qwen-pdb: No matching pods found
+2026-12-14T11:06:25.224Z [qwen] 2026-12-14T11:06:25Znull Normal NoPods PodDisruptionBudget/qwen-pdb: No matching pods found
+2026-12-14T11:06:53.652Z [qwen] 2026-12-14T10:05:52Znull Normal Scheduled Pod/qwen-766bc58c76-dr89r: Successfully assigned qwen/qwen-766bc58c76-dr89r to ccluster-cp-control-plane
+2026-12-14T11:06:54.915Z [qwen] 2026-12-14T10:05:53Znull Normal Pulled Pod/qwen-766bc58c76-dr89r: Container image "ghcr.io/ggml-org/llama.cpp:server-b11706" already present on machine and can be accessed by the pod
+2026-12-14T11:06:54.200Z [qwen] 2026-12-14T10:05:53Znull Normal Created Pod/qwen-766bc58c76-dr89r: Container created
+2026-12-14T11:06:54.447Z [qwen] 2026-12-14T10:05:53Znull Normal Started Pod/qwen-766bc58c76-dr89r: Container started
+2026-12-14T11:06:54.456Z [qwen] 2026-12-14T10:05:53Znull Warning Unhealthy Pod/qwen-766bc58c76-dr89r: Readiness probe failed: Get "http://10.244.0.65:8080/health": dial tcp 10.244.0.65:8080: connect: connection refused
+2026-12-14T11:06:55.302Z [qwen] 2026-12-14T10:06:03Znull Warning Unhealthy Pod/qwen-766bc58c76-dr89r: Readiness probe failed: HTTP probe failed with statuscode: 503
+2026-12-14T11:06:55.367Z [qwen] 2026-12-14T10:05:52Znull Normal SuccessfulCreate ReplicaSet/qwen-766bc58c76: Created pod: qwen-766bc58c76-dr89r
+2026-12-14T11:07:00.353Z [qwen] 2026-12-14T11:06:59Znull Normal KEDAScalersStarted ScaledObject/qwen-scaledobject: Scaler prometheus is built
+2026-12-14T11:07:00.685Z [qwen] 2026-12-14T11:06:59Znull Normal KEDAScalersStarted ScaledObject/qwen-scaledobject: Scaler prometheus is built
+2026-12-14T11:07:00.976Z [qwen] 2026-12-14T11:06:59Znull Normal KEDAScalersStarted ScaledObject/qwen-scaledobject: Scaler prometheus is built
+2026-12-14T11:07:01.168Z [qwen] 2026-12-14T11:06:59Znull Normal KEDAScalersStarted ScaledObject/qwen-scaledobject: Scaler prometheus is built
+2026-12-14T11:07:01.217Z [qwen] 2026-12-14T11:06:59Znull Normal KEDAScalersStarted ScaledObject/qwen-scaledobject: Scaler prometheus is built
+2026-12-14T11:07:01.227Z [qwen] 2026-12-14T11:06:59Znull Normal KEDAScalersStarted ScaledObject/qwen-scaledobject: Scaler prometheus is built
+2026-12-14T11:09:00.424Z [qwen] 2026-12-14T11:08:59Znull Normal KEDAScaleTargetActivated ScaledObject/qwen-scaledobject: Scaled argoproj.io/v1alpha1.Rollout qwen/qwen from 0 to 1, triggered by s1-prometheus
+2026-12-14T11:09:00.703Z [qwen] 2026-12-14T11:09:00Znull Normal ScalingReplicaSet Rollout/qwen: Scaled up ReplicaSet qwen-766bc58c76 (revision 1) from 0 to 1
+2026-12-14T11:09:00.739Z [qwen] 2026-12-14T11:09:00Znull Normal SuccessfulCreate ReplicaSet/qwen-766bc58c76: Created pod: qwen-766bc58c76-bz4vz
+2026-12-14T11:09:00.780Z [qwen] 2026-12-14T11:09:00Znull Normal Scheduled Pod/qwen-766bc58c76-bz4vz: Successfully assigned qwen/qwen-766bc58c76-bz4vz to ccluster-cp-control-plane
+2026-12-14T11:09:01.784Z [qwen] 2026-12-14T11:09:00Znull Normal Pulled Pod/qwen-766bc58c76-bz4vz: Container image "ghcr.io/ggml-org/llama.cpp:server-b11706" already present on machine and can be accessed by the pod
+2026-12-14T11:09:01.138Z [qwen] 2026-12-14T11:09:01Znull Normal Created Pod/qwen-766bc58c76-bz4vz: Container created
+2026-12-14T11:09:01.286Z [qwen] 2026-12-14T11:09:01Znull Normal Started Pod/qwen-766bc58c76-bz4vz: Container started
+2026-12-14T11:09:01.379Z [qwen] 2026-12-14T11:09:01Znull Warning Unhealthy Pod/qwen-766bc58c76-bz4vz: Readiness probe failed: Get "http://10.244.0.72:8080/health": dial tcp 10.244.0.72:8080: connect: connection refused
+2026-12-14T11:09:02.910Z [qwen] 2026-12-14T11:09:01Znull Warning Unhealthy Pod/qwen-766bc58c76-bz4vz: Readiness probe failed: Get "http://10.244.0.72:8080/health": dial tcp 10.244.0.72:8080: connect: connection refused
+2026-12-14T11:09:12.264Z [qwen] 2026-12-14T11:09:11Znull Warning Unhealthy Pod/qwen-766bc58c76-bz4vz: Readiness probe failed: HTTP probe failed with statuscode: 503
+2026-12-14T11:12:52.957Z [qwen] 2026-12-14T10:11:52Znull Normal Killing Pod/qwen-766bc58c76-dr89r: Stopping container user-container
+2026-12-14T11:12:53.236Z [qwen] 2026-12-14T10:11:52Znull Normal SuccessfulDelete ReplicaSet/qwen-766bc58c76: Deleted pod: qwen-766bc58c76-dr89r

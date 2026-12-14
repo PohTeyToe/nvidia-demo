@@ -1,0 +1,10 @@
+2026-12-14T09:47:55.739Z	T3 run c1 (cold) START
+2026-12-14T09:47:55.750Z	WAIT zero-steady (60s of replicas=0, no pods, wake=0)
+2026-12-14T09:48:58.174Z	ZERO-STEADY reached
+2026-12-14T09:48:58.185Z	T3 run c1 removing llama.cpp image from node
+Deleted: ghcr.io/ggml-org/llama.cpp:server-b11706
+2026-12-14T09:48:59.455Z	T3 run c1 FIRST REQUEST
+2026-12-14T09:50:17.394Z	T3 run c1 FIRST 200 at request 12
+2026-12-14T09:50:18.331Z	T3 run c1 LAST REQUEST was request 12; waiting for scale to zero (no traffic)
+2026-12-14T09:56:25.984Z	T3 run c1 ROLLOUT SPEC 0
+2026-12-14T09:56:26.971Z	T3 run c1 NO QWEN PODS; END

@@ -1,0 +1,11 @@
+2026-12-14T10:45:29.105661197Z warn: LLAMA_ARG_HOST environment variable is set, but will be overwritten by command line argument --host
+2026-12-14T10:45:29.105697398Z warn: LLAMA_ARG_PORT environment variable is set, but will be overwritten by command line argument --port
+2026-12-14T10:45:29.107349381Z 0.00.010.285 I srv  llama_server: initializing ...
+2026-12-14T10:45:29.647607539Z 0.00.549.603 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+2026-12-14T10:45:29.653867924Z 0.00.554.904 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+2026-12-14T10:45:42.059461246Z 0.12.963.284 I srv    load_model: loading model 'Qwen/Qwen2.5-0.5B-Instruct-GGUF'
+2026-12-14T10:45:46.117745560Z 0.17.020.940 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+2026-12-14T10:45:49.073593516Z 0.19.975.705 I cmn          init: llama threadpool init, n_threads = 6
+2026-12-14T10:46:03.156822243Z 0.34.060.209 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 32768, kv_unified = 'true'
+2026-12-14T10:46:03.199834522Z 0.34.102.197 I srv  llama_server: model loaded
+2026-12-14T10:46:03.199898359Z 0.34.102.212 I srv  llama_server: listening on http://0.0.0.0:8080

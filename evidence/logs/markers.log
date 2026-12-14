@@ -1,0 +1,123 @@
+2026-12-14T08:33:13.427Z	T2 run 1 START
+2026-12-14T08:33:13.514Z	RESET ingress-nginx: deleting controller pods pod/ingress-nginx-controller-5c49fbc89-7tx29 pod/ingress-nginx-controller-5c49fbc89-f9qgh pod/ingress-nginx-controller-5c49fbc89-hqs6v pod/ingress-nginx-controller-5c49fbc89-rg427 
+2026-12-14T08:33:31.896Z	RESET done: new controller pods pod/ingress-nginx-controller-5c49fbc89-b8wgb pod/ingress-nginx-controller-5c49fbc89-fg759 pod/ingress-nginx-controller-5c49fbc89-ml8g7 pod/ingress-nginx-controller-5c49fbc89-p8zft 
+2026-12-14T08:33:31.901Z	WAIT zero-steady (60s of replicas=0, no pods, wake=0)
+2026-12-14T08:34:33.944Z	ZERO-STEADY reached
+2026-12-14T08:34:33.951Z	T2 run 1 REQ1 send
+2026-12-14T08:34:36.990Z	WATCH t2-r1 after req1 for 360s
+2026-12-14T08:40:37.678Z	WATCH t2-r1 after req1 end: spec=0 pods=0 wake=0
+2026-12-14T08:40:37.685Z	T2 run 1 REQ2 send
+2026-12-14T08:40:40.820Z	WATCH t2-r1 after req2 for 360s
+2026-12-14T08:46:41.254Z	WATCH t2-r1 after req2 end: spec=0 pods=0 wake=0
+2026-12-14T08:46:41.261Z	T2 run 1 END
+2026-12-14T08:47:06.545Z	CONTROL c1 START target pod ingress-nginx-controller-5c49fbc89-fg759; series now: ingress-nginx-controller-5c49fbc89-fg759|502|1,ingress-nginx-controller-5c49fbc89-p8zft|502|1
+2026-12-14T08:47:06.247Z	WAIT zero-steady (30s of replicas=0, no pods, wake=0)
+2026-12-14T08:47:37.102Z	ZERO-STEADY reached
+2026-12-14T08:47:40.177Z	CONTROL c1 REQ send (direct to ingress-nginx-controller-5c49fbc89-fg759)
+2026-12-14T08:47:43.878Z	WATCH control c1 for 360s
+2026-12-14T08:53:44.296Z	WATCH control c1 end: spec=1 pods=0 wake=0
+2026-12-14T08:53:44.304Z	CONTROL c1 END
+2026-12-14T08:54:06.713Z	NOTE state-logger restarted with fixed pod selector (before this, the pods column was always '-' and qwen_pods() returned 0)
+2026-12-14T08:54:30.737Z	T2 run 2 START
+2026-12-14T08:54:30.897Z	RESET ingress-nginx: deleting controller pods pod/ingress-nginx-controller-5c49fbc89-b8wgb pod/ingress-nginx-controller-5c49fbc89-fg759 pod/ingress-nginx-controller-5c49fbc89-ml8g7 pod/ingress-nginx-controller-5c49fbc89-p8zft 
+2026-12-14T08:54:49.805Z	RESET done: new controller pods pod/ingress-nginx-controller-5c49fbc89-2gd8t pod/ingress-nginx-controller-5c49fbc89-472cj pod/ingress-nginx-controller-5c49fbc89-9mn2h pod/ingress-nginx-controller-5c49fbc89-bc4b9 
+2026-12-14T08:54:49.812Z	WAIT zero-steady (60s of replicas=0, no pods, wake=0)
+2026-12-14T08:55:51.507Z	ZERO-STEADY reached
+2026-12-14T08:55:51.512Z	T2 run 2 REQ1 send
+2026-12-14T08:55:54.523Z	WATCH t2-r2 after req1 for 360s
+2026-12-14T09:01:54.785Z	WATCH t2-r2 after req1 end: spec=0 pods=0 wake=0
+2026-12-14T09:01:54.791Z	T2 run 2 REQ2 send
+2026-12-14T09:01:57.563Z	WATCH t2-r2 after req2 for 360s
+2026-12-14T09:07:57.760Z	WATCH t2-r2 after req2 end: spec=1 pods=1 wake=0
+2026-12-14T09:07:57.879Z	T2 run 2 END: spec=1 after 2 requests
+2026-12-14T09:07:57.892Z	T2 run 3 START
+2026-12-14T09:07:57.958Z	RESET ingress-nginx: deleting controller pods pod/ingress-nginx-controller-5c49fbc89-2gd8t pod/ingress-nginx-controller-5c49fbc89-472cj pod/ingress-nginx-controller-5c49fbc89-9mn2h pod/ingress-nginx-controller-5c49fbc89-bc4b9 
+2026-12-14T09:08:15.708Z	RESET done: new controller pods pod/ingress-nginx-controller-5c49fbc89-bdvnh pod/ingress-nginx-controller-5c49fbc89-d6c6v pod/ingress-nginx-controller-5c49fbc89-jjhvw pod/ingress-nginx-controller-5c49fbc89-pdx6f 
+2026-12-14T09:08:15.712Z	WAIT zero-steady (60s of replicas=0, no pods, wake=0)
+2026-12-14T09:09:31.982Z	ZERO-STEADY reached
+2026-12-14T09:09:31.995Z	T2 run 3 REQ1 send
+2026-12-14T09:09:34.689Z	WATCH t2-r3 after req1 for 360s
+2026-12-14T09:15:34.893Z	WATCH t2-r3 after req1 end: spec=0 pods=0 wake=0
+2026-12-14T09:15:34.897Z	T2 run 3 REQ2 send
+2026-12-14T09:15:37.502Z	WATCH t2-r3 after req2 for 360s
+2026-12-14T09:21:37.960Z	WATCH t2-r3 after req2 end: spec=1 pods=1 wake=0
+2026-12-14T09:21:38.304Z	T2 run 3 END: spec=1 after 2 requests
+2026-12-14T09:21:54.892Z	T3 run w1 (warm) START
+2026-12-14T09:21:54.898Z	WAIT zero-steady (60s of replicas=0, no pods, wake=0)
+2026-12-14T09:23:27.965Z	ZERO-STEADY reached
+2026-12-14T09:23:27.990Z	T3 run w1 FIRST REQUEST
+2026-12-14T09:25:14.360Z	T3 run w1 FIRST 200 at request 16
+2026-12-14T09:25:14.931Z	T3 run w1 LAST REQUEST was request 16; waiting for scale to zero (no traffic)
+2026-12-14T09:31:26.829Z	T3 run w1 ROLLOUT SPEC 0
+2026-12-14T09:31:26.949Z	T3 run w1 NO QWEN PODS; END
+2026-12-14T09:31:26.974Z	T3 run w2 (warm) START
+2026-12-14T09:31:26.981Z	WAIT zero-steady (60s of replicas=0, no pods, wake=0)
+2026-12-14T09:32:29.557Z	ZERO-STEADY reached
+2026-12-14T09:32:29.570Z	T3 run w2 FIRST REQUEST
+2026-12-14T09:33:36.175Z	T3 run w2 FIRST 200 at request 10
+2026-12-14T09:33:36.536Z	T3 run w2 LAST REQUEST was request 10; waiting for scale to zero (no traffic)
+2026-12-14T09:39:23.399Z	T3 run w2 ROLLOUT SPEC 0
+2026-12-14T09:39:23.550Z	T3 run w2 NO QWEN PODS; END
+2026-12-14T09:39:23.586Z	T3 run w3 (warm) START
+2026-12-14T09:39:23.601Z	WAIT zero-steady (60s of replicas=0, no pods, wake=0)
+2026-12-14T09:40:25.580Z	ZERO-STEADY reached
+2026-12-14T09:40:25.585Z	T3 run w3 FIRST REQUEST
+2026-12-14T09:41:24.894Z	T3 run w3 FIRST 200 at request 9
+2026-12-14T09:41:24.584Z	T3 run w3 LAST REQUEST was request 9; waiting for scale to zero (no traffic)
+2026-12-14T09:47:55.437Z	T3 run w3 ROLLOUT SPEC 0
+2026-12-14T09:47:55.709Z	T3 run w3 NO QWEN PODS; END
+2026-12-14T09:47:55.739Z	T3 run c1 (cold) START
+2026-12-14T09:47:55.750Z	WAIT zero-steady (60s of replicas=0, no pods, wake=0)
+2026-12-14T09:48:58.174Z	ZERO-STEADY reached
+2026-12-14T09:48:58.185Z	T3 run c1 removing llama.cpp image from node
+Deleted: ghcr.io/ggml-org/llama.cpp:server-b11706
+2026-12-14T09:48:59.455Z	T3 run c1 FIRST REQUEST
+2026-12-14T09:50:17.394Z	T3 run c1 FIRST 200 at request 12
+2026-12-14T09:50:18.331Z	T3 run c1 LAST REQUEST was request 12; waiting for scale to zero (no traffic)
+2026-12-14T09:56:25.984Z	T3 run c1 ROLLOUT SPEC 0
+2026-12-14T09:56:26.971Z	T3 run c1 NO QWEN PODS; END
+2026-12-14T09:56:31.728Z	T5 run 1 START
+2026-12-14T09:56:31.968Z	WAIT zero-steady (60s of replicas=0, no pods, wake=0)
+2026-12-14T09:57:37.970Z	ZERO-STEADY reached
+2026-12-14T09:58:29.895Z	T5 run 1 at 1 replica, first 200 at request 8; sending 4 concurrent generations max_tokens=1200
+2026-12-14T09:58:29.907Z	T5 run 1 4 CONCURRENT SENT
+2026-12-14T10:10:18.496Z	T5 run 1 readyReplicas=1
+2026-12-14T10:10:20.928Z	T5 run 1 4 generations finished; waiting for scale to zero
+2026-12-14T10:11:56.703Z	T5 run 1 ROLLOUT SPEC 0
+2026-12-14T10:11:57.482Z	T5 run 1 NO QWEN PODS; END
+2026-12-14T10:12:07.751Z	VARIANT sidecar: labeled namespace qwen istio-injection=enabled (the label catalogs/namespace_base sets; the rest of namespace_base NOT installed)
+2026-12-14T10:12:08.274Z	T3 run s1 (warm) START
+2026-12-14T10:12:08.364Z	WAIT zero-steady (60s of replicas=0, no pods, wake=0)
+2026-12-14T10:13:14.605Z	ZERO-STEADY reached
+2026-12-14T10:13:14.679Z	T3 run s1 FIRST REQUEST
+2026-12-14T10:14:45.930Z	T3 run s1 FIRST 200 at request 8
+2026-12-14T10:14:54.888Z	T3 run s1 LAST REQUEST was request 8; waiting for scale to zero (no traffic)
+2026-12-14T10:21:27.161Z	T3 run s1 ROLLOUT SPEC 0
+2026-12-14T10:21:28.683Z	T3 run s1 NO QWEN PODS; END
+2026-12-14T10:21:28.806Z	T5 run 2 START
+2026-12-14T10:21:28.939Z	WAIT zero-steady (60s of replicas=0, no pods, wake=0)
+2026-12-14T10:22:52.641Z	ZERO-STEADY reached
+2026-12-14T10:24:36.824Z	T5 run 2 at 1 replica, first 200 at request 11; sending 4 concurrent generations max_tokens=1200
+2026-12-14T10:24:37.384Z	T5 run 2 4 CONCURRENT SENT
+2026-12-14T10:25:42.741Z	T5 run 2 readyReplicas=2
+2026-12-14T10:39:39.867Z	T5 run 2 4 generations finished; waiting for scale to zero
+2026-12-14T10:41:26.637Z	T5 run 2 ROLLOUT SPEC 0
+2026-12-14T10:41:27.750Z	T5 run 2 NO QWEN PODS; END
+2026-12-14T10:41:30.972Z	T5 run 3 START
+2026-12-14T10:41:31.103Z	WAIT zero-steady (60s of replicas=0, no pods, wake=0)
+2026-12-14T10:43:05.977Z	ZERO-STEADY reached
+2026-12-14T10:45:04.422Z	T5 run 3 at 1 replica, first 200 at request 8; sending 4 concurrent generations max_tokens=400
+2026-12-14T10:45:04.966Z	T5 run 3 4 CONCURRENT SENT
+2026-12-14T10:46:11.594Z	T5 run 3 readyReplicas=2
+2026-12-14T11:00:08.338Z	T5 run 3 4 generations finished; waiting for scale to zero
+2026-12-14T11:06:27.841Z	T5 run 3 ROLLOUT SPEC 0
+2026-12-14T11:06:29.817Z	T5 run 3 NO QWEN PODS; END
+2026-12-14T11:06:43.309Z	VARIANT sidecar removed: unlabeled namespace qwen
+2026-12-14T11:06:56.824Z	HELM upgraded qwen set without hpa.cooldownPeriod
+2026-12-14T11:07:15.426Z	ScaledObject now cooldownPeriod=1800 initialCooldownPeriod=1800
+2026-12-14T11:07:21.273Z	T3 run d1 (warm) START
+2026-12-14T11:07:21.567Z	WAIT zero-steady (60s of replicas=0, no pods, wake=0)
+2026-12-14T11:08:43.404Z	ZERO-STEADY reached
+2026-12-14T11:08:43.515Z	T3 run d1 FIRST REQUEST
+2026-12-14T11:10:21.704Z	T3 run d1 FIRST 200 at request 8
+2026-12-14T11:10:26.691Z	T3 run d1 LAST REQUEST was request 8; waiting for scale to zero (no traffic)

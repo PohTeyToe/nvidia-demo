@@ -1,0 +1,29 @@
+2026-12-14T10:43:27.980757114Z warn: LLAMA_ARG_HOST environment variable is set, but will be overwritten by command line argument --host
+2026-12-14T10:43:27.980794058Z warn: LLAMA_ARG_PORT environment variable is set, but will be overwritten by command line argument --port
+2026-12-14T10:43:27.981655978Z 0.00.009.301 I srv  llama_server: initializing ...
+2026-12-14T10:43:28.335671503Z 0.00.363.195 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+2026-12-14T10:43:28.339199003Z 0.00.365.921 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+2026-12-14T10:43:33.550636082Z 0.05.556.807 I srv    load_model: loading model 'Qwen/Qwen2.5-0.5B-Instruct-GGUF'
+2026-12-14T10:43:34.615043761Z 0.06.641.922 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+2026-12-14T10:43:35.536620030Z 0.07.562.802 I cmn          init: llama threadpool init, n_threads = 6
+2026-12-14T10:43:55.058835934Z 0.27.086.420 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 32768, kv_unified = 'true'
+2026-12-14T10:43:55.099663220Z 0.27.127.324 I srv  llama_server: model loaded
+2026-12-14T10:43:55.099682159Z 0.27.127.339 I srv  llama_server: listening on http://0.0.0.0:8080
+2026-12-14T10:44:10.583623115Z 0.42.608.611 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+2026-12-14T10:44:10.583746951Z 0.42.608.918 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+2026-12-14T10:45:02.185534929Z 1.34.207.076 I slot print_timing: id  0 | task 0 | prompt eval time =   11317.09 ms /    39 tokens (  290.18 ms per token,     3.45 tokens per second)
+2026-12-14T10:45:02.186004799Z 1.34.207.094 I slot print_timing: id  0 | task 0 |        eval time =   40277.50 ms /    13 tokens ( 3356.46 ms per token,     0.30 tokens per second)
+2026-12-14T10:45:02.186013381Z 1.34.207.096 I slot print_timing: id  0 | task 0 |       total time =   51594.59 ms /    52 tokens
+2026-12-14T10:45:02.186018139Z 1.34.209.222 I slot print_timing: id  0 | task 0 |    graphs reused =         12
+2026-12-14T10:45:02.186025479Z 1.34.209.225 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-14T10:45:02.186029592Z 1.34.212.677 I slot      release: id  0 | task 0 | stop processing: n_tokens = 51, truncated = 0
+2026-12-14T10:45:05.504064074Z 1.37.531.466 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 0.765
+2026-12-14T10:45:05.504872012Z 1.37.532.343 I slot launch_slot_: id  0 | task 14 | processing task, is_child = 0
+2026-12-14T10:45:05.505039516Z 1.37.532.651 W slot   operator(): id  0 | task 14 | need to evaluate at least 1 token for each active slot (n_past = 39, task.n_tokens() = 39)
+2026-12-14T10:45:05.505122809Z 1.37.532.775 W slot   operator(): id  0 | task 14 | n_past was set to 38
+2026-12-14T10:45:07.629462457Z 1.39.657.115 I slot get_availabl: id  1 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+2026-12-14T10:45:07.629733387Z 1.39.657.270 I slot launch_slot_: id  1 | task 16 | processing task, is_child = 0
+2026-12-14T10:45:07.629997086Z 1.39.657.731 I slot get_availabl: id  2 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+2026-12-14T10:45:07.630224862Z 1.39.657.841 I slot launch_slot_: id  2 | task 17 | processing task, is_child = 0
+2026-12-14T10:45:07.630594393Z 1.39.658.139 I slot get_availabl: id  3 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+2026-12-14T10:45:07.630829599Z 1.39.658.340 I slot launch_slot_: id  3 | task 18 | processing task, is_child = 0

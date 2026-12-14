@@ -1,0 +1,9 @@
+2026-12-14T10:41:30.972Z	T5 run 3 START
+2026-12-14T10:41:31.103Z	WAIT zero-steady (60s of replicas=0, no pods, wake=0)
+2026-12-14T10:43:05.977Z	ZERO-STEADY reached
+2026-12-14T10:45:04.422Z	T5 run 3 at 1 replica, first 200 at request 8; sending 4 concurrent generations max_tokens=400
+2026-12-14T10:45:04.966Z	T5 run 3 4 CONCURRENT SENT
+2026-12-14T10:46:11.594Z	T5 run 3 readyReplicas=2
+2026-12-14T11:00:08.338Z	T5 run 3 4 generations finished; waiting for scale to zero
+2026-12-14T11:06:27.841Z	T5 run 3 ROLLOUT SPEC 0
+2026-12-14T11:06:29.817Z	T5 run 3 NO QWEN PODS; END

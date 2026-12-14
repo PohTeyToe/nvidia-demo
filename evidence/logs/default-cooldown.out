@@ -1,0 +1,4 @@
+namespace/qwen unlabeled
+2026-12-14T11:06:43.309Z	VARIANT sidecar removed: unlabeled namespace qwen
+2026-12-14T11:06:56.824Z	HELM upgraded qwen set without hpa.cooldownPeriod
+2026-12-14T11:07:15.426Z	ScaledObject now cooldownPeriod=1800 initialCooldownPeriod=1800

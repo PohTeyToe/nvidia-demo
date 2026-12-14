@@ -1,0 +1,64 @@
+[
+  {
+    "name": "qwen-766bc58c76-cvcnc",
+    "created": "2026-12-14T10:25:02Z",
+    "conditions": [
+      {
+        "type": "PodReadyToStartContainers",
+        "status": "True",
+        "lastTransitionTime": "2026-12-14T10:25:04Z"
+      },
+      {
+        "type": "Initialized",
+        "status": "True",
+        "lastTransitionTime": "2026-12-14T10:25:06Z"
+      },
+      {
+        "type": "Ready",
+        "status": "True",
+        "lastTransitionTime": "2026-12-14T10:25:37Z"
+      },
+      {
+        "type": "ContainersReady",
+        "status": "True",
+        "lastTransitionTime": "2026-12-14T10:25:37Z"
+      },
+      {
+        "type": "PodScheduled",
+        "status": "True",
+        "lastTransitionTime": "2026-12-14T10:25:02Z"
+      }
+    ]
+  },
+  {
+    "name": "qwen-766bc58c76-wv98f",
+    "created": "2026-12-14T10:23:22Z",
+    "conditions": [
+      {
+        "type": "PodReadyToStartContainers",
+        "status": "True",
+        "lastTransitionTime": "2026-12-14T10:23:23Z"
+      },
+      {
+        "type": "Initialized",
+        "status": "True",
+        "lastTransitionTime": "2026-12-14T10:23:26Z"
+      },
+      {
+        "type": "Ready",
+        "status": "True",
+        "lastTransitionTime": "2026-12-14T10:23:48Z"
+      },
+      {
+        "type": "ContainersReady",
+        "status": "True",
+        "lastTransitionTime": "2026-12-14T10:23:48Z"
+      },
+      {
+        "type": "PodScheduled",
+        "status": "True",
+        "lastTransitionTime": "2026-12-14T10:23:22Z"
+      }
+    ]
+  }
+]

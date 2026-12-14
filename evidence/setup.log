@@ -1,0 +1,80 @@
+2026-12-14T08:20:44Z
+Creating cluster "ccluster-cp" ...
+ • Ensuring node image (kindest/node:v1.37.0) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.37.0) 🖼️
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+Set kubectl context to "kind-ccluster-cp"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-ccluster-cp
+
+Thanks for using kind! 😊
+2026-12-14T08:21:25Z
+
+To learn more about the release, try:
+
+  $ helm status ccluster-cp -n ccluster-cp-system
+  $ helm get all ccluster-cp -n ccluster-cp-system
+2026-12-14T08:22:19Z
+
+To learn more about the release, try:
+
+  $ helm status ccluster-ip -n ccluster-ip-system
+  $ helm get all ccluster-ip -n ccluster-ip-system
+2026-12-14T08:22:37Z
+namespace/ccluster-quickstart created
+secret/ccluster-local-credentials created
+cclinfraplane.ccluster.nvidia.com/ccluster-local created
+2026-12-14T08:23:06Z
+NAME: metrics-server
+LAST DEPLOYED: Mon Dec 14 03:23:06 2026
+NAMESPACE: ccluster-quickstart
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+2026-12-14T08:23:52Z
+NAME: dependencies
+LAST DEPLOYED: Mon Dec 14 03:23:52 2026
+08:23:52 WaveSyncing/Wave 1 (component "kube-prometheus-stack") is waiting for Argo CD to compare the spec the operator wrote
+08:24:02 WaveSyncing/Wave 1 (component "kube-prometheus-stack") is waiting for an Argo CD operation to complete
+08:24:12 WaveSyncing/Wave 1 (component "kube-prometheus-stack") is waiting for an Argo CD operation to complete: waiting for completion of hook batch/Job/prometheus-op-kube-prometh-admission-create
+08:24:33 WaveSyncing/Wave 1 (component "kube-prometheus-stack") is waiting for an Argo CD operation to complete: waiting for healthy state of /ServiceAccount/kube-prometheus-stack-kube-state-metrics and 87 more resources
+08:24:43 WaveSyncing/Wave 1 (component "kube-prometheus-stack") is waiting for an Argo CD operation to complete: one or more synchronization tasks completed unsuccessfully. Retrying attempt #1 at 8:24AM.
+08:25:03 WaveSyncing/Wave 1 (component "kube-prometheus-stack") is waiting for an Argo CD operation to complete: Retrying operation. Attempt #1
+08:25:13 WaveSyncing/Wave 1 (component "kube-prometheus-stack") is waiting for an Argo CD operation to complete: one or more synchronization tasks completed unsuccessfully. Retrying attempt #2 at 8:25AM.
+08:25:33 WaveSyncing/Wave 1 (component "kube-prometheus-stack") is waiting for an Argo CD operation to complete: Retrying operation. Attempt #2
+08:25:43 WaveSyncing/Wave 1 (component "kube-prometheus-stack") is waiting for an Argo CD operation to complete: waiting for completion of hook batch/Job/prometheus-op-kube-prometh-admission-create
+08:25:54 WaveSyncing/Wave 1 (component "kube-prometheus-stack") is waiting for an Argo CD operation to complete: waiting for healthy state of /ServiceAccount/kube-prometheus-stack-kube-state-metrics and 87 more resources
+08:26:04 WaveSyncing/Wave 1 (component "kube-prometheus-stack") is waiting for an Argo CD operation to complete: waiting for completion of hook /ServiceAccount/prometheus-op-kube-prometh-admission and 5 more hooks
+08:26:14 WaveSyncing/Wave 2 (component "istio") is waiting for Argo CD to compare the spec the operator wrote
+08:26:24 WaveSyncing/Wave 2 (component "istio") is waiting for an Argo CD operation to complete
+08:26:35 WaveSyncing/Wave 2 (component "istio") has health "Healthy", sync "OutOfSync"
+08:26:45 WaveSyncing/Wave 2 (component "istio") is waiting for an Argo CD operation to complete
+08:26:56 WaveSyncing/Wave 2 (component "istio") has health "Degraded", sync "Synced": HorizontalPodAutoscaler istiod: the HPA was unable to compute the replica count: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+08:27:16 WaveSyncing/Wave 3 (component "cert-manager") is waiting for an Argo CD operation to complete
+08:27:27 WaveSyncing/Wave 3 (component "cert-manager") is waiting for an Argo CD operation to complete: waiting for healthy state of apiextensions.k8s.io/CustomResourceDefinition/certificaterequests.cert-manager.io and 9 more resources
+08:27:37 WaveSyncing/Wave 3 (component "cert-manager") is waiting for an Argo CD operation to complete: waiting for healthy state of apps/Deployment/cert-manager-webhook
+08:27:47 WaveSyncing/Wave 4 (component "ingress-nginx") is waiting for an Argo CD operation to complete
+08:27:57 WaveSyncing/Wave 4 (component "ingress-nginx") has health "Progressing", sync "Synced": Pod ingress-nginx-controller-5c49fbc89-7tx29: MountVolume.SetUp failed for volume "webhook-cert" : secret "ingress-nginx-admission" not found
+08:28:07 WaveSyncing/Wave 4 (component "ingress-nginx") has health "Degraded", sync "Synced": HorizontalPodAutoscaler ingress-nginx-controller: the HPA was unable to compute the replica count: failed to get memory utilization: unable to get metrics for resource memory: no metrics returned from resource metrics API
+08:28:37 WaveSyncing/Wave 6 (component "keda") is waiting for an Argo CD operation to complete
+08:28:58 WaveSyncing/Wave 6 (component "keda") has health "Degraded", sync "Synced": Pod keda-operator-6d644855ff-t4g5v: container "keda-operator" last exited with code 0 (Completed)
+08:29:28 WaveSyncing/Wave 7 (component "argo-rollouts") is waiting for an Argo CD operation to complete
+08:29:38 WaveSyncing/Wave 7 (component "argo-rollouts") has health "Progressing", sync "Synced": Deployment argo-rollouts: Waiting for rollout to finish: 0 of 2 updated replicas are available...
+08:29:58 RolloutComplete/All 7 components have synced the current spec and are healthy
+2026-12-14T08:30:19Z
+NAME: qwen
+LAST DEPLOYED: Mon Dec 14 03:30:19 2026
+08:30:19 WaveSyncing/Wave 1 (component "qwen") is waiting for Argo CD to compare the spec the operator wrote
+08:30:29 WaveSyncing/Wave 1 (component "qwen") has health "Progressing", sync "Synced": Pod qwen-766bc58c76-hq2pc is ContainerCreating
+08:31:00 RolloutComplete/All 1 components have synced the current spec and are healthy

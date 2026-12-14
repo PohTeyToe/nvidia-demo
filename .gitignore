@@ -31,3 +31,7 @@ REVIEW.md
 review/
 *.png
 !public/*.png
+
+# evidence logs are part of the repo
+!evidence/logs/
+!evidence/**/*.log

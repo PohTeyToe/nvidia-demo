@@ -1,0 +1,14 @@
+2026-12-14T08:33:13.427Z	T2 run 1 START
+2026-12-14T08:33:13.514Z	RESET ingress-nginx: deleting controller pods pod/ingress-nginx-controller-5c49fbc89-7tx29 pod/ingress-nginx-controller-5c49fbc89-f9qgh pod/ingress-nginx-controller-5c49fbc89-hqs6v pod/ingress-nginx-controller-5c49fbc89-rg427 
+2026-12-14T08:33:31.896Z	RESET done: new controller pods pod/ingress-nginx-controller-5c49fbc89-b8wgb pod/ingress-nginx-controller-5c49fbc89-fg759 pod/ingress-nginx-controller-5c49fbc89-ml8g7 pod/ingress-nginx-controller-5c49fbc89-p8zft 
+2026-12-14T08:33:31.901Z	WAIT zero-steady (60s of replicas=0, no pods, wake=0)
+2026-12-14T08:34:33.944Z	ZERO-STEADY reached
+2026-12-14T08:34:33.951Z	T2 run 1 REQ1 send
+2026-12-14T08:34:33.967Z	2026-12-14T08:34:33.993Z	t2-r1-req1	502	0.012497	<html> <head><title>502 Bad Gateway</title></head> <body> <center><h1>502 Bad Gateway</h1></center> <hr><center>nginx</center> </body> </html> 
+2026-12-14T08:34:36.990Z	WATCH t2-r1 after req1 for 360s
+2026-12-14T08:40:37.678Z	WATCH t2-r1 after req1 end: spec=0 pods=0 wake=0
+2026-12-14T08:40:37.685Z	T2 run 1 REQ2 send
+2026-12-14T08:40:37.703Z	2026-12-14T08:40:37.737Z	t2-r1-req2	502	0.012328	<html> <head><title>502 Bad Gateway</title></head> <body> <center><h1>502 Bad Gateway</h1></center> <hr><center>nginx</center> </body> </html> 
+2026-12-14T08:40:40.820Z	WATCH t2-r1 after req2 for 360s
+2026-12-14T08:46:41.254Z	WATCH t2-r1 after req2 end: spec=0 pods=0 wake=0
+2026-12-14T08:46:41.261Z	T2 run 1 END

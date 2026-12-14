@@ -1,0 +1,19 @@
+2026-12-14T11:09:01.353470250Z warn: LLAMA_ARG_HOST environment variable is set, but will be overwritten by command line argument --host
+2026-12-14T11:09:01.353505003Z warn: LLAMA_ARG_PORT environment variable is set, but will be overwritten by command line argument --port
+2026-12-14T11:09:01.356687572Z 0.00.011.580 I srv  llama_server: initializing ...
+2026-12-14T11:09:01.731522651Z 0.00.386.318 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+2026-12-14T11:09:01.731541075Z 0.00.387.408 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+2026-12-14T11:09:06.697787853Z 0.05.353.402 I srv    load_model: loading model 'Qwen/Qwen2.5-0.5B-Instruct-GGUF'
+2026-12-14T11:09:07.675611410Z 0.06.330.233 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+2026-12-14T11:09:08.188398582Z 0.06.844.060 I cmn          init: llama threadpool init, n_threads = 6
+2026-12-14T11:09:15.768021050Z 0.14.424.240 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 32768, kv_unified = 'true'
+2026-12-14T11:09:15.782214883Z 0.14.438.049 I srv  llama_server: model loaded
+2026-12-14T11:09:15.782235944Z 0.14.438.066 I srv  llama_server: listening on http://0.0.0.0:8080
+2026-12-14T11:09:29.588607017Z 0.28.240.056 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+2026-12-14T11:09:29.588747022Z 0.28.240.194 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+2026-12-14T11:10:19.957676712Z 1.18.613.494 I slot print_timing: id  0 | task 0 | prompt eval time =    3954.90 ms /    39 tokens (  101.41 ms per token,     9.86 tokens per second)
+2026-12-14T11:10:19.957699316Z 1.18.613.509 I slot print_timing: id  0 | task 0 |        eval time =   46413.31 ms /    16 tokens ( 3094.22 ms per token,     0.32 tokens per second)
+2026-12-14T11:10:19.957702755Z 1.18.613.510 I slot print_timing: id  0 | task 0 |       total time =   50368.21 ms /    55 tokens
+2026-12-14T11:10:19.957705562Z 1.18.613.642 I slot print_timing: id  0 | task 0 |    graphs reused =         15
+2026-12-14T11:10:19.957708430Z 1.18.613.645 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-14T11:10:19.958011678Z 1.18.614.255 I slot      release: id  0 | task 0 | stop processing: n_tokens = 54, truncated = 0

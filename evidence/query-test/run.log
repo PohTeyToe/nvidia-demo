@@ -1,0 +1,116 @@
+Unable to find image 'quay.io/prometheus/prometheus:v3.4.1' locally
+v3.4.1: Pulling from prometheus/prometheus
+7df673c7455d: Pulling fs layer
+9fa9226be034: Pulling fs layer
+1617e25568b2: Pulling fs layer
+6ac0e4adf315: Pulling fs layer
+f3b09c502777: Pulling fs layer
+408012a7b118: Pulling fs layer
+44986281b8b9: Pulling fs layer
+bf70c5107ab5: Pulling fs layer
+1ccde423731d: Pulling fs layer
+7221d93db8a9: Pulling fs layer
+7221d93db8a9: Download complete
+9fa9226be034: Download complete
+1617e25568b2: Download complete
+408012a7b118: Download complete
+44986281b8b9: Download complete
+bf70c5107ab5: Download complete
+7df673c7455d: Download complete
+9fa9226be034: Pull complete
+1ccde423731d: Download complete
+1617e25568b2: Pull complete
+f3b09c502777: Download complete
+6ac0e4adf315: Download complete
+6ac0e4adf315: Pull complete
+f3b09c502777: Pull complete
+408012a7b118: Pull complete
+44986281b8b9: Pull complete
+bf70c5107ab5: Pull complete
+1ccde423731d: Pull complete
+7221d93db8a9: Pull complete
+7df673c7455d: Pull complete
+Digest: sha256:9abc6cf6aea7710d163dbb28d8eeb7dc5baef01e38fa4cd146a406dd9f07f70d
+Status: Downloaded newer image for quay.io/prometheus/prometheus:v3.4.1
+utc old new
+09:20:53 +0s old=0 new=0
+09:21:08 +15s old=0 new=0
+09:21:23 +30s old=0 new=0
+09:21:39 +45s old=0 new=0
+09:21:54 HIT pod=a status=502
+09:21:54 +60s old=0 new=0
+09:22:09 +75s old=0 new=1
+09:22:24 +90s old=0 new=1
+09:22:39 +105s old=0 new=1
+09:22:54 +120s old=0 new=1
+09:23:09 +135s old=0 new=1
+09:23:24 +150s old=0 new=1
+09:23:40 +165s old=0 new=1
+09:23:55 +180s old=0 new=1
+09:24:10 +195s old=0 new=1
+09:24:25 +210s old=0 new=1
+09:24:40 +225s old=0 new=1
+09:24:55 +240s old=0 new=1
+09:25:10 +255s old=0 new=1
+09:25:25 +270s old=0 new=1
+09:25:40 +285s old=0 new=1
+09:25:56 +300s old=0 new=1
+09:26:11 +315s old=0 new=1
+09:26:26 +330s old=0 new=1
+09:26:41 +345s old=0 new=1
+09:26:56 +360s old=0 new=1
+09:27:11 +375s old=0 new=0
+09:27:26 +390s old=0 new=0
+09:27:41 +405s old=0 new=0
+09:27:56 HIT pod=b status=502
+09:27:56 +420s old=0 new=0
+09:28:12 +435s old=0 new=1
+09:28:27 +450s old=0 new=1
+09:28:42 +465s old=0 new=1
+09:28:57 +480s old=0 new=1
+09:29:12 +495s old=0 new=1
+09:29:27 +510s old=0 new=1
+09:29:42 +525s old=0 new=1
+09:29:57 +540s old=0 new=1
+09:30:12 +555s old=0 new=1
+09:30:27 +570s old=0 new=1
+09:30:43 +585s old=0 new=1
+09:30:58 +600s old=0 new=1
+09:31:13 +615s old=0 new=1
+09:31:28 +630s old=0 new=1
+09:31:43 +645s old=0 new=1
+09:31:58 +660s old=0 new=1
+09:32:13 +675s old=0 new=1
+09:32:28 +690s old=0 new=1
+09:32:43 +705s old=0 new=1
+09:32:59 +720s old=0 new=1
+09:33:14 +735s old=0 new=0
+09:33:29 +750s old=0 new=0
+09:33:44 +765s old=0 new=0
+09:33:59 HIT pod=a status=502
+09:33:59 +780s old=0 new=0
+09:34:14 +795s old=0.0037036625518975714 new=0.003703662551897571
+09:34:29 +810s old=0.0037036625518975714 new=0.0037036625518975714
+09:34:44 +825s old=0.0037037311387491762 new=0.0037037311387491762
+09:34:59 +840s old=0.0037037311387491754 new=0.0037037311387491754
+09:35:14 +855s old=0.0037037174211756335 new=0.003703717421175634
+09:35:30 +870s old=0.003703717421175634 new=0.0037037174211756335
+09:35:45 +885s old=0.0037036899863333844 new=0.0037036899863333835
+09:36:00 +900s old=0.0037036899863333844 new=0.0037036899863333844
+09:36:15 +915s old=0.0037036899863333835 new=0.0037036899863333844
+09:36:30 +930s old=0.0037036899863333835 new=0.0037036899863333835
+09:36:45 +945s old=0.003703703703703704 new=0.003703703703703704
+09:37:00 +960s old=0.003703703703703704 new=0.003703703703703704
+09:37:15 +975s old=0.003703703703703704 new=0.003703703703703704
+09:37:30 +990s old=0.003703703703703704 new=0.003703703703703704
+09:37:45 +1005s old=0.003703703703703704 new=0.003703703703703704
+09:38:01 +1020s old=0.003703703703703704 new=0.003703703703703704
+09:38:16 +1035s old=0.003703703703703704 new=0.003703703703703704
+09:38:31 +1050s old=0.003703703703703704 new=0.003703703703703704
+09:38:46 +1065s old=0 new=0
+09:39:01 +1080s old=0 new=0
+09:39:16 +1095s old=0 new=0
+09:39:31 +1110s old=0 new=0
+09:39:46 +1125s old=0 new=0
+09:40:01 +1140s old=0 new=0
+DONE
