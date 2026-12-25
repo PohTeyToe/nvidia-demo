@@ -131,7 +131,7 @@ export interface SimResult {
   onSeconds: number // copy-seconds with a GPU held
   quietSeconds: number // copy-seconds with no message in the last 5 minutes and none in flight
   served: number
-  turned: Turned[]
+  turned: Turned[] // in the order they first wrote
   wakes: number
   uncounted: number // failed requests the wake trigger never saw
 }
@@ -269,6 +269,7 @@ export function simulate(inp: SimInput): SimResult {
         res.frames.push({ t: now, copies: pods.length, ready: ready.length, inflight, quiet })
     }
   }
+  res.turned.sort((a, b) => a.t - b.t) // they were added in the order they were served
   return res
 }
 

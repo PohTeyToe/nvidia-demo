@@ -51,6 +51,11 @@ describe('wake from zero', () => {
     const one = simulate({ ...base, nginxPods: 1, rendered: sleepy, arrivals: [9 * 3600 + 1, 9 * 3600 + 120], retrySeconds: 1e9, nginxRestartAt: 3 * 3600 })
     expect(one.wakes).toBe(1)
   })
+  it('lists people who hit an error in the order they wrote, not the order they were served', () => {
+    // the model is ready at 09:01:30, when the second person retries; the first retries at 09:01:40
+    const res = simulate({ ...base, nginxPods: 1, rendered: sleepy, arrivals: [9 * 3600, 9 * 3600 + 10], nginxRestartAt: null })
+    expect(res.turned.map((w) => w.t)).toEqual([9 * 3600, 9 * 3600 + 10])
+  })
   it('maxReplicas 0 never starts a copy', () => {
     const res = simulate({ ...base, rendered: render({ minReplicas: 0, maxReplicas: 0 }), arrivals: [9 * 3600], nginxRestartAt: null })
     expect(res.wakes).toBe(0)
