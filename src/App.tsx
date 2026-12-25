@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { render, type Hpa } from './ccluster'
-import { SCENARIOS, presence, simulate, summarize, traffic, type ScenarioId } from './sim'
+import { SCENARIOS, noWaitWords, presence, simulate, summarize, traffic, type ScenarioId } from './sim'
 import { LINKS, MEASURED, PRICES } from './facts'
 import { Scene, clock } from './Scene'
 import { DayStrip } from './DayStrip'
@@ -87,6 +87,7 @@ export default function App() {
   }
   const wait = firstWait(result)
   const calmWait = firstWait(calm)
+  const noWait = wait === null ? noWaitWords(result) : ''
 
   const dayStart = SHOW_DAY * DAY
   const dayFrames = useMemo(
@@ -211,14 +212,14 @@ export default function App() {
               <div>
                 <span className="label">First wake-up's wait</span>
                 <strong className={`big ${restart && wait !== null && calmWait !== null && wait > calmWait ? 'warn' : ''}`}>
-                  {wait === null ? 'none' : mmss(wait)}
+                  {wait !== null ? mmss(wait) : noWait ? 'none' : '–'}
                 </strong>
                 <span className="small">
                   {wait === null
-                    ? 'it never slept'
+                    ? noWait
                     : restart && calmWait !== null
                       ? `to a reply, vs ${mmss(calmWait)} with no restart`
-                      : 'to a reply, Monday morning'}
+                      : 'to a reply'}
                 </span>
               </div>
             </div>

@@ -298,3 +298,9 @@ export function summarize(res: SimResult, gpus: number, pricePerGpuHour: number)
     bouncedWeek: res.hits.filter((h) => !h.ok).length,
   }
 }
+
+/** Why no wait is shown. Empty when the model slept and people wrote: then there is no short true reason. */
+export function noWaitWords(res: SimResult): string {
+  if (res.frames.every((f) => f.copies > 0)) return 'it never slept'
+  return res.hits.length === 0 ? 'nobody wrote' : ''
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { MAX_AVERAGE_VALUE, parseValues, render, validate } from './ccluster'
-import { simulate, traffic } from './sim'
+import { MAX_AVERAGE_VALUE, parseValues, render, validate, type Hpa } from './ccluster'
+import { noWaitWords, simulate, traffic } from './sim'
 
 describe('chart rules (scaling.go, scaled-object.yaml)', () => {
   it('ships autoscaling off: one copy, threshold 2^53, 1800 s cooldown', () => {
@@ -59,5 +59,12 @@ describe('wake from zero', () => {
   it('the chart default never sleeps and never bounces a message', () => {
     const res = simulate({ ...base, rendered: render({}), arrivals: traffic('office', []), nginxRestartAt: null })
     expect(res.hits.every((h) => h.ok)).toBe(true)
+  })
+  it('says "it never slept" only when it never slept', () => {
+    const words = (hpa: Hpa, arrivals: number[]) =>
+      noWaitWords(simulate({ ...base, rendered: render(hpa), arrivals, nginxRestartAt: 3 * 3600 }))
+    expect(words({ minReplicas: 0 }, [])).toBe('nobody wrote')
+    expect(words({ minReplicas: 0, maxReplicas: 0 }, [9 * 3600])).toBe('')
+    expect(words({}, [])).toBe('it never slept')
   })
 })
